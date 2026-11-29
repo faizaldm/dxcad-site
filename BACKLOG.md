@@ -189,3 +189,9 @@ Written by the owner. Each item: what to build, then the Accept line its tests c
   release add a made-up 9.9.9 of 31 December 2099 above it, so the release workflow's copy of a new release's notes
   never collides with them.
   Accept: the suite passes on today's data and with 0.1.9's notes copied into data/core and the pages made again.
+
+- [x] 4029. The add-on downloads on the home page point at v0.1.6, where the wheels are (29 Nov 2026)
+  The 0.1.9 release's link step moved every download link to v0.1.9, the add-on wheels too, but the add-ons were
+  not copied to that release, so Fabrication and Drafting Pro gave a 404. They point at v0.1.6 again, where the
+  same files are.
+  Accept: every download link on the site names a file its release holds; the whole suite passes.
