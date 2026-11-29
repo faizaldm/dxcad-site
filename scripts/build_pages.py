@@ -910,7 +910,7 @@ def build_addons(root, shell, date):
     gui = read_text(os.path.join(root, "data", "core", "gui.md"))
     made = {spec["file"]: (addon_page(root, shell, spec, gui), date)
             for spec in (FABRICATION, DRAFTING_PRO)}
-    made[ARCHITECTURE_SOON["file"]] = (architecture_page(shell), date)
+    made[ARCHITECTURE_SOON["file"]] = (architecture_page(shell, root), date)
     return made
 
 
@@ -940,7 +940,13 @@ ARCHITECTURE_SOON = {
 }
 
 
-def architecture_page(shell):
+def architecture_page(shell, root=None):
+    """The Architecture page: from data/architecture/ once the add-on is launched
+    (its own product text and command list, copied with the owner's approval on
+    25 November 2026), else the coming-soon page made from the home page's words."""
+    launched = root is not None and os.path.exists(os.path.join(root, *ARCH_DATA, "website.md"))
+    if launched:
+        return architecture_launch_page(shell, root)
     spec = ARCHITECTURE_SOON
     out = ['    <h1>The Architecture add-on</h1>',
            '    <p class="lead">%s</p>' % esc(spec["lead"]),
@@ -963,6 +969,106 @@ def architecture_page(shell):
                'drawings. Both are unlocked during your 30-day trial.</p>')
     return make_page(shell, spec["file"], spec["title"], spec["description"], "\n".join(out), "")
 
+
+ARCH_DATA = ("data", "architecture")
+# The launch pictures, rendered with the add-on in DX-CAD; each is shown once its
+# file is in img/.
+ARCH_PICTURES = [
+    ("architecture-uk-detached.jpg",
+     "A red-brick detached house with a slate hipped roof, two chimney stacks, a slate canopy "
+     "over the front door, clipped box balls and lavender, modelled and rendered with DX-CAD "
+     "Architecture"),
+    ("architecture-uk-new-build.jpg",
+     "A contemporary white-rendered house with a steep gable roof, tall glazing and a garage at "
+     "dusk, its rooms lit and its path lights on, modelled and rendered with DX-CAD Architecture"),
+    ("architecture-uk-extension.jpg",
+     "A brick house with a single-storey rear extension, its sliding glass doors opening onto a "
+     "paved patio and a lawn, modelled and rendered with DX-CAD Architecture"),
+]
+# The Stripe links for the add-on, filled in when the owner makes them; until
+# then the buttons go to the pricing table.
+ARCH_BUY = {"with DX-CAD": "https://buy.stripe.com/fZu7sKbek6Oq9uS3iycV206",
+            "add-on": "https://buy.stripe.com/dRm9AS3LS1u636ucT8cV205"}
+
+
+def arch_sections(text):
+    """[(heading, paragraph)] of website.md's '## ' sections, and its opening paragraph."""
+    parts = re.split(r"(?m)^## ", text)
+    lead = " ".join(parts[0].split("\n", 1)[1].split())
+    out = []
+    for block in parts[1:]:
+        head, _, body = block.partition("\n")
+        out.append((head.strip(), " ".join(body.split())))
+    return lead, out
+
+
+def architecture_launch_page(shell, root):
+    lead, sections = arch_sections(read_text(os.path.join(root, *ARCH_DATA, "website.md")))
+    commands = read_text(os.path.join(root, *ARCH_DATA, "commands.md"))
+    cmds = re.findall(r"(?m)^- ([^:]+): (.+)$", commands.split("## Starters")[0])
+    starters = re.findall(r"(?m)^- examples/([^:]+): (.+)$", commands.split("## Starters")[1])
+    out = ['    <h1>The Architecture add-on</h1>', '    <p class="lead">%s</p>' % esc(lead)]
+    shown = []
+    for pic, alt in ARCH_PICTURES:
+        path = os.path.join(root, "img", pic)
+        if os.path.exists(path):
+            w, h = picture_size(read_bytes(path))
+            shown.append('<figure class="shot"><img src="/img/%s" alt="%s" width="%d" height="%d">'
+                         '</figure>' % (pic, esc(alt), w, h))
+    if shown:
+        out.append('    ' + shown[0])
+    if len(shown) > 1:
+        out.append('    <div class="pair">%s</div>' % "".join(shown[1:]))
+    if shown:
+        out.append('    <p class="small">Modelled and rendered in DX-CAD with the Architecture add-on: '
+                   'walls, roofs, windows, doors, planting and lights from its tables, the sun placed '
+                   'for a London site.</p>')
+    buy = ARCH_BUY["with DX-CAD"] or "/#pricing"
+    out.append('    <p><a class="btn" href="/#download">Download the 30-day free trial</a> '
+               '<a class="btn ghost" href="%s">Buy DX-CAD with Architecture</a></p>' % esc(buy))
+    trial = None
+    for head, body in sections:
+        if head.lower().startswith("trial"):
+            trial = body
+            continue
+        out.append('    <h2>%s</h2>' % esc(head))
+        out.append('    <p>%s</p>' % esc(body))
+    out.append('    <h2>Its commands</h2>')
+    out.append('    <details><summary>The Architecture menu: all %d commands, in order</summary>' % len(cmds))
+    out.append('    <ul>')
+    out += ['      <li><strong>%s</strong> %s</li>' % (esc(c), esc(d)) for c, d in cmds]
+    out.append('    </ul>')
+    out.append('    </details>')
+    out.append('    <h2>Starter projects</h2>')
+    out.append('    <ul>')
+    out += ['      <li>%s: %s</li>' % (" and ".join('<code>%s</code>' % esc(n.strip()) for n in
+                                                 f.replace("examples/", "").split(" and ")), esc(d))
+            for f, d in starters]
+    out.append('    </ul>')
+    out.append('    <h2>Trial and licence</h2>')
+    add_on = ARCH_BUY["add-on"]
+    out.append('    <div class="box"><p>%s</p><p>Architecture is GBP 169 per user for a year, beside a '
+               'DX-CAD licence; DX-CAD Pro includes it. %s</p></div>'
+               % (esc(trial or ""), ('Already have DX-CAD? <a href="%s">Buy the add-on on its own</a>, paying with the '
+                                     'email address your DX-CAD licence is under.'
+                                     % esc(add_on)) if add_on else
+                  'See the <a href="/#pricing">pricing</a> for every way to buy it.'))
+    out.append('    <h2>See it on LinkedIn</h2>')
+    out.append('    <p><a href="https://lnkd.in/p/epYJexVZ" rel="noopener">From a prompt to an '
+               'architectural design</a>: the model, engineering drawings, bill of materials, renders '
+               'and a walkthrough, made in DX-CAD.</p>')
+    out.append('    <h2>Also an add-on</h2>')
+    out.append('    <p><a href="/fabrication.html">Fabrication</a> does cones, transitions, elbows '
+               'and branches, and <a href="/drafting-pro.html">Drafting Pro</a> does production '
+               'drawings.</p>')
+    title = "Architecture add-on for DX-CAD: walls, roofs, rooms, plans and IFC | DX-CAD by Designmatix"
+    desc = ("DX-CAD Architecture: layered walls, floors and roofs, doors and windows, stairs, "
+            "columns and beams from tables you edit; rooms, quantities, plans, elevations, "
+            "schedules and IFC4 export. Free during the 30-day trial.")
+    style = (".doc figure.shot{margin:0 0 12px;max-width:none}.doc figure.shot img{width:100%;height:auto}"
+             ".doc .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}"
+             "@media (max-width:700px){.doc .pair{grid-template-columns:1fr}}")
+    return make_page(shell, "architecture.html", title, desc, "\n".join(out), style)
 
 # --------------------------------------------------------------- tutorial ---
 
