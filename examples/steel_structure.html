@@ -625,19 +625,24 @@ for j in (0, BAYS_Y):
         xa, xb = XS[i] + COL_H / 2, XS[i + 1] - COL_H / 2
         for s, (zb, zt) in enumerate(storeys):
             corners = [(xa, zb, 1, 1), (xb, zt, -1, -1), (xa, zt, 1, -1), (xb, zb, -1, 1)]
+            # the second brace of each X, and its gussets, sits back to back behind the
+            # first as the wall is seen from outside, as built steel does, so neither
+            # brace runs through the other
+            behind = y + (BRACE_D if j == 0 else -BRACE_D)
+            planes = [y, y, behind, behind]
             for k, (xf, zc, sx, sz) in enumerate(corners):
                 gname = f"gusset_{grid(i, j)}-{grid(i + 1, j)}_S{s + 1}_{k + 1}"
                 part(
                     gname,
-                    gusset(xf, zc, sx, sz, y),
+                    gusset(xf, zc, sx, sz, planes[k]),
                     color=PAINT,
                     part_number="GP1",
                     properties={"material": GRADE, "section": "PL 12"},
                 )
             for k in range(2):
                 (x0, z0, sx0, sz0), (x1, z1, sx1, sz1) = corners[2 * k], corners[2 * k + 1]
-                p0 = (x0 + sx0 * 170, y, z0 + sz0 * 170)
-                p1 = (x1 + sx1 * 170, y, z1 + sz1 * 170)
+                p0 = (x0 + sx0 * 170, planes[2 * k], z0 + sz0 * 170)
+                p1 = (x1 + sx1 * 170, planes[2 * k], z1 + sz1 * 170)
                 n_brace += 1
                 part(
                     f"VB_{grid(i, j)}-{grid(i + 1, j)}_S{s + 1}_{k + 1}",

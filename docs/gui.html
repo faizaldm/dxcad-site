@@ -180,6 +180,11 @@ over DX-CAD's window only: on Windows, when another application comes to the
 front it goes too, and comes back without taking the focus when DX-CAD does;
 on Linux it is DX-CAD's window's own; on macOS, where another program's window
 cannot be, it stays over every window while it is up.</p>
+    <p>Opening a file says so sooner: when it takes over half a second, from File &gt;
+Open, Open Recent, a double-click in Explorer or an assistant alike, "Please
+wait" reads "Opening NAME, please wait..." with a moving bar and the step under
+way (Reading the file, Building the parts, Drawing), and goes once the model
+shows (item 1232). A file opened as DX-CAD starts shows the start screen instead.</p>
     <p>A message too long for the status bar is cut with "...", and its whole text
 is kept: it is the bar's tooltip, and a click on the bar opens it in full in
 a small box with Copy and Close, so the end of a long refusal, what to do
@@ -239,6 +244,7 @@ add-on's command is greyed the same way where it says it does not apply.</p>
         <tr><td><code>Export Model...</code></td><td></td><td>Write the pane's text to a new .py file, which the window then follows.</td></tr>
         <tr><td><code>Import Model...</code></td><td></td><td>Read a model.py into the pane, leaving the document as it is until the next Run.</td></tr>
         <tr><td><code>Import...</code></td><td></td><td>Bring a STEP file or a DXF drawing in through <a href="#the-import-wizard">the Import wizard</a>: the file, its format read from what it holds; a check of what it holds before anything is added; how it is placed; a summary, and Finish writes it into the model, one step for Undo. After a DXF the window works in 2D drafting, and after a STEP in 3D modelling; File &gt; Settings... &gt; Mode switches back. A DWG is refused: save it as DXF from the program that made it.</td></tr>
+        <tr><td><code>Wall from Photo...</code></td><td></td><td>One photo of one flat wall squared up at true scale (see <a href="#the-wall-from-photo-box">The Wall from Photo box</a>): pick a JPEG or PNG, click four points on it that are the corners of a rectangle you measured on the wall, in any order, and type its width and height; Square Up draws the photo square at true scale in a view you pan and zoom. Click two more points and type their measured distance, and the box says the difference in mm and percent: the result's accuracy. The lens is corrected from the photo's own values (LensK1, LensK2, LensFocalPx in its text or XMP) or values you type, and otherwise not at all, which the box says. Keep with Project writes the squared photo and its scale beside the saved project, in a folder named after it with <code>wall</code> on the end, for the next part to trace over. Nothing is found, snapped or corrected for you: every point is where you clicked (item 1275).</td></tr>
         <tr><td><code>Export Drawing...</code></td><td></td><td>In a drawing's tab, write its sheet as a PDF or a DXF, as <code>dxcad drawing</code> does. Otherwise write the sketch being drawn, or else every Sketch the model names, as a DXF or an SVG drawing by the extension given, in millimetres, one layer or group per sketch: lines, arcs, circles, ellipses and splines each written as themselves.</td></tr>
         <tr><td><code>Export Parts...</code></td><td></td><td>Write the picked parts, or every part when none is picked, to one STEP, STL, 3MF, BREP or glTF binary (.glb) file, by the filter chosen or the name's ending, as <code>dxcad export</code> writes them; a 3MF keeps each part a named object, and a .glb each part a named node in its colour and place, meshed as the 3D view meshes it, for web pages and other 3D tools. Greyed with no part, hidden in 2D drafting.</td></tr>
         <tr><td><code>Drawing...</code></td><td></td><td>Make a drawing of the saved project in a tab of its own, on a sheet asked for, A4 to A1 or one of the ten ISO and ANSI sheets, as <code>dxcad drawing</code> draws one: the front, top, right and isometric views with hidden edges dashed, at one scale that fits, in the title block with the project, file, date, scale and sheet size filled in, and the bill of materials as a parts list. Each hole a view sees round may have its centre lines: Centre marks in Drawing properties, off on a new drawing unless the model calls <code>centre_marks(True)</code>. The drawing is a document of its own: drag a view to move it, the view and its sizes and label following the pointer while it moves, one undo entry when it is let go and Esc putting it back mid-drag; the top and right views stay in line with the front, moving with it, the top only up and down and the right only sideways, unless Unlock Alignment (on the view's right-click menu, or In line with the front view in Drawing properties) lets one move freely, Lock Alignment putting it back in line; right-click a view to show or hide its dashed hidden lines, and right-click the sheet for its scale, its title block fields and whether the dimensions and the parts list are shown, each one undo entry. While a drawing's tab is in front, the left dock shows Drawing properties: the sheet's size, its Title Block... and the parts list's columns, ticked and dragged into order (Item, Part number, Description, Material, Qty and Rev by default, Size and Mass to be had; the description and material are a part's own description and material properties when it has them), remembered for new drawings and for the bill's Save CSV..., and for the view clicked on the sheet its label and hidden lines. The scale is two number fields, 1 : N or N : 1 with any positive numbers (1 : 25, 1 : 7.5, 2 : 1), the standard ratios offered beside them and To fit as a button; it is applied as it is typed, after a short pause and without Enter, the title block following, and a field that is not a number above 0 is marked red and changes nothing. With a view clicked, the scale typed is that view's own: it alone is drawn at it, with its centre lines and hole callouts, its label says it ("TOP SCALE 1 : 10"), and the title block keeps the sheet's; To fit gives it the sheet's scale again. Save writes it as a .dxcdrg, which holds the project's path and no geometry, so the sheet is drawn again from the project whenever the drawing is opened or its tab comes forward, and the status bar says so; a project that is gone is named by its path. Export Drawing writes it as a PDF or DXF. A project not yet saved is asked to be saved first. Greyed with no part, hidden in 2D drafting.</td></tr>
@@ -252,7 +258,7 @@ add-on's command is greyed the same way where it says it does not apply.</p>
         <tr><td><code>Title Block...</code></td><td></td><td>The fields a person fills in once for every drawing: company, drawn by, checked by, material, finish, general tolerance, drawing number and revision, and since item 974 every other text a title block shows, the title, scale, date and the others the sheet fills itself among them, each left blank to stay automatic; and the font the drawing is lettered in, the bundled DejaVuSans (the default) or any TrueType font the system has, with the height of its dimensions, labels and fields, 2.5, 3.5, 5 or 7 mm. Kept from one session to the next and used by every sheet File &gt; Drawing makes.</td></tr>
         <tr><td><code>Trust This Project's Model</code></td><td></td><td>Trust the model the project in front carried, so it runs here with no question. Kept in the settings by the project's path and the SHA-256 of the model's text, never the text: opening the same file with the same model is trusted again, and any other model at that path is asked about. Answering Trust and run at the question does the same; a trusted project saved keeps its trust for the text saved. The model pane's header says whether a carried model is trusted. Greyed unless the model in front came in a file and is not trusted.</td></tr>
         <tr><td><code>Revoke Trust in This Project's Model</code></td><td></td><td>Forget that trust: the model is asked about again before it runs. Greyed unless the model in front is trusted.</td></tr>
-        <tr><td><code>Settings...</code></td><td></td><td>Settings, in groups. Mode, the first, is 2D drafting or 3D modelling, 3D modelling at the start: 2D drafting hides every action that acts on a solid (Extrude, Revolve, Edit &gt; Mirror's part option, Sketch on Face, the printability actions and Send to Slicer) and names itself in the title, and 3D modelling shows everything. The mode changes the window only, not the kernel, the command line or the agent door, and is remembered between runs. View, the second, holds Show Planes and After a run (item 964): Keep the Camera, Fit the Model (the default) or Follow New Parts, the parts new or changed since the last run (all of them the first time), with Fill, from 0.5 to 1.2 and 1.0 at first, the share of the view's tighter side the parts fill; every fit after a run follows it, F5, Run on Change, the window's build commands, the end of an Assistant turn and the fit after an agent's quiet spell, while a model opened on its own keeps its first framing, and Keep the Camera leaves the view as it is and does not turn it; Runs (item 977), the seconds a run of the model is given before it is stopped, 60 at first and from 5 to 3600, which an agent's run in the window and a drawing export's run are held to as well, Model &gt; No Time Limit setting it aside, and Let Claude run models from Claude Desktop (item 988), the answer to the question Connect Claude Desktop asks once, which writes this copy's link again to match; Recovery, the minutes between keeps of the unsaved tabs; Parts, the Default material: what a part with no material of its own is made of, mild steel as shipped, which the Parts dock and the Bill of Materials mark "(default)" (a sheet part is its spec's metal); Updates, Check for updates at start, on as shipped (Help &gt; Check for Updates). On macOS it is under the application menu. Controls (item 686) is DX-CAD's own or Classic CAD controls (middle-button orbit): under the second the middle button rotates, Ctrl+middle pans and Shift+middle and the wheel zoom, the left button only picks, <code>Ctrl+1</code> to <code>Ctrl+7</code> are Front, Back, Left, Right, Top, Bottom and Iso, <code>Ctrl+8</code> Normal To, and in the 3D view <code>F</code> fits, <code>Space</code> shows the View Selector and <code>S</code> the Shortcut Bar. The first start asks "Used to another CAD program?" once. Under the presets, Zoom about the cursor is View &gt; Zoom About the Cursor (item 963). Under either preset the arrow keys pan the 3D view while it has the focus, a tenth of the view a press and a hundredth with Shift, and not while the script pane or another field has it.</td></tr>
+        <tr><td><code>Settings...</code></td><td></td><td>Settings, in groups. Mode, the first, is 2D drafting or 3D modelling, 3D modelling at the start: 2D drafting hides every action that acts on a solid (Extrude, Revolve, Edit &gt; Mirror's part option, Sketch on Face, the printability actions and Send to Slicer) and names itself in the title, and 3D modelling shows everything. The mode changes the window only, not the kernel, the command line or the agent door, and is remembered between runs. View, the second, holds Show Planes and After a run (item 964): Keep the Camera, Fit the Model (the default) or Follow New Parts, the parts new or changed since the last run (all of them the first time), with Fill, from 0.5 to 1.2 and 1.0 at first, the share of the view's tighter side the parts fill; every fit after a run follows it, F5, Run on Change, the window's build commands, the end of an Assistant turn and the fit after an agent's quiet spell, while a model opened on its own keeps its first framing, and Keep the Camera leaves the view as it is and does not turn it; Runs (item 977), the seconds a run of the model is given before it is stopped, 60 at first and from 5 to 3600, which an agent's run in the window and a drawing export's run are held to as well, Model &gt; No Time Limit setting it aside, and Let Claude run models from Claude Desktop (item 988), the answer to the question Connect Claude Desktop asks once, which writes this copy's link again to match, and Show a notice when Claude Desktop connects or disconnects (item 1233), on at first: the notice stands in the window's bottom right corner for six seconds, and a line on the status bar that stays says "Claude Desktop connected" or "disconnected" either way; Recovery, the minutes between keeps of the unsaved tabs; Parts, the Default material: what a part with no material of its own is made of, mild steel as shipped, which the Parts dock and the Bill of Materials mark "(default)" (a sheet part is its spec's metal); Updates, Check for updates at start, on as shipped (Help &gt; Check for Updates). On macOS it is under the application menu. Controls (item 686) is DX-CAD's own or Classic CAD controls (middle-button orbit): under the second the middle button rotates, Ctrl+middle pans and Shift+middle and the wheel zoom, the left button only picks, <code>Ctrl+1</code> to <code>Ctrl+7</code> are Front, Back, Left, Right, Top, Bottom and Iso, <code>Ctrl+8</code> Normal To, and in the 3D view <code>F</code> fits, <code>Space</code> shows the View Selector and <code>S</code> the Shortcut Bar. The first start asks "Used to another CAD program?" once. Under the presets, Zoom about the cursor is View &gt; Zoom About the Cursor (item 963). Under either preset the arrow keys pan the 3D view while it has the focus, a tenth of the view a press and a hundredth with Shift, and not while the script pane or another field has it.</td></tr>
         <tr><td><code>Quit</code></td><td></td><td>Close the window, asking first when there is an unsaved edit.</td></tr>
       </tbody>
     </table>
@@ -301,6 +307,7 @@ add-on's command is greyed the same way where it says it does not apply.</p>
         <tr><td><code>View Selector</code></td><td></td><td>A pop-up of the seven views and Normal To at the cursor; <code>Space</code> in the 3D view under the classic CAD controls.</td></tr>
         <tr><td><code>Shortcut Bar</code></td><td></td><td>A pop-up at the cursor of the eight commands used most this session, most first, made up from Save, Undo, Redo, Fit, Iso, Run Script, Mate and Duplicate; <code>S</code> in the 3D view under the classic CAD controls.</td></tr>
         <tr><td><code>Show Planes</code></td><td></td><td>Show or hide the three principal planes, XY, XZ and YZ: large, very faint squares about the origin, each tinted as the triad axis that stands out of it, the plane being sketched on a little stronger. Each fades as the view turns it edge on, over about a fifth of a second, and is not drawn at all edge on. Hidden, the plane a sketch is open on still shows. Also on the view's right-click menu and in File &gt; Settings; remembered between runs, on at the first.</td></tr>
+        <tr><td><code>Wall Photo</code></td><td></td><td>Tick to lay the saved project's squared wall photo, the one File &gt; Wall from Photo... kept in the folder beside it, on the XY plane at its true scale and place, under everything, to trace over with the Sketch tools (item 1282): its corners where <code>wall.json</code> puts them, a pixel <code>1 / pixels_per_mm</code> mm across. It is never picked and nothing snaps to it; the sketch's snaps act on what is drawn, never on the photo. Untick to take it down. With no saved project or no squared photo it says so and stays off. Not on the View toolbar. How the photo looks is a manual check.</td></tr>
         <tr><td><code>Explode...</code></td><td></td><td>Draw the parts moved apart for an exploded view: each away from the assembly's centre of mass by the factor asked times its distance from it, 0 being assembled. Only the drawing moves; picking, measuring and every edit act on the real parts, and a click on a part as it is drawn picks it. Hidden in 2D drafting.</td></tr>
         <tr><td><code>Hide</code></td><td><code>H</code></td><td>Hide the picked parts: they are not drawn and a click goes through them. Their rows in the Parts dock stay, greyed, with their eye unticked; the eye ticks or unticks one part, and the dock's right-click menu has Hide or Show for the part under it, Hide Others and Show All. Also on the view's right-click menu. Hiding is a view's state: nothing is written into the model, no undo step is made, and the file keeps the parts hidden.</td></tr>
         <tr><td><code>Show</code></td><td></td><td>Show the picked hidden parts again, a part picked from its greyed row in the Parts dock.</td></tr>
@@ -313,7 +320,9 @@ add-on's command is greyed the same way where it says it does not apply.</p>
         <tr><td><code>Turntable...</code></td><td></td><td>Spin the view steadily about the vertical axis, slow, medium or fast, for a presentation or a recording; untick, click, Esc or a view command stops it. Settings &gt; View &gt; Stop spinning when DX-CAD loses focus, on at first, stops either when another window takes the focus.</td></tr>
         <tr><td><code>Turn the Model After a Run</code></td><td></td><td>Ticked at first. When Run Script (F5), an Assistant turn or a run of calls from Claude Desktop has built parts and ended without error, the view is fitted to everything, at the angle it is at, and then turned at the turntable's slow speed to show the model off; a press, the wheel or any key in the view stops it and leaves the view where it is, and does nothing else. Unticked, the view is only fitted. A run on change, made while you are at something else, fits and never turns; a run that fails, or that changes no part, leaves the view alone.</td></tr>
         <tr><td><code>Animate...</code></td><td></td><td>A short video of the model, for a presentation or a web page, from the view on screen: the Animate box (<a href="#the-animate-box">The Animate box</a>) offers three choices, Explode and back (the parts come apart as an exploded view, hold, and come back together), Turn around (the camera goes once round the model) and Build it up (the parts arrive one at a time in the model's order); a tick, and turn while it moves, adds a turn to the first and the last; the Length, 3 to 30 seconds, 8 at first; the Size, Video 720p, Video 1080p, Square or Small GIF; and the Format, MP4 (H.264) or GIF. Preview plays it small in the box, looping, as it will be saved. Save... asks for the file and writes it under a bar with Cancel, which stops it and leaves no file. The parts move only as an exploded view or a camera moves them: no joints, no mates, never a feature before and after a change. Also on the Display toolbar; <code>dxcad animate</code> makes the same videos from the command line (dxcad animate). The recipes, sizes and formats, with a GIF of each recipe: Animations.</td></tr>
-        <tr><td><code>Render...</code></td><td></td><td>A photo-real still of the model as a PNG, path traced with soft light, shadows and a quiet sky: the Render box (<a href="#the-render-box">The Render box</a>) offers the Quality, Draft, Good or Final, the View, the Size and the Exposure in stops. Render... asks for the file and makes it under a bar that counts the samples, with Cancel, which stops it and leaves no file. Greyed while the model has no parts. <code>dxcad render --quality</code> makes the same stills from the command line (dxcad render), and an assistant's render_view takes a quality. The presets and what each does: Photo-real renders.</td></tr>
+        <tr><td><code>Render...</code></td><td></td><td>A photo-real still of the model as a PNG, path traced with soft light, shadows and a quiet sky: the Render box (<a href="#the-render-box">The Render box</a>) offers the Quality, Draft, Good or Final, the View, the Size and the Exposure in stops. Render... asks for the file and makes it as a job from a copy of the model, the window usable meanwhile, under a box with the picture's percent, the time so far and left, and Cancel, which stops it and leaves no file (item 1234). Greyed while the model has no parts. <code>dxcad render --quality</code> makes the same stills from the command line (dxcad render), and an assistant's render_view takes a quality. The presets and what each does: Photo-real renders.</td></tr>
+        <tr><td><code>Save View as Camera...</code></td><td></td><td>Keep the 3D view on screen as a named camera in the project, one undo step, for close-ups and interiors in Render Pack... and Render Set in Blender...: the Save View as Camera box (<a href="#the-save-view-as-camera-box">The Save View as Camera box</a>) asks its name and offers the eye's height, filled from the view with a Standing (1.6 m) button, Keep verticals upright and a lens in mm filled from the view's angle (item 1236). A camera of that name is replaced. Greyed with no part, hidden in 2D drafting; not on the View toolbar.</td></tr>
+        <tr><td><code>Cameras...</code></td><td></td><td>The project's named cameras in a list (<a href="#the-cameras-box">The Cameras box</a>): Go To looks through one in the 3D view, Rename gives it the name typed beside it and Remove takes it away, each one undo step (item 1236). Hidden in 2D drafting; not on the View toolbar.</td></tr>
         <tr><td><code>Shaded with Edges</code></td><td></td><td>Draw every part shaded with its face boundaries outlined. The mode at the start.</td></tr>
         <tr><td><code>Shaded</code></td><td></td><td>Draw every part shaded, without its edges.</td></tr>
         <tr><td><code>Wireframe</code></td><td></td><td>Draw every part as its edges alone.</td></tr>
@@ -330,7 +339,7 @@ add-on's command is greyed the same way where it says it does not apply.</p>
         <tr><td><code>Project Browser</code></td><td></td><td>Open or close the Project Browser dock: the model's levels with their heights, each open drawing's views and each open drawing, and the model's schedules, under four headings in the document's order. A double click on a drawing brings its tab to the front, on a view brings its drawing's tab with the view selected, and on a level says its height. Nothing in it is dragged or re-ordered. Closed until opened (item 1147).</td></tr>
         <tr><td><code>Assistant</code></td><td><code>Ctrl+Shift+A</code></td><td>Show or hide the Assistant dock, along the bottom of the 3D view until it is moved (after an update from a version that kept it down the side it is moved to the bottom once, and then stays where it is put), "Assistant (powered by Claude)", also on the Display toolbar: type a request and Claude builds or changes the document in front with DX-CAD's own tools, each step shown in the chat, written into the model and one Undo, a render shown inline. It uses your own Anthropic API key (Set Key, or Settings &gt; Assistant's own API key field with Save Key, Forget Key and Test), kept encrypted for you by Windows, in the login Keychain on macOS and by the Secret Service (secret-tool) on Linux, and for the session where neither can; Test makes one small request and says whether it connected and how many models the provider lists, or that the key, the address or the network is wrong, and fills the Model list with the provider's own models, as Refresh beside it does (OpenAI's embedding, speech, transcription, image and moderation models left out), kept with the date for when nothing can be read; nothing is sent until you enable it, and the first use says what is sent (PRIVACY.md). While a turn runs, an hourglass drawn as a wireframe turns a quarter between steps (still when Windows' animations are off), a bar shows the steps done over the steps Claude planned, and a line says what is happening now, also on the status bar while the dock is shut. Stop ends a turn; the tokens each turn used show under the chat; Settings &gt; Assistant chooses the provider (your own Anthropic key; OpenAI; Azure OpenAI, a deployment in your company's own tenant; Google Gemini; an OpenAI-compatible endpoint, such as a company gateway or a local model under Ollama or LM Studio, which needs no key; or the DX-CAD account), its model (for Azure OpenAI the deployment's name) and its address; the dock's title names the provider, keys are kept per provider, each provider's note on what it is sent shows the first time it is used, and switching keeps the chat. Each document has its own chat. Asked to change a part by its name ("add returns to sheet"), an answer that builds the part again under a new name where the part is asks first, with nothing written yet, whether to change the part or make a copy: Yes changes the part itself, its solid and its line in the model, and No keeps it and places the new part beside it, 20 mm clear, named as a copy; a request that asks for a copy in so many words gets the copy without the question. Either way the answer is one Undo.</td></tr>
         <tr><td><code>Start Page</code></td><td></td><td>Bring back the start page in the view's place: New, Open, the recent files, the launch examples as pictures (one click opens an example as a new unsaved tab, "NAME (example)", and builds it; nothing is written until Save, which starts in Documents\DX-CAD and puts any file the example reads beside it), a link to these docs, and Connect Claude Desktop, which links Claude Desktop to this copy of DX-CAD in one click: with no DX-CAD in Claude Desktop's settings it writes this one, driving the open window, as <code>dxcad serve --install</code> does, says "Connected to Claude Desktop." and offers Restart Claude Desktop now, which closes Claude Desktop and opens it again once you have said yes; with this copy's already there it says "Connected to Claude Desktop." and nothing else; with another copy of DX-CAD there (an old environment, another install) it asks one question, "Claude Desktop is linked to another copy of DX-CAD. Link it to this one?", with Link to this copy and Keep, and keeps the old settings beside the new; and with no Claude Desktop on the machine it says so, with where to get it, and writes nothing. The Python with a console (<code>python.exe</code>) and the one without (<code>pythonw.exe</code>) of one folder are one copy, and the one written is always the first, whichever started the window. The page is up when DX-CAD starts with nothing open and when the last tab closes, and gives way the moment a document opens.</td></tr>
-        <tr><td><code>Toolbars</code></td><td></td><td>Show or hide each of the six toolbars: View (Fit, Zoom Window, Measure and the seven views), Display (the four modes, Section View, Continuous Orbit, the Assistant and Animate), Edit (Undo, Redo, Rename, Duplicate, Delete), Sketch (the drawing tools, then the sketch actions), Operations (Run Script, Extrude, Revolve, Fuse, Cut, Common, Pattern) and Sheet Metal (Base Flange, Flange, Export Flat Pattern, Show Flat Pattern). Then one toolbar for each menu, so that every menu command is also on a toolbar: File Menu, Edit Menu, View Menu, Model Menu, Sketch Menu, Sheet Metal Menu, Drawing Menu, Window Menu and Help Menu, each with every command of its menu that the six above do not have, in the menu's order, each with an icon of its own. They are hidden until you switch them on here, in View &gt; Toolbars. Left out are Open Recent's list of files, these toggles themselves, the add-ons' commands, which come with each add-on's own toolbar, and File &gt; Import..., which would put the Edit toolbar on a row of its own in a 1366 px window. The same list is on the right-click menu of any toolbar; the choice is remembered between runs. On every start the toolbars stand from the top left in the menus' order: File Menu, then Edit Menu and Edit, View Menu, View and Display, Model Menu and Operations, Sketch Menu and Sketch, Sheet Metal Menu and Sheet Metal, Drawing Menu, Window Menu and Help Menu, and last each add-on's, in the order of its menu; one switched off leaves no gap, and one dragged elsewhere is back in its place at the next start. When the window is too narrow for them in one row, the toolbars wrap to the next. A toolbar button has the toolbar's own grey background, and a checked one (the view looked from, the display mode, Measure while it is on) a pale blue one with a blue edge.</td></tr>
+        <tr><td><code>Toolbars</code></td><td></td><td>Show or hide each of the six toolbars: View (Fit, Zoom Window, Measure and the seven views), Display (the four modes, Section View, Continuous Orbit, the Assistant and Animate), Edit (Undo, Redo, Rename, Duplicate, Delete), Sketch (the drawing tools, then the sketch actions), Operations (Run Script, Extrude, Revolve, Fuse, Cut, Common, Pattern) and Sheet Metal (Base Flange, Flange, Export Flat Pattern, Show Flat Pattern). Then one toolbar for each menu, so that every menu command is also on a toolbar: File Menu, Edit Menu, View Menu, Model Menu, Sketch Menu, Sheet Metal Menu, Drawing Menu, Project Menu, Tools Menu, Window Menu and Help Menu, each with every command of its menu that the six above do not have, in the menu's order, each with an icon of its own. They are hidden until you switch them on here, in View &gt; Toolbars. Left out are Open Recent's list of files, these toggles themselves, the add-ons' commands, which come with each add-on's own toolbar, and File &gt; Import... and the File menu's later commands, which would put the Edit toolbar on a row of its own in a 1366 px window. The same list is on the right-click menu of any toolbar; the choice is remembered between runs. On every start the toolbars stand from the top left in the menus' order: File Menu, then Edit Menu and Edit, View Menu, View and Display, Model Menu and Operations, Sketch Menu and Sketch, Sheet Metal Menu and Sheet Metal, Drawing Menu, Project Menu, Tools Menu, Window Menu and Help Menu, and last each add-on's, in the order of its menu; one switched off leaves no gap, and one dragged elsewhere is back in its place at the next start. When the window is too narrow for them in one row, the toolbars wrap to the next. A toolbar button has the toolbar's own grey background, and a checked one (the view looked from, the display mode, Measure while it is on) a pale blue one with a blue edge.</td></tr>
         <tr><td><code>Toolbars...</code></td><td></td><td>Every toolbar in one box, the Toolbars box, in the order they stand: tick the ones to show, or Show All or Hide All, and OK shows and hides them together; Cancel changes nothing. Also from the Toolbars... button in File &gt; Settings.</td></tr>
         <tr><td><code>Reset Layout</code></td><td></td><td>Put every dock back where a fresh install has it: the model pane on the right, the output pane and the Assistant under it along the bottom, Parts, History and the drawing's properties as tabs on the left with the Feature Tree under them, none floating. Which docks are open stays as it is. The Assistant's remembered place and height are forgotten, so it opens along the bottom at the next start too.</td></tr>
       </tbody>
@@ -354,6 +363,9 @@ add-on's command is greyed the same way where it says it does not apply.</p>
         <tr><td><code>Pattern...</code></td><td></td><td>Repeat the one picked part as one new part, <code>pattern</code> by name: linear (along X, Y or Z, how many, how far apart), circular (about X, Y or Z through the origin, how many, over what angle) or grid (how many along X and along Y, how far apart each way). The original stays in the model as a plain variable the pattern's line is built from. A count below 2 is refused. Hidden in 2D drafting.</td></tr>
         <tr><td><code>Pattern Feature...</code></td><td></td><td>Repeat the picked part's drilled feature, a <code>hole</code>, <code>countersink</code> or <code>counterbore</code> whose centre the model gives as <code>world=</code> numbers, across the same part, asked as Pattern... asks. The model's line becomes the one drill given every position, and the part is rebuilt. Places off the face or overlapping each other are refused with nothing cut. Hidden in 2D drafting. A part extruded from a Sketch works too when a circle inside its outline is the hole: the copies are written into that sketch as circles and the part is rebuilt; a circular pattern turns about the centre of another circle or arc of the sketch, the outline's by default, or a centre typed, and copies that would leave the outline or overlap are refused before anything is written.</td></tr>
         <tr><td><code>Text...</code></td><td></td><td>Letters as a solid, <code>text3d</code> by name: the text, the bundled DejaVuSans (the default) or a font of the system's, the height of its capitals and its depth; with a planar face picked, raised on it or sunk its depth into it and cut, the part changing in place, and with nothing picked a part of its own on the XY, XZ or YZ plane. One undo entry. A font that is not found is refused.</td></tr>
+        <tr><td><code>Box...</code></td><td></td><td>A new part, a box with its corner at the origin, from <a href="#the-box-box">the Box box</a>: its name and its width, depth and height in mm. Writes <code>part(NAME, make_box(W, D, H))</code> at the end of the model and runs it, one step for Undo; over an empty part the untouched template gives way to it.</td></tr>
+        <tr><td><code>Hole...</code></td><td></td><td>With one flat face of a part picked, drill a round hole into it from <a href="#the-hole-box">the Hole box</a>: its centre (where the face was clicked, else the face's middle, as numbers you may change), its diameter, and a depth or Through. The part's line in the model becomes its expression drilled by <code>hole</code>, the face named by the way it faces, and the model is run, one step for Undo. Refused, with nothing written: a face that is not the outermost of its part facing that way (the model has no other name for it), a part the model does not build in its own line, and a part moved after its line by <code>place</code> or a mate.</td></tr>
+        <tr><td><code>Fillet...</code></td><td></td><td>With a part picked, or edges of one part (Ctrl+click adds one), round its edges from <a href="#the-fillet-box">the Fillet box</a>: the radius, and every edge of the part or the edges picked. The part's line becomes its expression rounded by <code>fillet_all</code>, or by <code>fillet</code> with the picked edges' numbers in <code>edges(...)</code> of what the line built, counted from 0, and the model is run, one step for Undo. The fillet is tried once first: a radius the part cannot take is said in words and nothing is written.</td></tr>
         <tr><td><code>Mate...</code></td><td></td><td>With two faces picked, the first on the part to move and the second on a part placed before it, place the one against the other: coincident, concentric (a hole's or a cylinder's wall picked), a distance or an angle. Writes <code>mate</code> into the model and runs it, as one undo entry; a mate the parts cannot meet with the mates before it is refused. The Parts dock's Mates row says what freedom a mated part has left.</td></tr>
         <tr><td><code>Suggest Mates...</code></td><td></td><td>With a part picked, list the mates its features allow against the parts near it, best first: a cylinder to a hole it fits as concentric, opposed faces as coincident and as distance with the measured gap. Picking a row shows where the part would go. Check the ones to add and Accept Checked, or Accept All; each is written as its own <code>mate</code> and undo entry, and nothing is added without the accept. Ranked by how often you accepted the same kind of pair before. Moving a part near another says on the status bar that mates are suggested.</td></tr>
         <tr><td><code>Edit Mate...</code></td><td></td><td>With a mate's row picked in the Feature Tree (also on that row's right-click menu, or a double click on it): change the mate's kind, and its value in mm or degrees, in <a href="#the-edit-mate-box">the Edit Mate box</a>. The new <code>mate</code> is written on the same line of the model and the model run, one step for Undo; a mate the model refuses leaves the model as it was. A mate made in a loop or from variables is not rewritten: the window names its line and shows it.</td></tr>
@@ -405,7 +417,8 @@ add-on's command is greyed the same way where it says it does not apply.</p>
         <tr><td><code>Trim</code></td><td></td><td>A tool, like Line: while it is live the piece under the pointer lights up, and each click cuts the piece of line, arc, circle, ellipse or spline there back to where it next crosses another figure, or to its own end. A chain opens or comes apart there, a circle becomes the arc that is left and an ellipse the elliptical arc, and a slot is cut as its lines and caps. It stays live until another tool is chosen or Esc is pressed; a click on nothing, or on a piece that crosses nothing, says why in a box.</td></tr>
         <tr><td><code>Mirror...</code></td><td></td><td>Copy figures across a line, keeping the originals or replacing them: every figure or one, across the X or Y axis of the sketch plane or any straight segment drawn.</td></tr>
         <tr><td><code>Pattern...</code></td><td></td><td>Repeat a circle inside the outline of the sketch being drawn, as one sketch step: linear along the sketch's x or y, circular about the centre of another circle or arc or a centre typed, or a grid. Copies that would leave the outline, or overlap a hole or each other, are refused and nothing is drawn.</td></tr>
-        <tr><td><code>Linetype...</code></td><td></td><td>Draw figures in a linetype: every figure or one, continuous, dashed, centre or phantom, written as <code>linetype=</code> on the figure's call in the model. It changes how the figure is drawn and exported, not what an extrude or a revolve makes of it. Also on the right-click menu while sketching.</td></tr>
+        <tr><td><code>Linetype...</code></td><td></td><td>Draw figures in a linetype: every figure or one, continuous, dashed, centre or phantom, written as <code>linetype=</code> on the figure's call in the model. It changes how the figure is drawn and exported, not what an extrude or a revolve makes of it. Also on the right-click menu while sketching. At the Sketch toolbar's end, the Layer drop-down puts the figures drawn from then on on a layer, outline (the default), openings, glazing or other, for tracing a wall photo (item 1282), written as <code>layer=</code> on a chain's or a rectangle's <code>close()</code> or <code>end()</code>; the figure in hand keeps the layer it was begun on, circles, ellipses, slots and spline pieces stay on outline, and no point is moved by it.</td></tr>
+        <tr><td><code>Save Wall DXF...</code></td><td></td><td>With a sketch traced over View &gt; Wall Photo, write it as <code>wall.dxf</code> into the saved project's wall folder (item 1276): each figure on its layer, every point exactly as traced, the dimensions you place in <a href="#the-save-wall-dxf-box">the Save Wall DXF box</a> on the <code>dimensions</code> layer in the order you place them, and a note block, WALL_NOTE, of the photo's name, the reference rectangle's sizes, the check length with its difference and that only what lies in the wall's plane is true to scale; in millimetres. With no saved project, no squared photo or nothing traced it says so. See Wall from Photo.</td></tr>
         <tr><td><code>Break</code></td><td></td><td>A tool, like Trim: each click splits the line, arc or curve there in two at that place, keeping both; a closed loop or a whole ellipse opens there instead. A circle, which one cut leaves whole, is refused.</td></tr>
         <tr><td><code>Extrude...</code></td><td></td><td>Extrude the closed sketch by a height that is asked for.</td></tr>
         <tr><td><code>Revolve...</code></td><td></td><td>Revolve the closed sketch about an axis by an angle that is asked for. The axis is the sketch plane's own x axis, drawn in the view while the angle is asked. An outline with one straight side on the axis is turned into a solid with no hole; one that crosses the axis is refused, saying where: "the outline crosses the axis at (10, 0) and (0, 0)".</td></tr>
@@ -449,6 +462,35 @@ chain can lose either end segment. The picked parts are not touched.</p>
         <tr><td><code>Line</code></td><td></td><td>Draw a straight line on the drawing's sheet: click where it starts and where it ends. Each click snaps to the nearest drawn point of a view within reach, as an add-on's sheet tools do, and with <code>Ortho</code> on the line runs across or up the sheet; a green line follows the pointer from the first point, and <code>Esc</code> takes the first point back, or with none ends the command. The line is drawn in the drawing's line type, chosen under Line type in Drawing properties: thin, thick (printed as a view's visible edges), centre (long dash and short) or hidden (dashed). Right-click a line for its own Line Type, and for Attach to View, which makes a line drawn over a view move with the view when it is dragged or rescaled, or Detach from View, which leaves it where it is on the sheet. A click selects a line, its points show as handles to drag, and Delete takes it off. Each change is one undo step, the drawing's file keeps the lines, and the PDF and DXF exports carry them on their own layers: LINES, LINES_THICK, LINES_CENTRE and LINES_HIDDEN.</td></tr>
         <tr><td><code>Polyline</code></td><td></td><td>Draw lines through several points on the drawing's sheet: click each point, then press <code>Enter</code> to finish, with two points or more. The points snap, and follow <code>Ortho</code>, as <code>Line</code>'s do; <code>Esc</code> takes the last point back, or with none ends the command. The polyline is one line of the drawing's line type, and everything said of <code>Line</code> holds for it.</td></tr>
         <tr><td><code>Ortho</code></td><td><code>F8</code></td><td>Turn Ortho on or off: while it is on, each new segment of a <code>Line</code> or <code>Polyline</code> runs across or up the sheet, whichever is nearer the pointer.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3 id="project">Project</h3>
+    <p>The saved project checked against the state the user accepted (item 1267).
+Both commands work on the saved file, so a project with edits not saved is
+asked to be saved first. Nothing in the project is changed.</p>
+    <div class="tw" role="region" tabindex="0" aria-label="Table: Project">
+    <table>
+      <thead><tr><th scope="col">Action</th><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>Accept as Reference</code></td><td></td><td>Rebuild every part of the saved project and keep, for each by name, its volume, area, mass, centre of mass, bounding box, counts of faces, edges and holes, whether it is a valid solid, and a small picture, with the date and DX-CAD's version, in the folder beside the project named after it with <code>reference</code> on the end. The whole reference is replaced; a <code>tolerance.json</code> there, the user's own, is kept.</td></tr>
+        <tr><td><code>Check Project</code></td><td></td><td>Rebuild every part of the saved project and report, in the output pane and in the folder beside it named after it with <code>check</code> on the end (<code>report.txt</code>, <code>report.json</code> and <code>report.html</code>), the parts unchanged, the parts changed with each value's old and new figure, the parts added or removed and the parts that failed to build or are not valid solids; <code>report.html</code> shows each changed part's picture from the reference beside today's. A change counts when it is over the tolerance: 1e-6 relative for volume, area and mass and 1e-6 mm for positions and sizes, or what <code>tolerance.json</code> in the reference folder says, such as <code>{"relative": 1e-4, "length": 0.001}</code>. There is one report of every change and no per-change dismissing; when the changes are meant, <code>Accept as Reference</code> takes the whole new state. <code>dxcad check</code> does the same from a shell.</td></tr>
+        <tr><td><code>Watch and Export...</code></td><td></td><td>Tick the formats to write and the files to watch in a box (see The Watch and Export box). While it is on, each time a ticked file changes and has settled for a second, the saved project is rebuilt, every solid is checked, and the ticked formats are written into a new folder beside the project, named after it with <code>exports</code> on the end, then the date and the time to the minute (<code>bracket exports/2026-11-24 2105</code>), with a <code>report.txt</code> saying what changed, what was written and any failure in words. Earlier folders are never changed; a model that fails or a part that is not a valid solid writes only the report. It never changes the design. Opened again, the box stops it. <code>dxcad watch</code> does the same with no window.</td></tr>
+        <tr><td><code>Build Family...</code></td><td></td><td>A part family from a table (see The Build Family box): pick a part's script and a CSV table whose columns name the script's values (its top-level <code>NAME = value</code> lines, as the Parameters dock reads them), with a <code>name</code> column, one row a member, and tick the formats. Each row's values are written into the script, held to each value's own range, and the part is built, every solid checked, and the formats written into a folder beside the saved project named after it with <code>family</code> on the end, one folder a row under its name, with a <code>report.txt</code> saying what was built and, by their line, which rows failed and why; a row that fails leaves the others to build. The status bar says how many were built, and the report goes into the output pane. Values only: a cell holding a formula fails its row. Neither the design nor the script is changed. <code>dxcad family</code> does the same with no window (item 1270).</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3 id="tools">Tools</h3>
+    <p>The macro recorder (item 1271). A macro is plain Python of DX-CAD's own commands,
+written as you work and edited and run as any script. Nothing of the mouse, the
+keys or the time is kept.</p>
+    <div class="tw" role="region" tabindex="0" aria-label="Table: Tools">
+    <table>
+      <thead><tr><th scope="col">Action</th><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>Record Macro...</code></td><td></td><td>Name a <code>.py</code> file and start recording into it. From then on each command a box completes, such as Box..., Hole..., Fillet..., Text... or Rotate..., is written there as the part() line it writes into the model, in the order you do them: a part made is <code>plate = make_box(40.0, 30.0, 10.0)</code>, and a part changed is its new expression with the old one standing as its name, <code>plate = hole(plate, ...)</code>, <code>plate = fillet_all(plate, 1.0)</code>. A part the recording had not met is first read in as it stood. After the lines, <code>part('plate', plate)</code> registers each part they made or changed, so the file runs as a model. The file is written after every command. Undo is not taken out of a recording: edit the file. Typing in the model pane and running it is not recorded, and a command that writes no part() line, such as Mate..., writes nothing.</td></tr>
+        <tr><td><code>Stop Recording</code></td><td></td><td>End the recording and write the file; the status bar says how many lines of commands it holds.</td></tr>
+        <tr><td><code>Run Macro...</code></td><td></td><td>Pick a <code>.py</code> file and run it as any script is run: its text becomes the model and is run, one step for Undo; a script that fails leaves the model as it was. To change a macro, open it in any editor, or bring it into the model pane with File &gt; Import Script.</td></tr>
       </tbody>
     </table>
     </div>
@@ -511,7 +553,7 @@ last window left them.</p>
       <tbody>
         <tr><td><code>User Guide</code></td><td></td><td>Open this guide inside DX-CAD, in a help window of its own, at its first page. The pages are the ones DX-CAD was installed with, so it opens with no network.</td></tr>
         <tr><td><code>Help on This</code></td><td><code>F1</code></td><td>Open the guide at the topic of what you are at: the dialog that is open, the command a menu has highlighted or the toolbar button under the pointer, the command being carried out, or the panel the focus is in; see <a href="#the-help-window">The help window</a>. With none of those it opens the first page.</td></tr>
-        <tr><td><code>Licence...</code></td><td></td><td>Where this install's licence stands: free for 30 days from this install's first start, then a licence; editing locks at 23:59 UK time on the trial's last day (from 30 days before, the notice "Your 30-day trial ends on DATE", also shown at start 30, 14 and 7 days before). An install first started under 0.1.0 keeps until 23:59 UK time on 15 November 2026, if that is later than its 30 days. The paid add-ons, Fabrication, Drafting Pro and Architecture, are free through the trial while no licence key is held, and lock with editing on the lock day; the line under the status names them and the day, as the notices do. Type a key (DXC-XXXXX-XXXXX-XXXXX-XXXXX) and press Activate, or sign in with your email: type the address the licence was bought with, press Send code, type the six digits from the email and press Sign in (one licence activates at once; several are listed to choose from); Deactivate gives the seat back for another computer. An activated licence works offline for up to 14 days. With no trial or licence, every file still opens, shows and exports, and only editing and saving are locked. The box shows the install id the licence service counts a seat by.</td></tr>
+        <tr><td><code>Licence...</code></td><td></td><td>Where this install's licence stands: free for 30 days from this install's first start, then a licence; editing locks at 23:59 UK time on the trial's last day (from 30 days before, the notice "Your 30-day trial ends on DATE", also shown at start 30, 14 and 7 days before). An install first started under 0.1.0 keeps until 23:59 UK time on 15 November 2026, if that is later than its 30 days. The paid add-ons, Fabrication, Drafting Pro and Architecture, are free through the trial while no licence key is held, and lock with editing on the lock day; the line under the status names them and the day, as the notices do. Type a key (DXC-XXXXX-XXXXX-XXXXX-XXXXX) and press Activate, or sign in with your email: type the address the licence was bought with, press Send code, type the six digits from the email and press Sign in (one licence activates at once; several are listed to choose from); Deactivate gives the seat back for another computer; Refresh asks the licence service now for the licence's latest end date and products. An activated licence works offline for up to 14 days, never past the licence's end date. With no trial or licence, every file still opens, shows and exports, and only editing and saving are locked. The box shows the install id the licence service counts a seat by.</td></tr>
         <tr><td><code>Add-ons...</code></td><td></td><td>List every installed plugin with its version, publisher, licence state and whether it is enabled. Install from File... takes a plugin wheel (.whl), checks it is a DX-CAD plugin for this platform and plugin API, refusing it with the reason if not, and installs it into DX-CAD's own add-ons folder; Disable keeps the plugin picked installed but not loaded, Enable loads it again, and Remove uninstalls it. Each change takes effect when DX-CAD is restarted. <code>dxcad addons</code> does the same from the command line. While your trial makes Fabrication or Drafting Pro free and it is not installed, a line over the list says so, "Free during your trial: download Fabrication and install it with Help &gt; Add-ons &gt; Install from File.", with a Download button for each.</td></tr>
         <tr><td><code>Licences...</code></td><td></td><td>Show THIRD-PARTY-NOTICES.md as this copy of DX-CAD ships it: every library it runs on with its version and licence, and the LGPL texts in full.</td></tr>
         <tr><td><code>Keyboard Shortcuts</code></td><td></td><td>A table of every action that has a shortcut, by menu, action and keys, read from the window's own actions, with a box to search it. The same table is under <a href="#keyboard-shortcuts">Keyboard shortcuts</a> below.</td></tr>
@@ -783,23 +825,43 @@ Animations.</p>
 light, shadows and a quiet sky. Pick the Quality, Draft (quickest, grainy),
 Good (a clean picture for most stills) or Final (the cleanest, about four
 times as long as Good), with a line under it saying so; the View it is seen
-from, one of the seven standard views; the Size, 800 x 600, 1280 x 720,
+from: Current view (the 3D view as it is now, its eye, target and lens), then
+the project's named cameras by name, each exactly as saved (with none, a grey
+line there says View &gt; Save View as Camera... keeps one), then the seven
+standard views, the choice kept for each project (a remembered camera since
+removed opens at Current view, which the log says once); the Size, 800 x 600, 1280 x 720,
 1920 x 1080 or Square 1080 x 1080; and the Exposure in stops, -4 to 4, each
 stop twice as bright or half; and Remove the grain (denoise), ticked at
 first, which smooths the grain a quick render leaves while keeping edges,
 colours and shadows sharp; the Sky, Studio light at first, or Morning, Noon,
 Afternoon or Evening sun, Dusk or Night, a clear sky that lights the model
 and is drawn behind it; and an HDR picture, the path of a Radiance .hdr file
-that does so in place of the sky, or empty for none. Every setting is a value, never a formula.
+that does so in place of the sky, or empty for none; its ... button picks one
+in a file dialog showing .hdr pictures. Every setting is a value, never a formula.
 Render... closes the box, asks for the PNG and makes it under a bar that
 counts the samples, with Cancel, which stops it and leaves no file. Close
 shuts the box. The box keeps what it was last given for the next time. The
 presets and what each does are in Photo-real renders.
 Materials... opens the Render Materials box. Blender program is where
-blender.exe is, if Blender is installed (DX-CAD neither ships nor downloads
+blender.exe is (its ... button picks the program), if Blender is installed (DX-CAD neither ships nor downloads
 it), empty for none; once it is set, Render in Blender (Cycles) renders the
 same still in Blender, a program apart, under the same bar with Cancel
 (Rendering in Blender).</p>
+    <p>Finishes, at the foot of the box, gives the model's colours real textures
+from folders you have downloaded yourself (such as CC0 sets from Poly Haven;
+DX-CAD downloads nothing). Its table has a row per colour the parts have, the
+parts' names in the row's tip: the colour, a Texture folder typed or picked
+with its ... button (a folder holding NAME_diff, NAME_nor_gl or NAME_nor_dx and
+NAME_rough, .jpg or .png), one tile's side in mm and a sample of the colour
+map. A part with a finish of its own keeps it; every other part takes its
+colour's. Under the table, Ground plane under the model puts a square slab
+just under the model's lowest point, with its own folder (grey without one),
+tile and side (fit: three times the model's widest side). The table shows 15
+rows before it scrolls. Closing the box keeps what is set with the project,
+one undo step; a folder that holds no colour map is said on the status bar
+and changes nothing, and a folder that has gone since is drawn in its maps'
+average colour, which the log says. View &gt; Render..., Render Set in Blender
+and Render Pack all draw them.</p>
     <h3 id="the-render-materials-box">The Render Materials box</h3>
     <p>The Render box's Materials...: the finishes a part, or one of its faces,
 can take in a render, one row each: Plaster, Limestone, the two marbles,
@@ -813,12 +875,25 @@ of its range is not kept, and the line under the table says why. Grass and
 Lawn also have Stripe (mm), one mown stripe's width or None, Stripe angle, and
 Edge blades, short blades along the lawn's edges near a render's camera. Reset Row puts the row picked back as DX-CAD has it. Close
 shuts the box. The library: Photo-real renders.</p>
+    <p>New from folder..., under the table, makes a finish from a folder of texture
+maps you have, such as a free CC0 set from Poly Haven: pictures named
+NAME_diff (the colour), NAME_nor_gl or NAME_nor_dx (the normal map) and
+NAME_rough (roughness), .jpg or .png, with or without their size after them
+(NAME_diff_2k.jpg). Type the side of one tile in mm in the field beside it
+first. The finish is called NAME, is kept in the project with its folder
+(relative to the project where it can be), and is listed under the button.
+A photo-real render draws its maps, and the .glb handed to Blender carries
+them. If the folder is gone later, the render draws the finish in its maps'
+average colour and the log says so once. Nothing is downloaded. A part is
+given it as it is given any finish: by an add-on, <code>window.set_finish</code>, or an
+assistant's <code>set_finish_folder</code>.</p>
     <h3 id="the-render-set-box">The Render Set box</h3>
     <p>File &gt; Render Set in Blender...: the project's render set, a row a picture,
 in a table of Camera, Sky, Time, Date, Exposure, Quality, Size, Lamps and
 Name. Add Row and Remove Row change the rows, which are kept in the project
 file as one undo step. Folder is where the pictures and the contact sheet
-go, with Browse...; Blender program is where blender.exe is. Tick Render
+go, picked with its ... button; Blender program is where blender.exe is,
+with a ... button too. Tick Render
 every row again to render even a row done before from the same model and
 settings. Render starts Blender for every row in one go; Cancel shuts the
 box and changes nothing. What each column takes is in
@@ -830,21 +905,65 @@ window stays free while it runs. Cancel stops Blender; once every row has
 ended it becomes Close, and the line above it says how the set went and
 where the contact sheet is.</p>
     <h3 id="the-render-pack-box">The Render Pack box</h3>
-    <p>File &gt; Render Pack...: the project's render pack. Cameras lists the named
-cameras and the standard views to tick; none ticked is every named camera.
-Lenses, mm, takes lens variants such as 18, 24, 35; Heights, Times of day,
+    <p>File &gt; Render Pack...: the project's render pack. Stage stands at the top,
+under the opening words: Render drafts or Render ticked at final (or
+Walkthrough film, below). It opens at Render drafts unless the folder holds
+drafts with ticks. Cameras is a drop-down of
+ticks over the named cameras and the standard views: its list shows 15 at a
+time under Select all and Clear, scrolling past them, and stays open while
+you tick, so several are ticked in one go. Closed, it says what is ticked:
+"No camera ticked: every named camera", the names of up to three, or "7 of 22
+cameras"; none ticked is every named camera.
+Lenses, mm, is a drop-down of ticks over 14, 18, 24, 28, 35, 50, 85 and 135
+mm, "Each camera's own lens" with none ticked, and Another lens takes one more
+of your own; Times of day is a drop-down of ticks over the seven times,
+closed saying "noon, dusk", "5 of 7 times" or, with none ticked, "No time
+ticked: the .hdr pictures, else the studio light"; Heights,
 Dates and Skies are ticked; .hdr pictures takes files or folders separated by
-semicolons; Exposures, stops, takes brackets such as -1, 0, 1; Depth of field
+semicolons: its ... button picks several .hdr files at once and Folder...
+a folder of them; Exposures, stops, takes brackets such as -1, 0, 1; Depth of field
 and Lamps are ticked on, off or both. At most is the limit the crossing is
-thinned to, evenly, and Struck out names pictures left out. Draft size and
-Final size are each stage's. Folder is where the stages go, with Browse...;
-Blender program is where blender.exe is. Stage is Render drafts or Render
-ticked at final; Drafts to render at final quality lists the drafts in the
-folder, ticked as their contact sheet says. Tick Render every picture again to
+thinned to, evenly. Struck out is a drop-down of ticks over the pictures the
+pack would make, named as the drafts are, each one ticked left out, closed
+saying "None struck out" or "3 struck out"; the field under it takes more
+names, typed (a recipe of over 2000 pictures is not listed: type the names).
+Draft size and Final size are each stage's, drop-downs of common sizes that
+can still be typed as WIDTH x HEIGHT. Folder is where the stages go, picked with its
+... button; Blender program is where blender.exe is, with a ... button too.
+Drafts to render at final quality is a drop-down of ticks
+over the drafts in the folder, ticked as their contact sheet's picked.txt
+says: its list shows 15 at a time under Select all and Clear and stays open
+while you tick, and closed it says "No draft ticked", the one ticked, or "7 of
+48 drafts". Render with Stage at Final and no draft ticked says so, naming
+this box, and lights it up. Tick Render every picture again to
 render even a picture done before. Render keeps the recipe and starts Blender;
 Cancel shuts the box and changes nothing. While Blender renders, the
 Render Set bars show each picture. More in
+Photo-real renders.
+Stage's third choice, Walkthrough film, makes a film from the camera pairs
+named such as "01-gates A" and "01-gates B", one shot each in name order
+(item 1250). Its settings take input only then: Film quality (Preview or
+Final), Frame rate (24, 25 or 30 frames a second), Seconds per shot, and
+Speed in mm a second, "none" to use the seconds per shot. While Blender
+renders, a bar per shot moves, a shot whose frames are all rendered before
+saying reused; the film and its report go into a new dated folder under the
+folder's walkthrough folder, and the status bar says where. More in
 Photo-real renders.</p>
+    <h3 id="the-save-view-as-camera-box">The Save View as Camera box</h3>
+    <p>View &gt; Save View as Camera...: the 3D view as it is now, kept as a named
+camera in the project (item 1236). Name is what Render Pack... and Render Set
+in Blender... list it by; Save stays greyed until it has one. Eye height is
+where the eye stands, in mm, filled from the view; Standing (1.6 m) puts it at
+a standing person's eye. Keep verticals upright shifts the frame rather than
+tilting the camera, as an architect's lens does; a camera looking straight
+down or up keeps none. Lens is in mm on a full-frame camera, filled with the
+lens that sees what the view sees across. Save keeps it as one undo step;
+Cancel keeps nothing.</p>
+    <h3 id="the-cameras-box">The Cameras box</h3>
+    <p>View &gt; Cameras...: the project's named cameras, however they were made (this
+window, an assistant's set_camera or an add-on). Go To, or a double-click,
+looks through the camera picked; type a new name and click Rename to call it
+that; Remove takes it away. Each change is one undo step (item 1236).</p>
     <h3 id="the-bill-of-materials-box">The Bill of Materials box</h3>
     <p>Model &gt; Bill of Materials...: the parts as lines, with how many of each,
 volume, mass and size. Save CSV... writes the same table to a file; Close
@@ -928,6 +1047,16 @@ and press Activate, or sign in with the email address the licence was
 bought with: Send code, then the six digits from the email and Sign in.
 Deactivate gives the seat back for another computer. The box shows the
 install id a seat is counted by.</p>
+    <p>Refresh, beside Deactivate, asks the licence service now for this licence's
+latest state: after a licence is extended or given an add-on on the server,
+press it and the box shows the new end date and products, with no restart.
+While it waits the buttons are greyed and the box says "Checking...". If it
+could not ask, the box says why in words: the service could not be reached,
+"Too many checks, try again in a minute.", or the service's own refusal (a
+seat released elsewhere says so, and the licence is no longer used on this
+computer). Refresh is greyed, its tip saying why, while DX-CAD is set to work
+offline or no licence is activated on this computer (a trial).
+<code>dxcad licence refresh</code> does the same from the command line.</p>
     <p>Licences go on sale on 1 November 2026, or the day the release's latest.json
 names. Until that day, Activate, Send code and Sign in contact nothing: each
 says, in a box titled "Licences from 1 November 2026", that licences (a paid
@@ -946,14 +1075,32 @@ to DX-CAD's log, with no key, code, email or token in it. latest.json may
 also name a day no trial ends before (its <code>trial_until</code>): a trial that would
 end sooner then locks at 23:59 UK time on that day, and the box and the
 notices say that day.</p>
-    <p>An activated licence is checked online at least every 14 days: at each start
-and every 8 hours while DX-CAD is open, the status bar saying "Checking the
-licence..." at a start that needs it until the answer comes. If it could
+    <p>An activated licence is checked online at least every 14 days: once at every
+start, whether or not it is due, and every 8 hours while DX-CAD is open when
+it is due, the status bar saying "Checking the licence..." at a start that
+needs it until the answer comes. DX-CAD never waits on the check, and if it
+fails the licence as last checked is kept. If it could
 not be (the computer offline that long, or the clock set back past the last
 check), the box, the status bar and the command line say "Your licence could
 not be checked online in the last 14 days", not that a trial has ended; the
 next start with the network back checks it again with nothing typed, and the
 key box holds the key last used, ready to activate again.</p>
+    <p>With a licence held, the top of Help &gt; Licence says it in three plain lines:
+"Licensed until 30 November 2027" (or "Licensed, no end date"), "Licence 3, 1
+seat", and "Works offline until 9 December 2026, then checks in", with the
+products the licence holds named under them. Once a key is activated the key
+box is cleared and shows only the key's hint, "Key ending" and its last group,
+never the whole key.</p>
+    <p>With the trial over and no licence held, every start shows a box that does
+not wait: the trial has ended, opening, viewing and exporting are still free,
+editing and saving need a licence, with a "Buy a licence" link to the site,
+"Enter a key..." to open Help &gt; Licence, and a tick "Don't remind me again"
+that keeps the box away at later starts. Help &gt; Licence says the same either
+way. Connect Claude Desktop on the start page is greyed then, its tip "Needs
+a licence: your trial has ended. Enter a key in Help &gt; Licence.", and a DX-CAD
+server Claude Desktop starts still starts, answering every tool call with the
+same words, so Claude Desktop shows the reason; both work again as soon as a
+licence is held.</p>
     <p>DX-CAD keeps the latest date and time it has seen on this computer, a moment
 and nothing else, and never moves it back. If the computer's clock is set
 more than a day before it and no licence is active, the box and the status
@@ -989,6 +1136,27 @@ tick, shown or not. Enter in the search field does not make the sheets.</p>
     <p>"Show the flat pattern on sheet metal parts' sheets", ticked at first,
 gives the sheet of each sheet metal part a fifth view, its flat pattern;
 with it off the sheets are made with their four views alone.</p>
+    <h3 id="the-watch-and-export-box">The Watch and Export box</h3>
+    <p>Project &gt; Watch and Export... (item 1268): five ticks for the formats, STEP,
+STL, DXF of flats and drawings, PDF of drawings and PNG pictures, and a
+drop-down of ticks for the files to watch: the project itself and the
+scripts and tables beside it (.py, .csv, .tsv, .txt, .json, .xlsx), all
+ticked at first. Watch is on once a format and a file are ticked. While
+watching, the box opens with the ticks in use and Stop Watching beside Watch.</p>
+    <h3 id="the-build-family-box">The Build Family box</h3>
+    <p>Project &gt; Build Family... (item 1270): the part's script and the table, each a box
+with its "..." button, Python scripts and CSV tables, starting in the project's
+folder, and five ticks for the formats, STEP, STL, DXF of flats and drawings, PDF
+of drawings and PNG pictures. Build is on once both paths are given and a format
+is ticked; the box opens with what it was last given.</p>
+    <h3 id="the-wall-from-photo-box">The Wall from Photo box</h3>
+    <p>File &gt; Wall from Photo... (item 1275): the photo, a box with its "..." button
+for JPEG and PNG pictures; the lens's k1, k2 and focal length in pixels, left blank
+to use the photo's own values or none; the rectangle's width and height and a check
+length in mm; and two views, the photo and the squared photo, each panned with a right
+or middle drag and zoomed with the wheel. A click on the photo marks a corner, red, up
+to four, then two check points, blue; Clear Points starts again. Square Up is on once
+four corners are clicked; Keep with Project once the photo is squared.</p>
     <h3 id="the-recovery-box">The recovery box</h3>
     <p>Shown at the start when DX-CAD did not close cleanly: the tabs that had
 changes not saved, each by its name and when it was kept. Recover opens
@@ -1027,11 +1195,11 @@ valid, its open shells and its size, with a warning when it is under 1 mm or ove
 the lines, arcs and circles on each, the closed loops, what will be left out and its
 extents. 3. Place: STEP as one part or a part per solid, named from the file, its
 scale and the units to read it in where the file says the wrong ones; DXF on which
-plane, its scale and which layers. 4. Summary of what Finish adds. Finish writes it
-into the model (<code>import_step</code>, or the DXF's sketch as its own lines) and runs it, one
-step for Undo; Cancel adds nothing. After a DXF the window works in 2D drafting, and
-a STEP brought in while in 2D drafting turns it to 3D modelling; the status bar says
-so. Nothing is previewed: the parts appear after Finish.</p>
+plane, its scale and which layers, a drop-down of ticks with Select all and Clear,
+every layer ticked to start, closed saying the layers ticked or "5 of 12 layers".</p>
+    <ol>
+      <li>Summary of what Finish adds. Finish writes it into the model (<code>import_step</code>, or the DXF's sketch as its own lines) and runs it, one step for Undo; Cancel adds nothing. After a DXF the window works in 2D drafting, and a STEP brought in while in 2D drafting turns it to 3D modelling; the status bar says so. Nothing is previewed: the parts appear after Finish.</li>
+    </ol>
     <h3 id="the-edit-mate-box">The Edit Mate box</h3>
     <p>Model &gt; Edit Mate..., or a mate's row in the Feature tree right-clicked or
 double-clicked: the two parts and the face, hole or plane each names, shown
@@ -1051,6 +1219,35 @@ set by +90, -90 or 180. While it is up the view shows the axis as a thin line
 and one preview, of the parts where OK would put them. A value that is not a
 number, or an angle of 0, is named under the fields and OK waits. OK turns
 them, one step for Undo; Cancel leaves everything as it was.</p>
+    <h3 id="the-box-box">The Box box</h3>
+    <p>Model &gt; Box... (item 1281): the new part's name, the first of box, box_2 ...
+that no part has, then its width (X), depth (Y) and height (Z) in mm, each
+more than 0. A name another part has, or a size that is not one, is named
+under the fields and OK waits. OK writes the part's line and runs the model,
+one step for Undo; Cancel changes nothing.</p>
+    <h3 id="the-hole-box">The Hole box</h3>
+    <p>Model &gt; Hole..., with one flat face picked (item 1281): the part and the way
+the face faces, shown; the hole's centre in mm in the model, where the face
+was clicked or else its middle, dropped onto the face; the diameter; and the
+depth, or Through, which greys the depth. A value that is not a number, or a
+diameter or depth of 0, is named under the fields and OK waits. OK writes the
+drill into the part's line and runs the model, one step for Undo; a centre
+whose hole would not lie wholly on the face is refused by the run and the
+model stays as it was.</p>
+    <h3 id="the-fillet-box">The Fillet box</h3>
+    <p>Model &gt; Fillet..., with a part or edges of one part picked (item 1281): the
+part, shown; the radius in mm; and the edges, every edge of the part, or the
+edges picked (offered, and chosen first, when edges are picked). OK tries the
+fillet once; a fillet the part cannot take is said in words and nothing is
+written. Otherwise the fillet is written into the part's line and the model
+run, one step for Undo.</p>
+    <h3 id="the-save-wall-dxf-box">The Save Wall DXF box</h3>
+    <p>Sketch &gt; Save Wall DXF... (item 1276): on the left every straight line traced, each
+with its figure, its layer, its length and its ends; on the right the dimensions
+placed, numbered in the order you placed them. Pick a traced line and Add
+Dimension to place one after the others; pick a placed one and Remove to take it
+out, the rest keeping their order. Nothing is placed for you. Save writes the DXF;
+Cancel writes nothing.</p>
     <h3 id="the-title-block-dialog">The Title Block dialog</h3>
     <p>File &gt; Title Block...: the fields filled in once for every drawing,
 company, drawn by, checked by, material, finish, general tolerance, drawing
