@@ -3,6 +3,180 @@
 What each release of DX-CAD brings, in plain words, newest first. The full
 record of every change is in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.1.9
+
+An update to 0.1.8, 26 November 2026. It installs over 0.1.8, and your
+files, settings and add-ons are kept. A photo of a wall becomes a drawing at
+true scale; projects can be checked, watched and built as families from a
+table; what you do in the boxes can be recorded as a script; renders make a
+walkthrough film; and Help > Licence says plainly when your licence ends.
+
+### Rendering
+
+- Every render of a project can make a walkthrough film, an MP4 in a dated
+  folder, and only the frames that see a changed part are rendered again.
+  <!-- 1250, 1252, 1253 -->
+- View > Render... renders from a named camera or what the 3D view shows,
+  and remembers the choice for each project. <!-- 1256 -->
+- The Render box sets finishes from your texture folders for each of the
+  model's colours and for the ground. <!-- 1257 -->
+- Render Pack's box keeps its stage in sight, and its lenses, the pictures
+  to leave out and the drafts to render at final quality are drop-downs of
+  ticks. <!-- 1258, 1259 -->
+
+### Modelling
+
+- Model > Box..., Hole... and Fillet... each write one line of your model
+  and run it. <!-- 1281 -->
+- Tools > Record Macro... writes what you do in DX-CAD's boxes as a Python
+  script to read, edit and run with Run Macro.... <!-- 1271 -->
+- Check Project rebuilds every part and reports what changed since the
+  reference you accepted, with no cloud; Watch and Export runs your script
+  and exports when its files change; checks you write run after every
+  rebuild; and Build Family... makes one part and its files for each row of
+  a table. <!-- 1267, 1268, 1269, 1270, 1272 -->
+
+### Sheet metal
+
+- Flat patterns can carry curved fold lines, which DX-CAD Fabrication uses
+  for duct seams. <!-- 1265 -->
+
+### Drawings
+
+- File > Wall from Photo... squares a photo of a flat wall at true scale
+  from four corners you click and the sizes you type; trace it with the
+  sketch tools over the photo, on layers, and Sketch > Save Wall DXF...
+  writes the drawing with your dimensions and a note of its accuracy.
+  <!-- 1275, 1276, 1282 -->
+
+### Window
+
+- Every box where you type a file or folder has a "..." button, and every
+  list in a box shows 15 rows when it has that many. <!-- 1247, 1255 -->
+- File > Export 3D Web Page... gives the page review and markup tools.
+  <!-- 1279 -->
+- The web page's Markup holds the view still and has a bar of its own:
+  revision clouds, arrows, pen and notes in the colour and weight you
+  choose, Undo, and Save PNG or Share the marked-up picture. <!-- 1309 -->
+
+### Add-ons and the plugin API
+
+- Plugin API 10: add-ons can write their own walkthrough films with
+  window.write_video. Add-ons built for 0.1.8 load as before. <!-- 1254 -->
+
+### Licensing
+
+- Help > Licence says when your licence ends, its seats and until when it
+  works offline, in three plain lines with its products, and shows only the
+  end of your key once it is activated. <!-- 1285 -->
+- When the trial has ended, a notice at start says what still works, with a
+  link to buy and "Don't remind me again"; Connect Claude Desktop is greyed
+  and says why. <!-- 1286, 1287 -->
+
+### Install
+
+- 0.1.9 installs over 0.1.8. Releases are now made by one workflow that
+  builds, signs and publishes DX-CAD and its SDK together.
+  <!-- 1245, 1249, 1251, 1260, 1261, 1263, 1266, 1274, 1277, 1278, 1280,
+  1283, 1284 -->
+
+### Fixes
+
+- "Please wait" shows in the Windows build while a file opens or a model
+  builds. <!-- 1262, 1264 -->
+- A long, quiet stretch of the test suite is no longer taken for a hang.
+  <!-- 1273 -->
+
+### Known limitations
+
+- Wall from Photo works on one photo of one flat wall: only that plane is
+  true to scale, and lines are traced by hand with the sketch tools. How the
+  squared photo looks under the 3D view is still to be checked by eye.
+- Check Project reports every measured change over your tolerance in one
+  report, and you accept the whole new reference or not. Watch and Export
+  only runs your script and exports.
+- On macOS, hidden lines in some very complex drawings can differ slightly
+  from Windows and Linux; a fix is coming. <!-- 1300 -->
+- Those of 0.1.8, 0.1.7, 0.1.6 and 0.1.0, below, still hold.
+
+## 0.1.8
+
+An update to 0.1.7, 21 November 2026. It installs over 0.1.7, and your
+files, settings and add-ons are kept. Your own texture maps make finishes,
+the 3D view can be kept as a camera, every render shows how far it has got
+with Cancel, and big files say they are opening. Help > Licence can check
+your licence at once, so a licence extended on the server shows without a
+wait. Drafting Pro's Balloon View on a big assembly no longer ends DX-CAD.
+
+### Rendering
+
+- A finish from your own folder of texture maps, such as a free CC0 set,
+  made with New from folder... in the Render box's Materials: renders draw
+  its colour, normal and roughness maps, Blender gets them too, and the
+  project keeps it. <!-- 1241 -->
+- View > Save View as Camera... keeps what the 3D view shows as a named
+  camera, for close-ups and rooms, and View > Cameras... goes to, renames
+  or removes them. <!-- 1236 -->
+- Every render shows the picture it is on, its percent, the time so far and
+  the time left, with Cancel, and the window stays free while it renders.
+  <!-- 1234 -->
+- Render packs frame the standard views whole, and sunrise, sunset, dusk
+  and hazy skies come out well exposed. <!-- 1235 -->
+- Render Pack's Cameras is a drop-down of ticks showing 15 cameras at a
+  time, with Select all and Clear, and says what is ticked when closed.
+  <!-- 1246 -->
+
+### Drawings
+
+- A saved drawing opens at the levels of detail it was saved with, in
+  seconds. <!-- 1214, 1239 -->
+
+### Window
+
+- When a file takes more than half a second to open, a small box says
+  "Opening NAME, please wait..." and what it is doing. <!-- 1232 -->
+
+### Agents and Claude Desktop
+
+- A notice in the window's corner, and a line on the status bar, say when
+  Claude Desktop connects or disconnects; Settings > Runs turns the notice
+  off. <!-- 1233 -->
+
+### Licensing
+
+- Help > Licence has a Refresh button that asks the licence service now and
+  shows your licence's new end date and products, and every start checks
+  the licence once; `dxcad licence refresh` does the same from the command
+  line. <!-- 1244 -->
+
+### Install
+
+- 0.1.8 installs over 0.1.7, and the test suite's macOS and Linux runs were
+  put right after 0.1.7's, the steel structure example's braces put back to
+  back for it. Add-ons built for 0.1.7 load as before.
+  <!-- 1231, 1242, 1243, 1248 -->
+
+### Fixes
+
+- Drafting Pro's Balloon View on a big assembly could end DX-CAD; it no
+  longer can. <!-- 1237 -->
+- The Parts dock's properties scroll where the window is short, so DX-CAD
+  fits a 1366 x 768 screen with every toolbar shown, and a photo-real render
+  on Linux tidies up in the right order. <!-- 1238 -->
+
+### Known limitations
+
+- Blender's pictures are still not checked by eye for this release: the
+  tests use a stand-in for Blender. DX-CAD's own renderer needs the graphics
+  card's OpenGL, and on macOS it does not render from the command line or
+  for an assistant.
+- A finish made from a folder is given to a part by an add-on or an
+  assistant; the window itself has no command for it yet. It reads the
+  pictures OCCT and Qt can read, .jpg and .png.
+- A drawing view saved at Outline or Sub-assemblies takes a few seconds the
+  first time Balloon View asks for its regions on a big model.
+- Those of 0.1.7, 0.1.6 and 0.1.0, below, still hold.
+
 ## 0.1.7
 
 An update to 0.1.6, 20 November 2026. It installs over 0.1.6, and your
