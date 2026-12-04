@@ -1047,7 +1047,7 @@ def architecture_launch_page(shell, root):
     out.append('    </ul>')
     out.append('    <h2>Trial and licence</h2>')
     add_on = ARCH_BUY["add-on"]
-    out.append('    <div class="box"><p>%s</p><p>Architecture is GBP 169 per user for a year, beside a '
+    out.append('    <div class="box"><p>%s</p><p>Architecture is GBP 169 per user a year, renewing each year until you cancel, beside a '
                'DX-CAD licence; DX-CAD Pro includes it. %s</p></div>'
                % (esc(trial or ""), ('Already have DX-CAD? <a href="%s">Buy the add-on on its own</a>, paying with the '
                                      'email address your DX-CAD licence is under.'
