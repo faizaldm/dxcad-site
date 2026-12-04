@@ -1006,7 +1006,9 @@ def test_search_json_is_ascii_one_page_a_line_and_not_huge():
     text.encode("ascii")
     assert text.startswith("[\n") and text.endswith("]\n")
     assert len(text.split("\n")) == len(search_list()) + 3     # the brackets, and the end
-    assert len(text) < 400 * 1024
+    # DX-CAD 0.1.10: 436 KB with its release notes and new examples; 512 KB, about one
+    # small picture, is still quick for the search page to read.
+    assert len(text) < 512 * 1024
 
 
 def test_search_page_is_plain_javascript_from_here_and_nothing_else():

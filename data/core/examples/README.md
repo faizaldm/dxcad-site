@@ -27,21 +27,26 @@ the plane of a face of a part already built.
 | [channel.py](channel.py) | A lipped channel, its width, depth and lips dimensioned to the outside. |
 | [clip.py](clip.py) | A cable clip, drawn with arcs. |
 | [corner_post.py](corner_post.py) | A door corner post bent from one 1.5 mm sheet, with flanges on its flanges' edges. |
+| [crank_slider.py](crank_slider.py) | A crank and slider, a piston's motion, its loop closed by a hinge and solved as the crank turns. |
 | [door.py](door.py) | A door hung on one hinge sub-assembly used twice, from door-hinge.dxcasm. |
+| [door_stay.py](door_stay.py) | A door on its hinge held by a folding stay, its loop closed by a hinge, solved as it opens. |
 | [drawn_bracket.py](drawn_bracket.py) | An angle bracket with its drawing, drawn_bracket.dxcdrg, on an ISO A3 sheet. |
 | [enclosure.py](enclosure.py) | A box and its lid, two parts from one model. |
 | [engine_inline4.py](engine_inline4.py) | Inline-four DOHC petrol engine, cut away. |
 | [flange.py](flange.py) | A pipe flange with a bolt circle. |
+| [four_bar.py](four_bar.py) | A four-bar linkage, crank and rocker, its loop closed by a hinge and solved as the crank turns. |
 | [funnel.py](funnel.py) | A funnel, a thin wall turned about its axis. |
 | [gearbox.py](gearbox.py) | A two-stage helical speed reducer, its cover cut away to show the gear train. |
 | [handle.py](handle.py) | A bent handle, a round bar swept along a path. |
 | [knob.py](knob.py) | A scalloped knob with a pocket for a captive nut. |
 | [mated_enclosure.py](mated_enclosure.py) | A round enclosure whose lid is placed on its base by two mates. |
 | [mitred_door.py](mitred_door.py) | A 1000 x 800 cabinet door bent from 2 mm steel, its return lips mitred at the corners. |
+| [propeller_takeoff.py](propeller_takeoff.py) | A propeller aircraft's take-off, played by a motion timeline: spin up, taxi, rotate, climb. |
 | [race_car_frame.py](race_car_frame.py) | A Formula Student race car: tubular spaceframe chassis and running gear. |
 | [rack.py](rack.py) | A welded rack frame on castors, from plain parts. |
 | [relieved_tray.py](relieved_tray.py) | A sheet metal tray with two relieved flanges and two holes in its base. |
 | [robot_arm.py](robot_arm.py) | A six-axis industrial robot arm in a working pose, with a parallel gripper. |
+| [scissor_lift.py](scissor_lift.py) | A two-stage scissor lift, four loops closed by hinges and driven by one slider. |
 | [sheet_door.py](sheet_door.py) | A cabinet door bent from 1.5 mm mild steel, with flanges and return lips. |
 | [steel_structure.py](steel_structure.py) | A two-level industrial steel platform, 3 x 2 bays. |
 | [tight_fits.py](tight_fits.py) | A shaft in a housing with two collars and a cover, at fits of 0.05 to 0.2 mm. |
@@ -54,6 +59,12 @@ by mates (mated_enclosure.py, bolt_mate.py), a sub-assembly used twice
 (drawn_bracket.py). Two keep a file beside them: door.py uses
 door-hinge.dxcasm, and drawn_bracket.dxcdrg is the bracket's drawing.
 `dxcad examples door` copies the file along with the model.
+propeller_takeoff.py moves: its timeline spins the propeller up, rolls the
+aircraft down the runway, lifts its nose and climbs away (item 1352).
+four_bar.py and crank_slider.py are closed linkages: their last joint closes
+the loop, solved for each crank angle as drive() turns the crank (item 1354);
+scissor_lift.py and door_stay.py are built from them, and `dxcad interference
+MODEL --motion SECONDS` says where parts overlap while one moves (item 1355).
 
 Five are whole machines of some two hundred to four hundred parts each:
 gearbox.py, engine_inline4.py, robot_arm.py, race_car_frame.py and

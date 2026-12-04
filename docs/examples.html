@@ -152,21 +152,26 @@ the plane of a face of a part already built.</p>
         <tr><td><a href="/examples/channel.html">channel.py</a></td><td>A lipped channel, its width, depth and lips dimensioned to the outside.</td></tr>
         <tr><td><a href="/examples/clip.html">clip.py</a></td><td>A cable clip, drawn with arcs.</td></tr>
         <tr><td><a href="/examples/corner_post.html">corner_post.py</a></td><td>A door corner post bent from one 1.5 mm sheet, with flanges on its flanges' edges.</td></tr>
+        <tr><td><a href="/examples/crank_slider.html">crank_slider.py</a></td><td>A crank and slider, a piston's motion, its loop closed by a hinge and solved as the crank turns.</td></tr>
         <tr><td><a href="/examples/door.html">door.py</a></td><td>A door hung on one hinge sub-assembly used twice, from door-hinge.dxcasm.</td></tr>
+        <tr><td><a href="/examples/door_stay.html">door_stay.py</a></td><td>A door on its hinge held by a folding stay, its loop closed by a hinge, solved as it opens.</td></tr>
         <tr><td><a href="/examples/drawn_bracket.html">drawn_bracket.py</a></td><td>An angle bracket with its drawing, drawn_bracket.dxcdrg, on an ISO A3 sheet.</td></tr>
         <tr><td><a href="/examples/enclosure.html">enclosure.py</a></td><td>A box and its lid, two parts from one model.</td></tr>
         <tr><td><a href="/examples/engine_inline4.html">engine_inline4.py</a></td><td>Inline-four DOHC petrol engine, cut away.</td></tr>
         <tr><td><a href="/examples/flange.html">flange.py</a></td><td>A pipe flange with a bolt circle.</td></tr>
+        <tr><td><a href="/examples/four_bar.html">four_bar.py</a></td><td>A four-bar linkage, crank and rocker, its loop closed by a hinge and solved as the crank turns.</td></tr>
         <tr><td><a href="/examples/funnel.html">funnel.py</a></td><td>A funnel, a thin wall turned about its axis.</td></tr>
         <tr><td><a href="/examples/gearbox.html">gearbox.py</a></td><td>A two-stage helical speed reducer, its cover cut away to show the gear train.</td></tr>
         <tr><td><a href="/examples/handle.html">handle.py</a></td><td>A bent handle, a round bar swept along a path.</td></tr>
         <tr><td><a href="/examples/knob.html">knob.py</a></td><td>A scalloped knob with a pocket for a captive nut.</td></tr>
         <tr><td><a href="/examples/mated_enclosure.html">mated_enclosure.py</a></td><td>A round enclosure whose lid is placed on its base by two mates.</td></tr>
         <tr><td><a href="/examples/mitred_door.html">mitred_door.py</a></td><td>A 1000 x 800 cabinet door bent from 2 mm steel, its return lips mitred at the corners.</td></tr>
+        <tr><td><a href="/examples/propeller_takeoff.html">propeller_takeoff.py</a></td><td>A propeller aircraft's take-off, played by a motion timeline: spin up, taxi, rotate, climb.</td></tr>
         <tr><td><a href="/examples/race_car_frame.html">race_car_frame.py</a></td><td>A Formula Student race car: tubular spaceframe chassis and running gear.</td></tr>
         <tr><td><a href="/examples/rack.html">rack.py</a></td><td>A welded rack frame on castors, from plain parts.</td></tr>
         <tr><td><a href="/examples/relieved_tray.html">relieved_tray.py</a></td><td>A sheet metal tray with two relieved flanges and two holes in its base.</td></tr>
         <tr><td><a href="/examples/robot_arm.html">robot_arm.py</a></td><td>A six-axis industrial robot arm in a working pose, with a parallel gripper.</td></tr>
+        <tr><td><a href="/examples/scissor_lift.html">scissor_lift.py</a></td><td>A two-stage scissor lift, four loops closed by hinges and driven by one slider.</td></tr>
         <tr><td><a href="/examples/sheet_door.html">sheet_door.py</a></td><td>A cabinet door bent from 1.5 mm mild steel, with flanges and return lips.</td></tr>
         <tr><td><a href="/examples/steel_structure.html">steel_structure.py</a></td><td>A two-level industrial steel platform, 3 x 2 bays.</td></tr>
         <tr><td><a href="/examples/tight_fits.html">tight_fits.py</a></td><td>A shaft in a housing with two collars and a cover, at fits of 0.05 to 0.2 mm.</td></tr>
@@ -180,7 +185,13 @@ by mates (mated_enclosure.py, bolt_mate.py), a sub-assembly used twice
 (door.py), raised text (the nameplate of gearbox.py) and a drawing document
 (drawn_bracket.py). Two keep a file beside them: door.py uses
 door-hinge.dxcasm, and drawn_bracket.dxcdrg is the bracket's drawing.
-<code>dxcad examples door</code> copies the file along with the model.</p>
+<code>dxcad examples door</code> copies the file along with the model.
+propeller_takeoff.py moves: its timeline spins the propeller up, rolls the
+aircraft down the runway, lifts its nose and climbs away (item 1352).
+four_bar.py and crank_slider.py are closed linkages: their last joint closes
+the loop, solved for each crank angle as drive() turns the crank (item 1354);
+scissor_lift.py and door_stay.py are built from them, and <code>dxcad interference
+MODEL --motion SECONDS</code> says where parts overlap while one moves (item 1355).</p>
     <p>Five are whole machines of some two hundred to four hundred parts each:
 gearbox.py, engine_inline4.py, robot_arm.py, race_car_frame.py and
 steel_structure.py. Each opens drawn light, so that it builds in a few

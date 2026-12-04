@@ -16,7 +16,9 @@ convex-hull cover profile extruded and shelled by booleans, circular
 patterns of balls, rollers and bolts, place() for the eye bolts,
 part numbers and properties on each part, and 3D text on the nameplate.
 Change a module or a tooth count and the centre distances, housing, cover
-and bearings follow; CUTAWAY = False closes the cover.
+and bearings follow; CUTAWAY = False closes the cover. Its gear train turns:
+drive() names the input shaft and its speed, and gear and same relations,
+their ratios the tooth counts below, turn the rest (Model > Play Motion).
 
 As it opens the teeth are drawn with straight flanks and the two big gears
 with flat faces, so the model builds in a few seconds. FLANK = 4 draws each
@@ -1154,3 +1156,20 @@ for k in range(6):
         (-90, 0, 0),
         number="ISO4032-M12",
     )
+
+# ---------------------------------------------------------------- the train turning
+# The relations say how turning one part turns another, and place nothing; the
+# ratios are the tooth counts above, so the output turns at the input over RATIO.
+INPUT_RPM = 1450.0  # a four-pole motor
+mate("stage1_gear", "", "input_pinion_shaft", "", "gear", (Z2, Z1))
+mate("input_key", "", "input_pinion_shaft", "", "same")
+for name in ("intermediate_shaft", "stage2_pinion", "intermediate_key_1", "intermediate_key_2"):
+    mate(name, "", "stage1_gear", "", "same")
+mate("output_gear", "", "stage2_pinion", "", "gear", (Z4, Z3))
+turning_with_output = ["output_shaft", "output_key", "coupling_key", "coupling_hub_drive",
+                       "coupling_hub_driven", "driven_shaft"]
+for k in range(6):
+    turning_with_output += [f"coupling_bolt_{k + 1}", f"coupling_nut_{k + 1}"]
+for name in turning_with_output:
+    mate(name, "", "output_gear", "", "same")
+drive("input_pinion_shaft", INPUT_RPM)
