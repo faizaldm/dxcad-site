@@ -1,8 +1,8 @@
 {
-  "version": "0.1.9",
-  "date": "2026-11-26",
-  "note": "DX-CAD 0.1.9 is out: see what changed in its release notes.",
-  "url": "https://pypi.org/project/dxcad/0.1.9/",
+  "version": "0.1.10",
+  "date": "2026-12-03",
+  "note": "DX-CAD 0.1.10 is out: see what changed in its release notes.",
+  "url": "https://pypi.org/project/dxcad/0.1.10/",
   "licences_from": "2026-11-01",
   "trial_until": "2026-11-16"
 }

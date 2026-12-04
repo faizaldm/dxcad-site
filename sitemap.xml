@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://dxcad.designmatix.co.uk/releases.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://dxcad.designmatix.co.uk/examples/bolt_mate.html</loc>
@@ -90,7 +90,7 @@
   </url>
   <url>
     <loc>https://dxcad.designmatix.co.uk/examples/gearbox.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://dxcad.designmatix.co.uk/examples/handle.html</loc>
@@ -138,7 +138,7 @@
   </url>
   <url>
     <loc>https://dxcad.designmatix.co.uk/gallery.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://dxcad.designmatix.co.uk/drafting-pro.html</loc>
@@ -166,11 +166,11 @@
   </url>
   <url>
     <loc>https://dxcad.designmatix.co.uk/docs/examples.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://dxcad.designmatix.co.uk/docs/gui.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://dxcad.designmatix.co.uk/docs/limitations.html</loc>
@@ -182,7 +182,7 @@
   </url>
   <url>
     <loc>https://dxcad.designmatix.co.uk/download.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://dxcad.designmatix.co.uk/faq.html</loc>
@@ -190,7 +190,7 @@
   </url>
   <url>
     <loc>https://dxcad.designmatix.co.uk/shortcuts.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://dxcad.designmatix.co.uk/examples/tight_fits.html</loc>
@@ -303,5 +303,25 @@
   <url>
     <loc>https://dxcad.designmatix.co.uk/architecture.html</loc>
     <lastmod>2026-11-20</lastmod>
+  </url>
+  <url>
+    <loc>https://dxcad.designmatix.co.uk/examples/crank_slider.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://dxcad.designmatix.co.uk/examples/door_stay.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://dxcad.designmatix.co.uk/examples/four_bar.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://dxcad.designmatix.co.uk/examples/propeller_takeoff.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://dxcad.designmatix.co.uk/examples/scissor_lift.html</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
 </urlset>

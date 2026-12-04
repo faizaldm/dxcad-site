@@ -3,6 +3,77 @@
 What each release of DX-CAD brings, in plain words, newest first. The full
 record of every change is in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.1.10
+
+An update to 0.1.9, 3 December 2026. It installs over 0.1.9, and your
+files, settings and add-ons are kept. Parts now move: gear trains, chains,
+rolling wheels, timelines you write and linkages that solve themselves; the
+sketcher has clickable constraints and dimensions; modelling gains cuts,
+datums, holes, threads, patterns and standard bolts; and the free drawing
+sheet has the editing tools you would expect.
+
+### Modelling
+
+- Gears, chains and rolling wheels turn together when you drive one part,
+  in the 3D view, in Animate and in the web page; a timeline you write spins,
+  moves and turns parts at the times you give. <!-- 1311, 1313, 1314, 1351, 1352 -->
+- Linkages: hinges and sliders you write, closed loops such as four-bar and
+  crank-slider solved as they move, collisions said while they move, and a
+  scissor lift and a door stay to start from. <!-- 1353, 1354, 1355 -->
+- Explode moves round parts along their axes; explode steps you write show
+  with trail lines; an assembly sequence you write plays step by step; Replace
+  Part keeps the mates it can; a material library gives mass, and there are
+  more mates. <!-- 1310, 1347, 1467, 1469, 1477 -->
+- The sketcher: constraints picked by clicking, eight more of them,
+  dimensions on the sketch edited by double click, fixed geometry in green,
+  construction lines, extend, offset, projected edges, points and text.
+  <!-- 1333, 1334, 1335, 1336, 1337, 1348, 1349, 1454, 1455, 1464 -->
+- Extrude Cut and Revolve Cut, extrude options, datum planes and axes,
+  Shell, Draft, Loft and Sweep boxes, a hole wizard, threads, guided lofts,
+  twisted sweeps, more fillets and chamfers, feature patterns, ribs, thicken,
+  split and move body, and ISO bolts, nuts and washers. Move takes an exact
+  distance. <!-- 1319, 1338, 1339, 1340, 1344, 1346, 1457, 1458, 1459, 1460,
+  1461, 1462, 1463 -->
+
+### Drawings
+
+- The free drawing sheet draws circles, arcs, rectangles, text and leaders,
+  dimensions them, and edits with Move, Copy, Rotate, Scale, Mirror, Array,
+  Trim, Offset, Extend, Fillet, Chamfer, Break and Join, with snaps, Ortho,
+  Polar and text styles. <!-- 1341, 1342, 1472, 1473, 1474, 1475 -->
+- Projected and auxiliary views, views kept aligned, centre lines, layers,
+  and an exploded view with trail lines. <!-- 1343, 1345, 1468 -->
+
+### Window
+
+- Connect Claude Desktop is in reach with a file open, and "Please wait"
+  shows however a project opens. <!-- 1305, 1316 -->
+
+### Add-ons and the plugin API
+
+- Plugin API 12: add-ons can add help animations, sheets, parts lists,
+  hatches and dimension styles, set a drawing's title block fields, tag them
+  in the DXF and read the bill of materials. Add-ons built for 0.1.9 load as
+  before. <!-- 1332, 1451, 1452, 1453, 1478, 1479, 1481, 1482, 1483 -->
+
+### Install
+
+- 0.1.10 installs over 0.1.9. The project's own checks run every night, and
+  releases cost less to make. <!-- 1320, 1321, 1322, 1323, 1324, 1325, 1328,
+  1329, 1330, 1331, 1350, 1449, 1450, 1456, 1471, 1476, 1480 -->
+
+### Fixes
+
+- Measure's first pick on a part is as quick as the rest. <!-- 1307 -->
+
+### Known limitations
+
+- Motion and linkages move parts by the relations and joints you write;
+  nothing is simulated by forces, and a collision is reported, not prevented.
+- On macOS, hidden lines in some very complex drawings can still differ
+  slightly from Windows and Linux; a fix is coming. <!-- 1302 -->
+- Those of 0.1.9, 0.1.8, 0.1.7, 0.1.6 and 0.1.0, below, still hold.
+
 ## 0.1.9
 
 An update to 0.1.8, 26 November 2026. It installs over 0.1.8, and your
