@@ -2,23 +2,24 @@
 
 Made each day by scripts/download_stats.py from GitHub's running totals (stats/totals.csv). A day is a UTC day; its downloads are each file's total that day less its total the day before. pip installs from PyPI are not counted here.
 
-## Total so far (2026-12-04)
+## Total so far (2026-12-05)
 
 | Kind | Downloads |
 |---|---:|
-| Windows installer | 28 |
-| Windows zip | 19 |
-| macOS | 20 |
-| Linux | 17 |
+| Windows installer | 29 |
+| Windows zip | 20 |
+| macOS | 21 |
+| Linux | 18 |
 | Fabrication | 15 |
 | Drafting Pro | 13 |
-| Architecture | 0 |
-| All | 112 |
+| Architecture | 1 |
+| All | 117 |
 
 ## By day, newest first (last 60 days)
 
 | Day | Windows installer | Windows zip | macOS | Linux | Fabrication | Drafting Pro | Architecture | All |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2026-12-05 | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 5 |
 | 2026-12-04 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2026-12-03 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2026-12-01 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
