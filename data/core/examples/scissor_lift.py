@@ -12,6 +12,12 @@ solved for each place of the driving block: the platform's pin stands
 `dxcad interference scissor_lift.py --motion 12` checks that nothing overlaps
 as it rises.
 
+The four pivots are shoulder bolts, written as fastener() records with the
+parts each clamps, and sequence() puts the lift together in five ops at the
+bench; they change no part. `dxcad video check scissor_lift.py` checks the
+process against them, and `dxcad video update scissor_lift.py --out lift.mp4`
+makes its manufacturing video, a close-up for each bolt.
+
 Tags: assembly
 """
 
@@ -66,3 +72,17 @@ joint("top_block", ">X", "platform", ">X", "slider")
 joint("arm_d", "hole 1", "platform", "cylinder 1", "hinge")
 joint("arm_c", "hole 3", "top_block", "cylinder 1", "hinge")
 drive("bottom_block", -20)
+
+# The pivots' shoulder bolts, and the order the lift is put together in, for its
+# manufacturing video (docs/manufacturing.md). They change no part.
+fastener("P1", "shoulder bolt", "M8", "12.9", "arm_a", "hole 2", "+", ["arm_a", "arm_b"], torque=18)
+fastener("P2", "shoulder bolt", "M8", "12.9", "arm_c", "hole 2", "+", ["arm_c", "arm_d"], torque=18)
+fastener("P3", "shoulder bolt", "M8", "12.9", "arm_c", "hole 1", "+", ["arm_c", "arm_b"], torque=18)
+fastener("P4", "shoulder bolt", "M8", "12.9", "arm_d", "hole 3", "+", ["arm_d", "arm_a"], torque=18)
+sequence([
+    op("1.1", "bench", "ground", "fit", 2),
+    op("1.2", "bench", "bottom_block", "slide", 2),
+    op("1.3", "bench", ["arm_a", "arm_b"], "fit", 3, fasteners="P1"),
+    op("1.4", "bench", ["arm_c", "arm_d"], "fit", 3, fasteners=["P2", "P3", "P4"]),
+    op("1.5", "bench", ["platform", "top_block"], "fit", 3),
+])

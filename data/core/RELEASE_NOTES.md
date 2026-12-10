@@ -3,6 +3,177 @@
 What each release of DX-CAD brings, in plain words, newest first. The full
 record of every change is in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.1.11
+
+An update to 0.1.10, 7 December 2026. It installs over 0.1.10, and your
+files, settings and add-ons are kept. An assembly's bolts, lifting points and
+operations you write become a manufacturing video that is checked before it
+is drawn and redraws only what a change touches; a drawing can be released at
+a revision and revised; gear trains are checked for collisions step by step;
+a building's laser scan comes in as a reference to slice and trace over;
+add-ons get the calls they asked for, with more hatch patterns; your own STEP
+assemblies and DXF drawings open from File > Open; big assemblies and their
+drawings open and export much quicker; and a trial shows its days left and
+the way to buy.
+
+### Modelling
+
+- Model > Check Collisions at Steps... turns a gear train or a timeline
+  through the steps you ask, lists each overlap in words, and shows the parts
+  at the step you pick with what they share in red. <!-- 1465, 1470 -->
+- The Loft box has a smooth loft, a guide from the edges you pick, and start
+  and end tangents; the Sweep box has a twist. <!-- 1466 -->
+
+### Manufacturing video
+
+- Write each bolt and lifting point once in model.py, with its torque, tool,
+  hook or safe load, and the operations of each station on the assembly
+  sequence; they are kept in the file and move with their parts.
+  <!-- 1358, 1359 -->
+- `dxcad video check` and Tools > Check Manufacturing Process check those
+  records before anything is drawn and name each record that is wrong; they
+  never choose a fix for you. <!-- 1360 -->
+- Tools > Manufacturing Video... and `dxcad video update` make the video: a
+  close-up of each bolt run down with its torque in the caption, each lift
+  with its slings, and each operation, from a video.yaml you can edit.
+  <!-- 1361, 1370, 1371, 1372 -->
+- After a change, only the frames it touches are drawn again, and you are
+  told why each one is; frames are kept and drawn by several processes at
+  once, as a quick preview or a path-traced final, in DX-CAD or in Blender.
+  <!-- 1362, 1363, 1373, 1374, 1375, 1376 -->
+- `dxcad video publish` keeps numbered versions, each saying what changed,
+  with a version tag on the picture, and lays the music you choose under it.
+  <!-- 1364, 1377, 1378 -->
+- Tools > Manufacturing Video Panel shows what is out of date and why, lists
+  the checks' findings (a row takes the view to its record), and adds
+  close-ups and lift shots for the records you pick. <!-- 1365, 1379, 1380,
+  1381 -->
+- Two worked examples, the scissor lift's bolts and the steel platform's
+  crane lift, and a walk-through of both in the help. <!-- 1382, 1383 -->
+- The final is traced with fewer passes and cleaned by a denoiser, so an
+  eight-station video of two and a half minutes has its final in about
+  11 minutes on an 8-core laptop, where it took some 40, and its preview in
+  under a minute and a half. <!-- 1366, 1385, 1386, 1440 -->
+- A one-minute demo of the scissor lift's video and a 30-second cut, with the
+  files they were made from, are on the help page. <!-- 1389 -->
+
+### Drawings
+
+- Release a drawing at a revision: its views, annotations and title block
+  then refuse edits and its views stay as released, while it still prints
+  and exports. Drawing > Start Revision makes the next revision editable and
+  keeps the released file as a copy. <!-- 1484 -->
+- The help's Released drawings page says how, and F1 on Start Revision opens
+  it. <!-- 1498 -->
+- A big drawing opens with all its views' lines in under half the time it
+  took, its part sheets step from one to the next in under half the time, and
+  exporting its sheets one by one reads the model once. A whole model's sheet
+  exports with its views worked out at once. The views, values and files are
+  the same. <!-- 1499, 1501, 1502, 1503, 1504, 1510 -->
+- More hatch patterns: ANSI33 to ANSI36 and ANSI38, the ISO line patterns
+  ISO02W100 to ISO15W100 with their dashes and dots, and SOLID, a
+  filled hatch. Each is written to DXF under its own name. <!-- 1491 -->
+- Two more sheets with the default title block and its fields: A0
+  landscape and A4 portrait. <!-- 1508 -->
+
+### Scans
+
+- File > Insert Scan... brings in a laser scan of a building, from a PLY,
+  PTS or XYZ file, as a reference: placed at the site's survey point, turned
+  and moved by what you type, and kept in the project as a link to its file,
+  never copied into your model. <!-- 1390, 1391, 1392, 1393 -->
+- Clip a scan to a box you type, and slice it at a height you type or along
+  a line you type or draw; the slice's points are shown in a colour of their
+  own, to trace over with the ordinary tools. <!-- 1394 -->
+- A slice's points can be shown under a plan or a section view of a drawing.
+  <!-- 1395 -->
+- DX-CAD finds nothing in a scan for you: no walls, floors or openings, no
+  snapping to its points, and nothing you draw is moved to fit it.
+- An add-on can read the project's scans and a slice's points, nothing
+  more, with plugin API 13. <!-- 1396 -->
+
+### Window
+
+- File > Open takes your own files: a STEP assembly opens with each part's
+  name, colour, nesting and place, in millimetres or inches as it was
+  written, and a DXF opens as a sketch with its layers, blocks, arcs,
+  splines, text and units. A DWG, a damaged file or a kind DX-CAD does not
+  read is said in plain words, with what would work. <!-- 1500 -->
+- A big assembly opens quicker: its parts are read straight from the file.
+  <!-- 1505 -->
+- Parts and assemblies are saved in a newer layout that opens a big
+  assembly in half the time. DX-CAD 0.1.10 and earlier cannot open files
+  saved by 0.1.11; File > Save a Copy for Older DX-CAD... writes one they
+  open. <!-- 1506, 1511 -->
+- On a short screen with many toolbars shown, their icons are drawn
+  smaller, down to 16 px, so the window fits; on a larger screen nothing
+  changes. <!-- 1509 -->
+
+### Add-ons and the plugin API
+
+- Plugin API 13 is 0.1.11's. Add-ons built for 0.1.10 load as before. An
+  add-on that releases a drawing, keeps its own data in one or is told when
+  one opens needs plugin API 13.
+- An add-on's own data is kept in a drawing file, as it already was in a
+  part or an assembly, and Undo takes it back. <!-- 1485 -->
+- An add-on can be told when a drawing opens, and say a line on the status
+  bar; it changes nothing by itself. <!-- 1486 -->
+- DX-CAD carries keyring, so an add-on can keep a key you paste in your
+  system's own keyring. <!-- 1487, 1488 -->
+- A view an add-on draws, such as a section, is told where the other views
+  sit, and is drawn again when one moves. <!-- 1490 -->
+- An add-on's annotations are told the drawing's dimension precision, and
+  drawn again when you change it. <!-- 1492 -->
+- An add-on can open a part or an assembly in a tab of its own, as
+  File > Open does, and hears why when it cannot. <!-- 1493 -->
+- An add-on can render a site with its own true north, so a sun for a date
+  and time lights a turned site where it should. <!-- 1494 -->
+- An add-on can give DX-CAD's own dimensions a tolerance, a style and text
+  you type, one undo step, shown on the sheet and in the PDF and DXF.
+  <!-- 1495 -->
+
+### Licensing
+
+- On trial, a first-run tour of three steps shows you how to make a part,
+  draw it and export it (Help > Tour shows it again); the days left are in
+  the title bar and on the start page with Buy... and Enter licence...; and
+  one reminder comes at 7, 3 and 1 days left, the add-ons' trial days with
+  it. Nothing is sent anywhere. <!-- 1388 -->
+
+### Install
+
+- 0.1.11 installs over 0.1.10. A release now goes out when only the
+  project's own test machines failed, and the whole suite was run twice
+  before this one. <!-- 1356, 1367, 1369, 1489, 1496, 1497, 1507, 1397, 1398,
+  1399, 1400 -->
+
+### Fixes
+
+- A guided loft through a sketch's circles or rectangles follows its guide,
+  where it was refused. <!-- 1387 -->
+- `dxcad examples NAME --output DIR/model.py` makes the folder when it is
+  not there. <!-- 1384 -->
+
+### Known limitations
+
+- The manufacturing video's path-traced final keeps its 11 minutes for two
+  and a half minutes of video only on a rested laptop: after hours of other
+  work the same final took 20 minutes. How the denoised final looks beside a
+  full-quality frame is still to be checked by eye. Materials chosen in
+  Render... are not shown in the video, and Blender's final does not ghost
+  parts.
+- A drawing of a whole model of hundreds of parts still takes minutes to
+  export, and to open with no window, as a script reads it.
+- On a big drawing, the window is still held for a while as the first view
+  is drawn, some 28 s on a 439-part model.
+- The video only shows the records and operations you write; it checks
+  them but never moves a part, chooses a fastener or suggests a fix.
+- How the new hatches' dashes, dots and solid fills look on screen and in
+  the PDF is still to be checked by eye.
+- E57 and LAS scans are not read: save the scan as PLY, PTS or XYZ from
+  your scanner's software and insert that.
+- Those of 0.1.10, 0.1.9, 0.1.8, 0.1.7, 0.1.6 and 0.1.0, below, still hold.
+
 ## 0.1.10
 
 An update to 0.1.9, 3 December 2026. It installs over 0.1.9, and your
