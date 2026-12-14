@@ -1,5 +1,15 @@
 # Report
 
+## Session with the owner, 14 December 2026 (items 4030 and 4031)
+
+- Done: 4030 (the home page's version lines follow latest.json, held by a test) and 4031 (the "Watch an AI agent
+  design with DX-CAD" section: the video's title picture and two links to YouTube, no embed).
+- Added, open: 4032 (comparison pages, waiting for data/compare/) and 4033 (a project library, waiting for
+  data/projects/).
+- Decisions: the owner's growth-plan exceptions of 14 December 2026 are in CLAUDE.md; 4030 and 4031 in DECISIONS.md.
+- Blocked: nothing.
+- Tests: 759 passed in 81 s (without -n; pytest-xdist is not installed in this session).
+
 ## Run audit, 7 November 2026 (item 4019)
 
 Range audited: every commit after 1ff1333 (the owner's data/ commit, 09:44), 2e2aa18 to 2a8228d: the 18 items 4001 to

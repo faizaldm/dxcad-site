@@ -203,3 +203,26 @@ Written by the owner. Each item: what to build, then the Accept line its tests c
   with Architecture, the add-on alone), the prices confirmed, the add-on's wheel on the downloads release, the
   renders. On branch architecture-launch until then.
   Accept: tests/test_architecture_page.py; the buy buttons are the owner's Stripe links; the whole suite passes.
+
+- [x] 4030. The home page's version lines follow latest.json (14 Dec 2026) (S)
+  The hero and the download section said "Version 0.1.7, 20 November 2026" while every download was 0.1.10.
+  Accept: tests/test_growth.py: each "Version X" line on the home page names data/core/latest.json's version and
+  date; the whole suite passes.
+
+- [x] 4031. "Watch an AI agent design with DX-CAD": a video section on the home page (owner, 14 Dec 2026) (S)
+  A section under the hero: what the agent drew (the 384 kW cooling skid), the video's title picture linking to
+  the video on YouTube, and a link to the channel. No embed, no script (CLAUDE.md, Growth plan).
+  Accept: tests/test_growth.py: the section has a heading, its picture has alt text and links to the video, nothing
+  in it is an iframe or a script; tests/test_pages.py passes.
+
+- [ ] 4032. Comparison pages, one per product, from data/compare/ (owner, 14 Dec 2026) (M)
+  Waits for data/compare/NAME.md, written by the owner (or by Claude with the owner's approval): the product, its
+  strengths and limits for sheet metal and fabrication, its price as published, and the source of each fact.
+  - compare/NAME.html made by scripts/build_pages.py: a table of the facts with their sources, DX-CAD's facts only
+    from data/ and the site's pages, a trademark notice; linked from a compare/index.html; in the sitemap.
+  Accept: tests: every fact row has a source link; DX-CAD's prices match the pricing table; --check passes.
+
+- [ ] 4033. A project library: one page per design an agent made with DX-CAD, from data/projects/ (owner, 14 Dec 2026) (M)
+  Waits for data/projects/NAME/ (brief.md, a picture, the drawing PDF's first sheet as a picture, the video link).
+  - projects/NAME.html and projects/index.html, made by scripts/build_pages.py; in the sitemap and the search.
+  Accept: tests: one page per folder, each with its picture, brief and video link; --check passes.
