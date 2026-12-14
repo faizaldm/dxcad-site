@@ -118,6 +118,12 @@ h1,h2,h3{font-family:var(--cond);text-wrap:balance}
 .updates .row{display:flex;gap:8px}.updates input[type=email]{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
 .updates input[type=email]:focus{outline:2px solid var(--blue);outline-offset:1px}.updates .small{margin-top:6px}
 .watch{max-width:880px}.watch .frame{display:block;border:1.5px solid var(--line)}.watch img{display:block;width:100%;height:auto}.watch .actions{margin-top:14px}
+.show{min-width:0}.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border:1px solid var(--line);background:var(--paper)}
+.track:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start}
+.slide img{display:block;width:100%;height:auto;background:var(--wash)}.slide figcaption{font-size:14px;color:var(--ink-2);padding:10px 14px}
+.snav{display:flex;align-items:center;gap:14px;margin-top:12px}.snav[hidden]{display:none}.snav .btn{padding:6px 14px;font:inherit;cursor:pointer}
+.dots{display:flex;gap:8px}.dots button{width:12px;height:12px;padding:0;border:1.5px solid var(--ink);background:transparent;cursor:pointer}.dots button[aria-current="true"]{box-shadow:inset 0 0 0 8px var(--blue);border-color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
 .updates .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}.btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
 section{padding:88px 0 0}
 h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;font-weight:700;margin:0 0 12px}
@@ -234,8 +240,14 @@ svg [stroke="#C8201F"]{stroke:var(--red)}
         </form>
         <p class="small">Version 0.1.10, 3 December 2026: see <a href="/releases.html">what is new</a>. Windows 10 and 11 (64-bit), signed by Designmatix; builds for macOS 13 or later on Apple silicon Macs (M1 or later) and for Linux too. <a href="#requirements">System requirements</a>. Fabrication and Drafting Pro add-ons free during your trial.</p>
       </div>
-      <div class="dim" style="padding:0">
-        <figure style="aspect-ratio:auto"><img src="img/turbofan-isometric-cutaway.jpg" alt="An isometric cut-away of a two-spool turbofan engine in its dark metal nacelle, showing titanium fan blades, steel compressors and heat-tinted combustor and turbines, modelled in DX-CAD in Python and rendered in Blender" width="1440" height="900" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'img/turbofan-isometric-cutaway.jpg'}))"></figure>
+      <div class="show" aria-roledescription="carousel" aria-label="Models made with DX-CAD">
+        <div class="track" tabindex="0">
+          <figure class="slide" aria-roledescription="slide" aria-label="1 of 4"><img src="img/turbofan-isometric-cutaway.jpg" alt="An isometric cut-away of a two-spool turbofan engine in its dark metal nacelle, showing titanium fan blades, steel compressors and heat-tinted combustor and turbines, modelled in DX-CAD in Python and rendered in Blender" width="1440" height="900"><figcaption>Two-spool turbofan in its nacelle, cut away: 1,411 parts, modelled in Python</figcaption></figure>
+          <figure class="slide" aria-roledescription="slide" aria-label="2 of 4"><img src="img/hero-ics400.jpg" alt="An isometric view of a 384 kW immersion cooling skid for AI servers: four immersion tanks under a gantry with a hoist, a coolant distribution unit and a six-fan dry cooler on a steel frame" width="1440" height="900" loading="lazy"><figcaption>DX-ICS 400: a 384 kW immersion cooling skid for AI servers, designed by an AI agent in DX-CAD</figcaption></figure>
+          <figure class="slide" aria-roledescription="slide" aria-label="3 of 4"><img src="img/hero-ats250.jpg" alt="An isometric view of an exhaust after-treatment train on a skid: catalyst and filter housings, a urea mixing section, a silencer and a vertical stack" width="1440" height="900" loading="lazy"><figcaption>DX-ATS 250: an exhaust after-treatment train, designed by an AI agent in DX-CAD</figcaption></figure>
+          <figure class="slide" aria-roledescription="slide" aria-label="4 of 4"><img src="img/hero-engine-inline4.jpg" alt="An isometric cut-away of an inline-four petrol engine showing its crankshaft, connecting rods, pistons, camshafts and valve train" width="1440" height="900" loading="lazy"><figcaption>Inline-four engine, cut away over its front cylinders: one of the examples that ship with DX-CAD</figcaption></figure>
+        </div>
+        <div class="snav" hidden><button class="btn ghost sprev" type="button" aria-label="Previous model">&larr;</button><span class="dots"></span><button class="btn ghost snext" type="button" aria-label="Next model">&rarr;</button></div>
       </div>
     </div>
   </div>
@@ -385,5 +397,19 @@ svg [stroke="#C8201F"]{stroke:var(--red)}
     <div class="full">You buy from Designmatix Ltd. Payments are processed securely by Stripe; we never see your card details.</div>
   </footer>
 </main>
+<script>
+(function(){var show=document.querySelector('.show');if(!show)return;var t=show.querySelector('.track'),sl=t.querySelectorAll('.slide'),nav=show.querySelector('.snav'),dots=nav.querySelector('.dots'),cur=0,timer=null,
+still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(i){cur=(i+sl.length)%sl.length;t.scrollTo({left:cur*t.clientWidth,behavior:still?'auto':'smooth'});mark();}
+function mark(){for(var k=0;k<dots.children.length;k++){dots.children[k].setAttribute('aria-current',k===cur?'true':'false');}}
+for(var i=0;i<sl.length;i++){(function(i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show model '+(i+1));b.addEventListener('click',function(){stop();go(i);});dots.appendChild(b);})(i);}
+nav.querySelector('.sprev').addEventListener('click',function(){stop();go(cur-1);});nav.querySelector('.snext').addEventListener('click',function(){stop();go(cur+1);});
+t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/t.clientWidth);if(i!==cur){cur=i;mark();}},{passive:true});
+t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){stop();go(cur+1);e.preventDefault();}if(e.key==='ArrowLeft'){stop();go(cur-1);e.preventDefault();}});
+function stop(){if(timer){clearInterval(timer);timer=null;}}
+function play(){if(!still&&!timer){timer=setInterval(function(){go(cur+1);},6000);}}
+show.addEventListener('mouseenter',stop);show.addEventListener('focusin',stop);t.addEventListener('touchstart',stop,{passive:true});
+nav.hidden=false;mark();play();})();
+</script>
 </body>
 </html>

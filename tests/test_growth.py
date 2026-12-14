@@ -74,12 +74,20 @@ def test_the_video_section_links_a_picture_to_the_video_and_embeds_nothing():
     assert not {"iframe", "script", "embed", "object", "video"} & set(s.tags)
 
 
-def test_the_hero_picture_is_the_isometric_cutaway():
+def test_the_hero_slider_shows_every_model_without_a_script():
     hero = INDEX.split('<div class="hero">', 1)[1].split('<section', 1)[0]
-    m = re.search(r'<img src="([^"]+)" alt="([^"]+)" width="(\d+)" height="(\d+)"', hero)
-    assert m, "no hero picture"
-    src, alt, w, h = m.groups()
-    assert src == "img/turbofan-isometric-cutaway.jpg"
-    assert "isometric" in alt and "nacelle" in alt
-    assert (w, h) == ("1440", "900")
-    assert (ROOT / src).stat().st_size < 300 * 1024
+    track = hero.split('<div class="track"', 1)[1].split('<div class="snav"', 1)[0]
+    figs = re.findall(r'<figure class="slide"[^>]*>(.*?)</figure>', track, re.S)
+    assert 4 <= len(figs) <= 8, len(figs)
+    srcs = []
+    for f in figs:
+        m = re.search(r'<img src="([^"]+)" alt="([^"]+)" width="1440" height="900"', f)
+        assert m, f[:80]
+        src, alt = m.groups()
+        assert len(alt) > 40 and (ROOT / src).stat().st_size < 300 * 1024
+        assert re.search(r"<figcaption>[^<]{20,}</figcaption>", f)
+        srcs.append(src)
+    assert srcs[0] == "img/turbofan-isometric-cutaway.jpg" and len(set(srcs)) == len(srcs)
+    # the buttons are hidden until the page's own script shows them; nothing is loaded from elsewhere
+    assert '<div class="snav" hidden>' in hero
+    assert "<script src" not in INDEX

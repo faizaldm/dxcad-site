@@ -200,3 +200,6 @@
   at 1280 x 720, 99 KB, loaded lazily.
 - 4034 (14 Dec 2026): the hero picture is a JPEG on the page's own light ground (243, 245, 249), 1440 x 900 and
   about 100 KB (the owner chose the gunmetal variant of two), rather than a transparent PNG, to stay far under the 300 KB limit; python-cad.html keeps the side view.
+- 4035 (14 Dec 2026): the slider is CSS scroll snapping, so it reads and swipes with JavaScript off, as the site's
+  rules ask; the short inline script only adds buttons and the slow turn. The armoured container was left out at
+  the owner's word; a mansion and a UK-style villa are to follow once their models are found.

@@ -8,7 +8,7 @@
   data/projects/).
 - Decisions: the owner's growth-plan exceptions of 14 December 2026 are in CLAUDE.md; 4030 and 4031 in DECISIONS.md.
 - Blocked: nothing.
-- Also 4034 (the hero picture, rendered in Blender). Tests: 760 passed (without -n; pytest-xdist is not installed in this session).
+- Also 4034 (the hero picture, rendered in Blender) and 4035 (the hero slider). Tests: 760 passed (without -n; pytest-xdist is not installed in this session).
 
 ## Run audit, 7 November 2026 (item 4019)
 
