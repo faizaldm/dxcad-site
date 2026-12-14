@@ -199,4 +199,4 @@
   as the owner's rules of 14 December 2026 allow (CLAUDE.md, Growth plan). The picture is the video's title picture
   at 1280 x 720, 99 KB, loaded lazily.
 - 4034 (14 Dec 2026): the hero picture is a JPEG on the page's own light ground (243, 245, 249), 1440 x 900 and
-  76 KB, rather than a transparent PNG, to stay far under the 300 KB limit; python-cad.html keeps the side view.
+  about 100 KB (the owner chose the gunmetal variant of two), rather than a transparent PNG, to stay far under the 300 KB limit; python-cad.html keeps the side view.
