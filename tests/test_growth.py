@@ -72,3 +72,14 @@ def test_the_video_section_links_a_picture_to_the_video_and_embeds_nothing():
     assert (ROOT / img["src"]).is_file()
     assert VIDEO in s.links
     assert not {"iframe", "script", "embed", "object", "video"} & set(s.tags)
+
+
+def test_the_hero_picture_is_the_isometric_cutaway():
+    hero = INDEX.split('<div class="hero">', 1)[1].split('<section', 1)[0]
+    m = re.search(r'<img src="([^"]+)" alt="([^"]+)" width="(\d+)" height="(\d+)"', hero)
+    assert m, "no hero picture"
+    src, alt, w, h = m.groups()
+    assert src == "img/turbofan-isometric-cutaway.jpg"
+    assert "isometric" in alt and "nacelle" in alt
+    assert (w, h) == ("1440", "900")
+    assert (ROOT / src).stat().st_size < 300 * 1024

@@ -226,3 +226,9 @@ Written by the owner. Each item: what to build, then the Accept line its tests c
   Waits for data/projects/NAME/ (brief.md, a picture, the drawing PDF's first sheet as a picture, the video link).
   - projects/NAME.html and projects/index.html, made by scripts/build_pages.py; in the sitemap and the search.
   Accept: tests: one page per folder, each with its picture, brief and video link; --check passes.
+
+- [x] 4034. The hero picture: the turbofan as an isometric cut-away in its nacelle, rendered in Blender (owner, 14 Dec 2026) (S)
+  The flat side view gave way to an isometric picture of the same showcase model built in full (nacelle and
+  cowls on, the display sector cut away), path-traced in Blender: img/turbofan-isometric-cutaway.jpg, 1440 x 900.
+  Accept: tests/test_growth.py: the hero's picture is that file, with its size and alt text, under 300 KB;
+  tests/test_pages.py passes.
