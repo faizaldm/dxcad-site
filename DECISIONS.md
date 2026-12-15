@@ -203,3 +203,6 @@
 - 4035 (14 Dec 2026): the slider is CSS scroll snapping, so it reads and swipes with JavaScript off, as the site's
   rules ask; the short inline script only adds buttons and the slow turn. The armoured container was left out at
   the owner's word; a mansion and a UK-style villa are to follow once their models are found.
+- 4035 (15 Dec 2026): the owner found the first renders soft. All four slides were rendered again at twice the
+  size (2880 x 1800), denoised with the albedo and normal passes, with fine edge lines along silhouettes and sharp
+  creases, then scaled down to 1440 x 900 and lightly sharpened; each stays under 170 KB.
