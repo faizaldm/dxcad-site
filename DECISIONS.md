@@ -192,3 +192,17 @@
   not yet released) is not shown; the pages say "made with DX-CAD Fabrication".
 - 4025 (25 Nov 2026): the Architecture page says only what the home page and the comparison table say of the add-on, since data/ has nothing more that is public; a fuller page waits for a public pack from DX-CAD Architecture, as the flat-pattern pages had from Fabrication.
 - 4027 (25 Nov 2026): DX-CAD with Architecture shown at GBP 418 (DX-CAD 249 + Architecture 169, as the other two bundles are made up), to be confirmed by the owner before merging; the buy button points at the pricing table until the Stripe link exists.
+- 4030 (14 Dec 2026): the home page's two version lines said 0.1.7 while the downloads were 0.1.10. They now give
+  the version and date in data/core/latest.json and point to the release notes; a test holds them to latest.json, so
+  the next release that forgets them fails the suite.
+- 4031 (14 Dec 2026): the home page's video section is a picture and two links to YouTube, not an embedded player,
+  as the owner's rules of 14 December 2026 allow (CLAUDE.md, Growth plan). The picture is the video's title picture
+  at 1280 x 720, 99 KB, loaded lazily.
+- 4034 (14 Dec 2026): the hero picture is a JPEG on the page's own light ground (243, 245, 249), 1440 x 900 and
+  about 100 KB (the owner chose the gunmetal variant of two), rather than a transparent PNG, to stay far under the 300 KB limit; python-cad.html keeps the side view.
+- 4035 (14 Dec 2026): the slider is CSS scroll snapping, so it reads and swipes with JavaScript off, as the site's
+  rules ask; the short inline script only adds buttons and the slow turn. The armoured container was left out at
+  the owner's word; a mansion and a UK-style villa are to follow once their models are found.
+- 4035 (15 Dec 2026): the owner found the first renders soft. All four slides were rendered again at twice the
+  size (2880 x 1800), denoised with the albedo and normal passes, with fine edge lines along silhouettes and sharp
+  creases, then scaled down to 1440 x 900 and lightly sharpened; each stays under 170 KB.

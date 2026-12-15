@@ -36,6 +36,20 @@ own product text (website.md, from DX-CAD Architecture's docs/marketing) and its
 rendered with the add-on, in img/. Prices and buy links only as the site's pricing table has them, never invented;
 never another CAD product's name.
 
+## Growth plan (owner, 14 December 2026)
+
+The owner allows, for the 90-day growth plan, these exceptions to the rules above; everything else stands:
+
+- Visitors are counted by Cloudflare in front of GitHub Pages, on the server. Pages still carry no tracking script,
+  pixel or cookie.
+- Comparison pages may name other CAD products: one page per comparison, every claim checkable from a source named on
+  the page, each product's strengths stated fairly, a trademark notice, no logos. The rule against naming other CAD
+  products stays for every other page.
+- An email signup may be a plain HTML form that posts to the owner's own service or email tool (no script, no
+  embed). Videos are shown as a picture that links to YouTube, never embedded.
+- Claude, working with the owner in a session, may push auto/* branches and open a pull request; the owner still
+  reviews and merges. The nightly loop's rule (never push) is unchanged.
+
 ## Working rules
 
 - Build items in BACKLOG.md order, one at a time; tick an item only when its Accept lines are met. If an item is too
