@@ -407,7 +407,7 @@ nav.querySelector('.sprev').addEventListener('click',function(){stop();go(cur-1)
 t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/t.clientWidth);if(i!==cur){cur=i;mark();}},{passive:true});
 t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){stop();go(cur+1);e.preventDefault();}if(e.key==='ArrowLeft'){stop();go(cur-1);e.preventDefault();}});
 function stop(){if(timer){clearInterval(timer);timer=null;}}
-function play(){if(!still&&!timer){timer=setInterval(function(){go(cur+1);},6000);}}
+function play(){if(!still&&!timer){timer=setInterval(function(){go(cur+1);},4000);}}
 show.addEventListener('mouseenter',stop);show.addEventListener('focusin',stop);t.addEventListener('touchstart',stop,{passive:true});
 nav.hidden=false;mark();play();})();
 </script>
