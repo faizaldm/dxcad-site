@@ -2,7 +2,7 @@
 
 Made each day by scripts/download_stats.py from GitHub's running totals (stats/totals.csv). A day is a UTC day; its downloads are each file's total that day less its total the day before. pip installs from PyPI are not counted here.
 
-## Total so far (2026-12-18)
+## Total so far (2026-12-19)
 
 | Kind | Downloads |
 |---|---:|
@@ -19,6 +19,7 @@ Made each day by scripts/download_stats.py from GitHub's running totals (stats/t
 
 | Day | Windows installer | Windows zip | macOS | Linux | Fabrication | Drafting Pro | Architecture | All |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2026-12-19 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2026-12-18 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 |
 | 2026-12-17 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 7 |
 | 2026-12-16 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 2 |
