@@ -240,3 +240,10 @@ Written by the owner. Each item: what to build, then the Accept line its tests c
   asks for reduced motion; it stops at the first touch, hover or focus).
   Accept: tests/test_growth.py: every slide has its picture (alt text, under 300 KB) and caption in the HTML,
   the turbofan first; the buttons are hidden without the script; tests/test_pages.py passes.
+
+- [x] 4036. More walkthroughs and the Short series in the home page's video section (owner, 19 Dec 2026) (S)
+  Under the cooling skid video: the hybrid power container and the exhaust after-treatment walkthroughs, each its
+  title picture linking to the video on YouTube with its title and length, and one line of links to the three
+  series playlists. No embed, no script (CLAUDE.md, Growth plan).
+  Accept: tests/test_growth.py: every picture has alt text, its size and links to its video; three playlist links;
+  nothing in the section is an iframe or a script; the whole suite passes.

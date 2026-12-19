@@ -118,6 +118,7 @@ h1,h2,h3{font-family:var(--cond);text-wrap:balance}
 .updates .row{display:flex;gap:8px}.updates input[type=email]{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
 .updates input[type=email]:focus{outline:2px solid var(--blue);outline-offset:1px}.updates .small{margin-top:6px}
 .watch{max-width:880px}.watch .frame{display:block;border:1.5px solid var(--line)}.watch img{display:block;width:100%;height:auto}.watch .actions{margin-top:14px}
+.vids{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;max-width:880px}.vids li{margin:0;max-width:none}.vids .frame{display:block;border:1.5px solid var(--line)}.vids img{display:block;width:100%;height:auto}.vids .vt{display:block;font-family:var(--cond);font-weight:700;font-size:19px;margin-top:10px}.vids .len{font-size:14px;color:var(--ink-2)}.series{margin-top:20px;max-width:880px}
 .show{min-width:0}.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border:1px solid var(--line);background:var(--paper)}
 .track:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start}
 .slide img{display:block;width:100%;height:auto;background:var(--wash)}.slide figcaption{font-size:14px;color:var(--ink-2);padding:10px 14px}
@@ -259,6 +260,12 @@ svg [stroke="#C8201F"]{stroke:var(--red)}
       <a class="frame" href="https://youtu.be/EeUsfhc4K-0"><img src="img/ics400-ga-video.jpg" alt="The 384 kW immersion cooling skid drawn by an AI agent in DX-CAD, from the video's title picture" width="1280" height="720" loading="lazy" decoding="async"></a>
       <p class="actions"><a class="btn" href="https://youtu.be/EeUsfhc4K-0">Watch on YouTube (13 min)</a> <a class="btn ghost" href="https://www.youtube.com/channel/UCxrmYvI0KVo2cWc4DZNp2OA">More videos on our channel</a></p>
     </div>
+    <h3 id="more-h">More walkthroughs, each designed and drawn in one DX-CAD model</h3>
+    <ul class="vids" aria-labelledby="more-h">
+      <li><a class="frame" href="https://youtu.be/iIZ9WDmc7tY"><img src="img/hpc500-video.jpg" alt="A 40 ft hybrid power container with a diesel genset and an exhaust train on its roof, beside a six-step commissioning checklist ending in Ready for service" width="1280" height="720" loading="lazy" decoding="async"></a><a class="vt" href="https://youtu.be/iIZ9WDmc7tY">Hybrid power container: a 500 kVA genset and a 573 kWh battery in one 40 ft container</a><span class="len">12 min on YouTube</span></li>
+      <li><a class="frame" href="https://youtu.be/7j5PApJ2IJc"><img src="img/ats250-video.jpg" alt="An exhaust after-treatment train on a container roof: two stainless cans, a crossover and a stack, under the words Flow, sound, heat: exhaust silencer and SCR" width="1280" height="720" loading="lazy" decoding="async"></a><a class="vt" href="https://youtu.be/7j5PApJ2IJc">Diesel exhaust after-treatment and silencer design: flow, sound and heat</a><span class="len">12 min on YouTube</span></li>
+    </ul>
+    <p class="series">Short series on YouTube: <a href="https://www.youtube.com/playlist?list=PLeR0JNRia_yM">AI data centre cooling</a> &middot; <a href="https://www.youtube.com/playlist?list=PLT5PAjfrW1gM">Hybrid power container</a> &middot; <a href="https://www.youtube.com/playlist?list=PLNxpLQRjV6tk">Diesel exhaust after-treatment</a></p>
   </section>
 
   <section id="what" aria-labelledby="what-h">

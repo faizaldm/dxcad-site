@@ -206,3 +206,7 @@
 - 4035 (15 Dec 2026): the owner found the first renders soft. All four slides were rendered again at twice the
   size (2880 x 1800), denoised with the albedo and normal passes, with fine edge lines along silhouettes and sharp
   creases, then scaled down to 1440 x 900 and lightly sharpened; each stays under 170 KB.
+- 4036 (19 Dec 2026): the owner asked for every growth step at once; the home page's video section grows rather
+  than a new page, so the header and footer stay as they are and the sitemap is unchanged. The two pictures are the
+  videos' own title pictures at 1280 x 720 (under 125 KB each); the series are YouTube playlists the owner's
+  channel made that day, linked, never embedded.
