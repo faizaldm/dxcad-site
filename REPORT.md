@@ -1,5 +1,13 @@
 # Report
 
+## Session with the owner, 19 December 2026 (item 4036)
+
+- Done: 4036 (two more walkthroughs, picture links to YouTube, and links to the three series playlists, in the
+  home page's video section; no embed, no script).
+- Decisions: in DECISIONS.md.
+- Blocked: nothing.
+- Tests: 762 passed in 128 s (without -n; pytest-xdist is not installed in this session).
+
 ## Session with the owner, 14 December 2026 (items 4030 and 4031)
 
 - Done: 4030 (the home page's version lines follow latest.json, held by a test) and 4031 (the "Watch an AI agent

@@ -1,4 +1,4 @@
-"""Items 4030 and 4031: the home page's version lines and its video section."""
+"""Items 4030, 4031 and 4036: the home page's version lines and its video section."""
 import json
 import re
 from html.parser import HTMLParser
@@ -91,3 +91,32 @@ def test_the_hero_slider_shows_every_model_without_a_script():
     # the buttons are hidden until the page's own script shows them; nothing is loaded from elsewhere
     assert '<div class="snav" hidden>' in hero
     assert "<script src" not in INDEX
+
+
+LONG_VIDEOS = {"https://youtu.be/iIZ9WDmc7tY", "https://youtu.be/7j5PApJ2IJc"}
+PLAYLIST = re.compile(r"^https://www\.youtube\.com/playlist\?list=PL[\w-]+$")
+
+
+def test_more_walkthroughs_are_pictures_linking_to_youtube():
+    """4036: each further walkthrough is a picture, with alt text and its size, that links to the video."""
+    s = Section()
+    s.feed(INDEX)
+    more = s.imgs[1:]
+    assert {link for _, link in more} == LONG_VIDEOS
+    for img, link in more:
+        assert len(img.get("alt", "")) > 40, img
+        assert img.get("width") == "1280" and img.get("height") == "720"
+        path = ROOT / img["src"]
+        assert path.is_file() and path.stat().st_size < 300 * 1024
+    for video in LONG_VIDEOS:
+        assert s.links.count(video) == 2, video     # the picture and the title
+    assert not {"iframe", "script", "embed", "object", "video"} & set(s.tags)
+
+
+def test_the_series_links_are_youtube_playlists():
+    """4036: one link to each series playlist, nothing else from YouTube's player."""
+    s = Section()
+    s.feed(INDEX)
+    lists = [h for h in s.links if "playlist" in h]
+    assert len(lists) == 3 and len(set(lists)) == 3
+    assert all(PLAYLIST.match(h) for h in lists), lists
