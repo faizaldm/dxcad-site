@@ -247,3 +247,14 @@ Written by the owner. Each item: what to build, then the Accept line its tests c
   series playlists. No embed, no script (CLAUDE.md, Growth plan).
   Accept: tests/test_growth.py: every picture has alt text, its size and links to its video; three playlist links;
   nothing in the section is an iframe or a script; the whole suite passes.
+
+- [x] 4037. The download page offers the files, and no past trial date (owner, 20 Dec 2026) (S)
+  download.html said "Trial until 16 November 2026" and that the release "names no downloadable file", and sent
+  visitors to pip: a link from a video or a search landed on a page with no download button, the day downloads
+  rose to 25. It now shows, first, every download block of the home page that carries a release file's button
+  (Windows, the add-ons, macOS and Linux), as the home page has them, with the licence line; the trial as the home
+  page's pricing table words it; latest.json's trial date only when it is not before the release; the files table
+  only when latest.json lists files.
+  Accept: tests/test_build_pages.py: every home page download button is on the page, before pip; the trial words are
+  quoted from the home page; a past trial date is not shown and a later one is; moving the home page's links moves
+  the page's; a home page without its buttons or trial row stops the build; the whole suite passes.
