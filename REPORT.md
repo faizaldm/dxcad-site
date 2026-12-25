@@ -1,5 +1,14 @@
 # Report
 
+## Session with the owner, 25 December 2026 (item 4038)
+
+- Done: 4038 (cookie-free visit statistics with Cloudflare Web Analytics, switched on by one token in the build
+  script; the privacy notice made to match it, and its hosting sentence corrected: GitHub hosts the site, we keep no
+  log). The first version, channel links for a Cloudflare proxy that does not exist, was reverted (DECISIONS.md).
+- For the owner: create the Web Analytics site in Cloudflare and send the token (owner check 16).
+- Blocked: nothing. Merge note: 4037 (PR 3) and 4038 both add to the end of BACKLOG.md and DECISIONS.md.
+- Tests: 768 passed in 107 s without a token, and 767 passed (1 skipped, the no-token check) with a test token set in a scratch copy; without -n (pytest-xdist is not installed in this session).
+
 ## Session with the owner, 19 December 2026 (item 4036)
 
 - Done: 4036 (two more walkthroughs, picture links to YouTube, and links to the three series playlists, in the

@@ -189,6 +189,40 @@ FOOTER_RE = re.compile(r'<footer class="tb".*?</footer>', re.S)
 # Pages a visitor can reach that are not listed in sitemap.xml (nor searched).
 NOT_LISTED = {"404.html"}
 
+# Visit statistics (4038, owner, 25 December 2026): Cloudflare Web Analytics counts
+# visits without cookies or personal data, through one small script on every page.
+# The script is added only while ANALYTICS_TOKEN holds the site token from
+# Cloudflare's Web Analytics page; while it is empty no page carries it.  The
+# privacy notice's three marked blocks are made to match either way, so the
+# notice never says more or less than the pages do.
+ANALYTICS_TOKEN = ""
+BEACON_SRC = "https://static.cloudflareinsights.com/beacon.min.js"
+BEACON = ("<script defer src=\"%s\" data-cf-beacon='{\"token\": \"%%s\"}'></script>" % BEACON_SRC)
+BEACON_RE = re.compile(r"\n?<script defer src=\"%s\"[^>]*></script>" % re.escape(BEACON_SRC))
+PRIVACY_ANALYTICS = {
+    "website": (
+        "<p>This site sets no cookies, runs no analytics or tracking, and loads nothing from other sites.",
+        "<p>This site sets no cookies and runs no advertising or tracking code. It loads one small script "
+        "from elsewhere: Cloudflare Web Analytics, which counts visits without cookies and without "
+        "collecting personal data. It shows us, as totals, how many visits each page gets, which sites "
+        "visitors came from (such as LinkedIn, YouTube or a search engine), and their country, browser "
+        "and type of device. It does not identify you or follow you to other sites, and every page "
+        "works if your browser blocks it."),
+    "recipient": (
+        "",
+        "<li><strong>Cloudflare</strong> (Cloudflare, Inc. and its group) counts visits to this website "
+        "for us, as our processor, through its Web Analytics script. Your browser sends it the page "
+        "you visit, the site you came from and how quickly the page loaded; like any server it "
+        "receives your internet address. Cloudflare says it does not track visitors from site to "
+        "site.</li>"),
+    "interests": (
+        "<li><strong>Our legitimate interests:</strong> keeping the service secure, preventing abuse "
+        "and fraud, and answering your messages.</li>",
+        "<li><strong>Our legitimate interests:</strong> keeping the service secure, preventing abuse "
+        "and fraud, answering your messages, and counting visits to this website's pages.</li>"),
+}
+PRIVACY_BLOCK_RE = re.compile(r"(<!-- analytics:(\w+) -->)(.*?)(<!-- /analytics:\2 -->)", re.S)
+
 
 # The dark theme: a visitor whose system asks for dark gets the same pages with
 # the same variables turned over.  It is one block, last in the head of every
@@ -2446,6 +2480,31 @@ def not_found_page(shell):
         "\n".join(out), NOT_FOUND_STYLE, robots="noindex, follow")
 
 
+def with_analytics(text, token):
+    """A page with the statistics script just before </body> while there is a
+    token, and without it while there is none."""
+    text = BEACON_RE.sub("", text)
+    if not token:
+        return text
+    if text.count("</body>") != 1:
+        raise SystemExit("a page without one </body>: cannot add the statistics script")
+    return text.replace("</body>", BEACON % token + "\n</body>")
+
+
+def privacy_with_analytics(text, on):
+    """The privacy notice with each marked block saying what the pages do."""
+    found = set()
+
+    def block(m):
+        found.add(m.group(2))
+        return m.group(1) + PRIVACY_ANALYTICS[m.group(2)][1 if on else 0] + m.group(4)
+    text = PRIVACY_BLOCK_RE.sub(block, text)
+    if found != set(PRIVACY_ANALYTICS):
+        raise SystemExit("privacy.html: the analytics blocks %s are missing"
+                         % ", ".join(sorted(set(PRIVACY_ANALYTICS) - found)))
+    return text
+
+
 def build_footers(root, made, lookup):
     """Every hand-made page with its footer replaced by FOOTER and its theme block
     in place: {path: text}."""
@@ -2458,7 +2517,9 @@ def build_footers(root, made, lookup):
             text = FOOTER_RE.sub(lambda m: FOOTER, text)
         if rel == "index.html":
             text = index_with_software(text, read_latest(root))
-        out[rel] = finish_images(with_theme(text), rel, lookup)
+        if rel == "privacy.html":
+            text = privacy_with_analytics(text, bool(ANALYTICS_TOKEN))
+        out[rel] = with_analytics(finish_images(with_theme(text), rel, lookup), ANALYTICS_TOKEN)
     return out
 
 
@@ -2735,10 +2796,12 @@ def build_all(root):
     lookup = picture_lookup(root, dict(made, **{k: (v, date) for k, v in flat_files.items()}))
     for rel, (content, d) in list(made.items()):
         if rel.endswith(".html"):
-            made[rel] = (finish_images(content, rel, lookup), d)
+            made[rel] = (with_analytics(finish_images(content, rel, lookup), ANALYTICS_TOKEN), d)
     files = {rel: content for rel, (content, _) in made.items()}
-    files.update(build_footers(root, made, lookup))
-    files.update(search_files(root, made))
+    footers = build_footers(root, made, lookup)
+    files.update(footers)
+    # the search reads every page as it is about to be written, hand-made ones too
+    files.update(search_files(root, dict(made, **{rel: (text, None) for rel, text in footers.items()})))
     files.update(flat_files)
     files["sitemap.xml"] = build_sitemap(root, made)
     return files

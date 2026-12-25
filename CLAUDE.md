@@ -41,7 +41,8 @@ never another CAD product's name.
 The owner allows, for the 90-day growth plan, these exceptions to the rules above; everything else stands:
 
 - Visitors are counted by Cloudflare in front of GitHub Pages, on the server. Pages still carry no tracking script,
-  pixel or cookie.
+  pixel or cookie. (25 December 2026: Cloudflare was never put in front of the site; "Visit statistics" below
+  replaces this line.)
 - Comparison pages may name other CAD products: one page per comparison, every claim checkable from a source named on
   the page, each product's strengths stated fairly, a trademark notice, no logos. The rule against naming other CAD
   products stays for every other page.
@@ -49,6 +50,13 @@ The owner allows, for the 90-day growth plan, these exceptions to the rules abov
   embed). Videos are shown as a picture that links to YouTube, never embedded.
 - Claude, working with the owner in a session, may push auto/* branches and open a pull request; the owner still
   reviews and merges. The nightly loop's rule (never push) is unchanged.
+
+## Visit statistics (owner, 25 December 2026)
+
+Cloudflare Web Analytics counts visits, without cookies or personal data: its one script, just before `</body>` on
+every page, added by scripts/build_pages.py only while ANALYTICS_TOKEN holds the site token. That script is the one
+exception to "no third-party script"; no other script, pixel, cookie or embed, and every page reads without it. The
+privacy notice's marked blocks are made by the script to match, so the notice always says what the pages do.
 
 ## Working rules
 

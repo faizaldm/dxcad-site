@@ -194,6 +194,16 @@ Open each place named, and decide; none is a fault of the tests.
 2. Expected: the new release's section, its feed entry and one sitemap date
    change, and nothing else.
 
+### 16. Visit statistics (item 4038)
+
+1. In Cloudflare, open Web Analytics, add the site dxcad.designmatix.co.uk (not proxied,
+   so the manual JS snippet) and copy the token from the snippet into `ANALYTICS_TOKEN`
+   in scripts/build_pages.py; run `python scripts/build_pages.py --all` and publish.
+2. Open the site in a private window: the padlock's "Cookies and site data" should still
+   say 0 cookies in use.
+3. A few minutes later, Cloudflare's Web Analytics page should show the visit, with the
+   page and where it came from. Expected: visits per page and per referring site.
+
 ## Part 2. What a test already checks
 
 Run all of it with `python -m pytest -n 4 -q` (about 45 seconds) and

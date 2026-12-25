@@ -23,7 +23,8 @@ spec.loader.exec_module(bp)
 
 
 def read(path):
-    return Path(path).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    # without the statistics script (4038), which tests/test_analytics.py holds
+    return pagecheck.without_beacon(Path(path).read_bytes().decode("utf-8").replace("\r\n", "\n"))
 
 
 def copy_site(dest):
@@ -88,7 +89,7 @@ def test_check_passes_on_the_committed_pages():
 
 def test_releases_page_is_what_the_script_makes():
     files = bp.build_all(str(ROOT))
-    assert read(ROOT / "releases.html") == files["releases.html"]
+    assert read(ROOT / "releases.html") == pagecheck.without_beacon(files["releases.html"])
     assert read(ROOT / "sitemap.xml") == files["sitemap.xml"]
 
 
@@ -1262,7 +1263,7 @@ def put_latest(root, **changes):
 
 
 def test_download_page_is_what_the_script_makes():
-    assert read(ROOT / "download.html") == bp.build_all(str(ROOT))["download.html"]
+    assert read(ROOT / "download.html") == pagecheck.without_beacon(bp.build_all(str(ROOT))["download.html"])
 
 
 def test_download_page_gives_latest_jsons_version_date_and_address():
@@ -1514,7 +1515,7 @@ def ids_of(path):
 
 
 def test_faq_page_is_what_the_script_makes():
-    assert read(ROOT / "faq.html") == bp.build_all(str(ROOT))["faq.html"]
+    assert read(ROOT / "faq.html") == pagecheck.without_beacon(bp.build_all(str(ROOT))["faq.html"])
 
 
 def test_every_answers_link_goes_to_a_page_here_and_to_a_heading_on_it():
@@ -1638,7 +1639,7 @@ def page_shortcuts(page):
 
 
 def test_shortcuts_page_is_what_the_script_makes():
-    assert read(ROOT / "shortcuts.html") == bp.build_all(str(ROOT))["shortcuts.html"]
+    assert read(ROOT / "shortcuts.html") == pagecheck.without_beacon(bp.build_all(str(ROOT))["shortcuts.html"])
 
 
 def test_shortcuts_page_lists_exactly_the_shortcuts_in_gui_md():
