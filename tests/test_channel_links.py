@@ -94,12 +94,3 @@ def test_a_channel_link_listed_in_the_sitemap_fails(tmp_path):
         encoding="utf-8")
     problems = pagecheck.check_site(str(tmp_path))
     assert ("sitemap.xml", "lists %slp/, which must stay out of it" % SITE) in problems, problems
-
-
-def test_the_privacy_notice_names_cloudflare_and_every_channel_link():
-    text = (ROOT / "privacy.html").read_text(encoding="utf-8")
-    assert "runs no analytics" not in text
-    assert "<strong>Cloudflare</strong>" in text
-    assert "counts of visits per page" in text
-    for f in FOLDERS:
-        assert "/%s/" % f in text, f

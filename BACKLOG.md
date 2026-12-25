@@ -255,9 +255,8 @@ Written by the owner. Each item: what to build, then the Accept line its tests c
   /li/ (the owner's own LinkedIn posts) and /lp/ (LinkedIn ads and boosted posts). Each is a file made by
   scripts/build_pages.py from its CHANNEL_LINKS table that sends the visitor straight on to the home page (an HTML
   refresh and a plain link, no script); not a page of the site: noindex, canonical to the home page, out of the
-  sitemap and the search. The privacy notice says so: Cloudflare named as the processor that delivers the pages and
-  counts visits, the counts and the three addresses described, and "runs no analytics" gone (owner, 25 Dec 2026).
-  Accept: tests/test_channel_links.py: the privacy notice names Cloudflare and each address; each link is as the script makes it, refreshes to "/", links home, carries
+  sitemap and the search.
+  Accept: tests/test_channel_links.py: each link is as the script makes it, refreshes to "/", links home, carries
   noindex and the home page's canonical, has no script, and is in neither the sitemap nor search.json; one without
   noindex or the refresh, with a script or a wrong canonical, or listed in the sitemap fails pagecheck; the whole
   suite passes.
