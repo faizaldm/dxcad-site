@@ -189,6 +189,18 @@ FOOTER_RE = re.compile(r'<footer class="tb".*?</footer>', re.S)
 # Pages a visitor can reach that are not listed in sitemap.xml (nor searched).
 NOT_LISTED = {"404.html"}
 
+# Channel links (4038, owner, 25 December 2026): one short address for each place
+# the owner shares the site, so the visitors Cloudflare counts can be told apart by
+# address.  Each is a file that sends the visitor on to the home page at once (an
+# HTML refresh, no script) and is not a page of the site: noindex, a canonical link
+# to the home page, out of the sitemap and the search.  (folder, where it is shared)
+CHANNEL_LINKS = [
+    ("yt", "YouTube: video descriptions, pinned comments and the channel's links"),
+    ("li", "LinkedIn: your own posts, unpaid"),
+    ("lp", "LinkedIn: paid ads and boosted posts"),
+]
+CHANNEL_RE = re.compile(r"^(%s)/index\.html$" % "|".join(f for f, _ in CHANNEL_LINKS))
+
 
 # The dark theme: a visitor whose system asks for dark gets the same pages with
 # the same variables turned over.  It is one block, last in the head of every
@@ -2446,6 +2458,31 @@ def not_found_page(shell):
         "\n".join(out), NOT_FOUND_STYLE, robots="noindex, follow")
 
 
+def channel_link(folder, where):
+    """The file at /FOLDER/: sends the visitor straight on to the home page."""
+    return """<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>DX-CAD by Designmatix</title>
+<meta name="description" content="DX-CAD, AI-powered 3D CAD with a 30-day free trial. This address leads to the home page.">
+<link rel="canonical" href="%s">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url=/">
+</head>
+<body>
+<!-- Channel link /%s/: %s (item 4038). -->
+<p><a href="/">Go to the DX-CAD home page</a></p>
+</body>
+</html>
+""" % (SITE, folder, where)
+
+
+def build_channel_links():
+    """{folder/index.html: text} for every channel link."""
+    return {"%s/index.html" % f: channel_link(f, where) for f, where in CHANNEL_LINKS}
+
+
 def build_footers(root, made, lookup):
     """Every hand-made page with its footer replaced by FOOTER and its theme block
     in place: {path: text}."""
@@ -2471,7 +2508,7 @@ def page_files(root):
         for name in sorted(files):
             if name.endswith(".html"):
                 rel = os.path.relpath(os.path.join(folder, name), root).replace(os.sep, "/")
-                if not VIEW_RE.match(rel):
+                if not VIEW_RE.match(rel) and not CHANNEL_RE.match(rel):
                     found.append(rel)
     return found
 
@@ -2740,6 +2777,7 @@ def build_all(root):
     files.update(build_footers(root, made, lookup))
     files.update(search_files(root, made))
     files.update(flat_files)
+    files.update(build_channel_links())
     files["sitemap.xml"] = build_sitemap(root, made)
     return files
 

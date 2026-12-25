@@ -194,6 +194,16 @@ Open each place named, and decide; none is a fault of the tests.
 2. Expected: the new release's section, its feed entry and one sitemap date
    change, and nothing else.
 
+### 16. The channel links count in Cloudflare (item 4038)
+
+1. Once the branch is merged and published, open https://dxcad.designmatix.co.uk/yt/,
+   /li/ and /lp/ in a browser.
+2. Expected: each lands on the home page at once, with no page in between.
+3. A day later, open Cloudflare's traffic view for the site and look for the paths
+   /yt/, /li/ and /lp/. If the view you have does not break visits down by path,
+   decide whether a Cloudflare setting or plan change is worth it; the links still
+   work without it.
+
 ## Part 2. What a test already checks
 
 Run all of it with `python -m pytest -n 4 -q` (about 45 seconds) and

@@ -247,3 +247,16 @@ Written by the owner. Each item: what to build, then the Accept line its tests c
   series playlists. No embed, no script (CLAUDE.md, Growth plan).
   Accept: tests/test_growth.py: every picture has alt text, its size and links to its video; three playlist links;
   nothing in the section is an iframe or a script; the whole suite passes.
+
+- [x] 4038. Channel links: /yt/, /li/ and /lp/, so visits can be told apart by where they came from (owner, 25 Dec 2026) (S)
+  The owner shares the site on YouTube and LinkedIn and runs LinkedIn ads, and cannot tell which brings visitors:
+  downloads go straight to GitHub, and the site has no tracking script. Cloudflare counts visits per address on the
+  server, so each place gets its own short address: /yt/ (YouTube descriptions, pinned comments, channel links),
+  /li/ (the owner's own LinkedIn posts) and /lp/ (LinkedIn ads and boosted posts). Each is a file made by
+  scripts/build_pages.py from its CHANNEL_LINKS table that sends the visitor straight on to the home page (an HTML
+  refresh and a plain link, no script); not a page of the site: noindex, canonical to the home page, out of the
+  sitemap and the search.
+  Accept: tests/test_channel_links.py: each link is as the script makes it, refreshes to "/", links home, carries
+  noindex and the home page's canonical, has no script, and is in neither the sitemap nor search.json; one without
+  noindex or the refresh, with a script or a wrong canonical, or listed in the sitemap fails pagecheck; the whole
+  suite passes.

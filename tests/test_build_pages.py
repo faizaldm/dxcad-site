@@ -1915,7 +1915,8 @@ def test_the_filter_script_reads_the_tags_the_page_writes_and_sets_what_the_page
 # The pages and folders the script makes from data/, as README.md must name them.
 MADE_NAMES = ("releases.html", "releases.xml", "gallery.html", "examples/NAME.html", "fabrication.html",
               "drafting-pro.html", "tutorial.html", "docs/NAME.html", "download.html", "faq.html",
-              "shortcuts.html", "search.html", "search.json", "404.html", "sitemap.xml")
+              "shortcuts.html", "search.html", "search.json", "404.html", "yt/index.html", "li/index.html",
+              "lp/index.html", "sitemap.xml")
 
 
 def test_readme_names_every_file_the_script_makes():
