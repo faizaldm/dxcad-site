@@ -36,6 +36,18 @@ OPTIONAL_END = {"p", "li", "dt", "dd", "tr", "td", "th", "thead", "tbody",
 # title and a description, DX-CAD as generator, and out of the sitemap.
 VIEW_RE = re.compile(r"^flat-patterns/([a-z0-9-]+)/[^/]+\.html$")
 
+# Visit statistics (4038): the one script a page may load from elsewhere, added by
+# scripts/build_pages.py while it holds a site token.  tests/test_analytics.py
+# holds it; the other tests read pages without it (without_beacon).
+BEACON_RE = re.compile(r'\n?<script type="module" src="https://static\.cloudflareinsights\.com/beacon\.min\.js"'
+                       r"[^>]*></script>")
+
+
+def without_beacon(text):
+    """A page's text without the statistics script."""
+    return BEACON_RE.sub("", text)
+
+
 EXTERNAL = ("http:", "https:", "mailto:", "tel:", "data:", "javascript:", "//")
 
 

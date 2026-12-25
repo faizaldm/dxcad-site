@@ -33,7 +33,8 @@ def slug(entry):
 
 
 def read(path):
-    return Path(path).read_bytes().decode("utf-8").replace("\r\n", "\n")
+    # without the statistics script (4038), which tests/test_analytics.py holds
+    return pagecheck.without_beacon(Path(path).read_bytes().decode("utf-8").replace("\r\n", "\n"))
 
 
 def article(page):

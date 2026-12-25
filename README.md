@@ -29,6 +29,12 @@ hand (the next run would write over the edit):
   left out of the sitemap and the search)
 - `sitemap.xml`, which lists every page
 
+Visit statistics: while `ANALYTICS_TOKEN` in the script holds the site token from
+Cloudflare Web Analytics, every page gets its one statistics script just before
+`</body>`, and the three marked blocks of `privacy.html` (`<!-- analytics:... -->`)
+say so; while it is empty, no page has the script and the notice says the site runs
+no analytics. Set the token, run `python scripts/build_pages.py --all`, commit.
+
 The footer of every page is written once, in `scripts/build_pages.py` (`FOOTER`).
 The script gives it to the pages it makes and, on every run, puts it in place of
 the footer of the hand-made pages, so change the footer there and nowhere else.
