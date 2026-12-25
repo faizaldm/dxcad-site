@@ -27,12 +27,6 @@ hand (the next run would write over the edit):
   its headings and its words that the page reads
 - `404.html`, the page GitHub Pages shows for an address that is not here (it is
   left out of the sitemap and the search)
-- `yt/index.html`, `li/index.html` and `lp/index.html`, the channel links
-  `/yt/` (YouTube), `/li/` (LinkedIn posts) and `/lp/` (LinkedIn ads and boosted
-  posts): each sends the visitor straight on to the home page, so the visits
-  Cloudflare counts for each address say where visitors came from. They are not
-  pages of the site (noindex, out of the sitemap and the search); the table is
-  `CHANNEL_LINKS` in the script
 - `sitemap.xml`, which lists every page
 
 The footer of every page is written once, in `scripts/build_pages.py` (`FOOTER`).

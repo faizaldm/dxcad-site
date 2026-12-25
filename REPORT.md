@@ -1,13 +1,5 @@
 # Report
 
-## Session with the owner, 25 December 2026 (item 4038)
-
-- Done: 4038 (channel links /yt/, /li/ and /lp/: each sends the visitor straight to the home page, so Cloudflare's
-  count per address shows which channel brings visitors; not pages of the site, held by pagecheck.check_channel).
-- Decisions: in DECISIONS.md. Owner check 16 (Cloudflare shows the three paths) is in docs/qa/owner-checks.md.
-- Blocked: nothing. Merge note: 4037 (PR 3) and 4038 both add to the end of BACKLOG.md and DECISIONS.md.
-- Tests: 770 passed in 81 s (without -n; pytest-xdist is not installed in this session).
-
 ## Session with the owner, 19 December 2026 (item 4036)
 
 - Done: 4036 (two more walkthroughs, picture links to YouTube, and links to the three series playlists, in the

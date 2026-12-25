@@ -36,13 +36,6 @@ OPTIONAL_END = {"p", "li", "dt", "dd", "tr", "td", "th", "thead", "tbody",
 # title and a description, DX-CAD as generator, and out of the sitemap.
 VIEW_RE = re.compile(r"^flat-patterns/([a-z0-9-]+)/[^/]+\.html$")
 
-# Channel links (4038): /yt/, /li/ and /lp/, one short address for each place the
-# owner shares the site, each sending the visitor on to the home page.  Not pages
-# of the site: page_files leaves them out and check_channel holds them to noindex,
-# a canonical link to the home page, a refresh to "/", a plain link home, no
-# script, and out of the sitemap.
-CHANNEL_RE = re.compile(r"^(yt|li|lp)/index\.html$")
-
 EXTERNAL = ("http:", "https:", "mailto:", "tel:", "data:", "javascript:", "//")
 
 
@@ -55,49 +48,9 @@ def page_files(root):
         for name in sorted(files):
             if name.endswith(".html"):
                 rel = os.path.relpath(os.path.join(folder, name), root).replace(os.sep, "/")
-                if not VIEW_RE.match(rel) and not CHANNEL_RE.match(rel):
+                if not VIEW_RE.match(rel):
                     found.append(rel)
     return found
-
-
-def channel_files(root):
-    """Every channel link file there is, as paths relative to root with '/'."""
-    found = []
-    for name in sorted(os.listdir(root)):
-        rel = "%s/index.html" % name
-        if CHANNEL_RE.match(rel) and os.path.isfile(os.path.join(root, rel)):
-            found.append(rel)
-    return found
-
-
-def check_channel(root, rel):
-    """Problems with one channel link, as a list of plain sentences."""
-    out = []
-    if not CHANNEL_RE.match(rel):
-        return ["is not a channel link"]
-    p = parse(root, rel)
-    if len(p.titles) != 1 or not p.titles[0].strip():
-        out.append("has no single, filled <title>")
-    metas = [{k.lower(): v for k, v in m_.items()} for m_ in p.metas]
-    named = {m_.get("name", "").lower(): m_.get("content", "") for m_ in metas}
-    if not named.get("description", "").strip():
-        out.append("has no meta description")
-    if "noindex" not in named.get("robots", ""):
-        out.append("is not marked noindex")
-    refresh = [m_.get("content", "") for m_ in metas if m_.get("http-equiv", "").lower() == "refresh"]
-    if refresh != ["0; url=/"]:
-        out.append("does not send the visitor straight to the home page")
-    canon = [l for l in p.links if l.get("rel", "").lower() == "canonical"]
-    if len(canon) != 1 or canon[0].get("href") != SITE:
-        out.append("canonical link should be %r" % SITE)
-    if not any(tag == "a" and attr == "href" and value == "/" for tag, attr, value in p.refs):
-        out.append("has no link to the home page for a browser that does not refresh")
-    with open(os.path.join(root, rel), encoding="utf-8") as f:
-        if "<script" in f.read().lower():
-            out.append("has a script")
-    if p.html_lang != "en-GB":
-        out.append('is not lang="en-GB"')
-    return out
 
 
 def view_files(root):
@@ -515,10 +468,6 @@ def check_site(root):
                 problems.append((rel, "is missing from sitemap.xml"))
         hidden = {canonical_for(rel) for rel in pages if rel in NOT_LISTED}
         hidden |= {canonical_for(rel) for rel in view_files(root)}
-        hidden |= {canonical_for(rel) for rel in channel_files(root)}
-        for rel in channel_files(root):
-            for reason in check_channel(root, rel):
-                problems.append((rel, reason))
         for rel in view_files(root):
             for reason in check_view(root, rel):
                 problems.append((rel, reason))

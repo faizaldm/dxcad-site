@@ -210,12 +210,3 @@
   than a new page, so the header and footer stay as they are and the sitemap is unchanged. The two pictures are the
   videos' own title pictures at 1280 x 720 (under 125 KB each); the series are YouTube playlists the owner's
   channel made that day, linked, never embedded.
-- 4038 (25 Dec 2026): the channel links are three short addresses (/yt/, /li/, /lp/), easy to say in a video and to
-  type, rather than query strings, which a server-side count may fold into the page's own address. "lp" (LinkedIn,
-  paid) was chosen over "ads", which ad blockers can stop. Each file refreshes to the home page at once instead of
-  repeating its content, so nothing is duplicated for search engines and nothing new needs keeping up to date; a
-  visit therefore counts once at the channel address and once at the home page. They are not pages of the site, as
-  the flat-pattern 3D views are not: pagecheck holds them to their own rules (check_channel). Downloads themselves
-  still cannot be told apart by channel, because the buttons go straight to GitHub's release files.
-- 4038 (25 Dec 2026): numbered 4038 because 4037 is taken by the download page on auto/download-page (PR 3, not yet
-  merged); both items add to the end of BACKLOG.md, so whichever merges second has a two-item conflict there to keep.
