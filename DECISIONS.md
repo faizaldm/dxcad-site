@@ -219,3 +219,10 @@
   still cannot be told apart by channel, because the buttons go straight to GitHub's release files.
 - 4038 (25 Dec 2026): numbered 4038 because 4037 is taken by the download page on auto/download-page (PR 3, not yet
   merged); both items add to the end of BACKLOG.md, so whichever merges second has a two-item conflict there to keep.
+- 4038 (25 Dec 2026): the privacy notice (last changed 16 Nov 2026) still said the site "runs no analytics or
+  tracking", which stopped being so when Cloudflare began counting visits (owner, 14 Dec 2026). At the owner's word it
+  now names Cloudflare among those who receive data, as the processor that delivers the pages and counts visits,
+  describes the counts and the three channel addresses, and adds counting visits to the legitimate interests. Left
+  as it was, for the owner to check: "no cookies of its own" (Cloudflare's bot protection, if on, can set its own
+  cookie) and the sentence on a 30-day access log (the logs are now GitHub's and Cloudflare's).
+
