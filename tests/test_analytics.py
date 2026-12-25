@@ -20,7 +20,7 @@ def test_the_script_and_the_checks_know_the_same_statistics_script():
     beacon = bp.BEACON % TOKEN
     assert bp.BEACON_RE.search("\n" + beacon) and pagecheck.BEACON_RE.search("\n" + beacon)
     assert 'src="https://static.cloudflareinsights.com/beacon.min.js"' in beacon
-    assert "defer" in beacon and TOKEN in beacon
+    assert 'type="module"' in beacon and TOKEN in beacon
 
 
 def test_while_there_is_no_token_no_page_loads_the_statistics_script():

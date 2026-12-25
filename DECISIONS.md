@@ -223,4 +223,8 @@
 - 4038 (25 Dec 2026): the tests that hold a page to "loads nothing from elsewhere" read pages without the statistics
   script (pagecheck.without_beacon); tests/test_analytics.py holds the script itself. The whole suite was run with a
   test token set, in a scratch copy, as well as without.
+- 4038 (25 Dec 2026): the owner created the site in Cloudflare Web Analytics and gave its snippet; the token is set and
+  every page carries the script as the dashboard writes it (type="module", which runs after the page, in place of
+  the defer first written), without the dashboard's comment lines. The privacy notice now names Cloudflare Web
+  Analytics. The token is public by design: it is in every page.
 

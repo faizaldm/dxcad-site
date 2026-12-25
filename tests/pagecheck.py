@@ -39,7 +39,7 @@ VIEW_RE = re.compile(r"^flat-patterns/([a-z0-9-]+)/[^/]+\.html$")
 # Visit statistics (4038): the one script a page may load from elsewhere, added by
 # scripts/build_pages.py while it holds a site token.  tests/test_analytics.py
 # holds it; the other tests read pages without it (without_beacon).
-BEACON_RE = re.compile(r'\n?<script defer src="https://static\.cloudflareinsights\.com/beacon\.min\.js"'
+BEACON_RE = re.compile(r'\n?<script type="module" src="https://static\.cloudflareinsights\.com/beacon\.min\.js"'
                        r"[^>]*></script>")
 
 

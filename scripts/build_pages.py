@@ -195,10 +195,11 @@ NOT_LISTED = {"404.html"}
 # Cloudflare's Web Analytics page; while it is empty no page carries it.  The
 # privacy notice's three marked blocks are made to match either way, so the
 # notice never says more or less than the pages do.
-ANALYTICS_TOKEN = ""
+ANALYTICS_TOKEN = "ee088765e63440758f0e54d38249879a"
 BEACON_SRC = "https://static.cloudflareinsights.com/beacon.min.js"
-BEACON = ("<script defer src=\"%s\" data-cf-beacon='{\"token\": \"%%s\"}'></script>" % BEACON_SRC)
-BEACON_RE = re.compile(r"\n?<script defer src=\"%s\"[^>]*></script>" % re.escape(BEACON_SRC))
+# As Cloudflare's dashboard gives it (a module script, which runs after the page).
+BEACON = ("<script type=\"module\" src=\"%s\" data-cf-beacon='{\"token\": \"%%s\"}'></script>" % BEACON_SRC)
+BEACON_RE = re.compile(r"\n?<script type=\"module\" src=\"%s\"[^>]*></script>" % re.escape(BEACON_SRC))
 PRIVACY_ANALYTICS = {
     "website": (
         "<p>This site sets no cookies, runs no analytics or tracking, and loads nothing from other sites.",
