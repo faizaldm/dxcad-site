@@ -118,7 +118,7 @@ svg [stroke="#C8201F"]{stroke:var(--red)}
   <div class="sheet">
   <article class="doc">
     <h1>Privacy notice</h1>
-    <p class="meta">DX-CAD by Designmatix Ltd. Last updated 16 November 2026.</p>
+    <p class="meta">DX-CAD by Designmatix Ltd. Last updated 25 December 2026.</p>
     <div class="box"><strong>In short:</strong> DX-CAD collects nothing about you or your work. It makes a request only when you check for updates, use the Assistant, or activate a licence, and each sends only what is listed below. When you buy, Stripe handles the payment; we keep only what we need to issue and check your licence.</div>
 
     <nav class="toc" aria-label="Contents"><strong>Contents</strong>
@@ -182,17 +182,18 @@ svg [stroke="#C8201F"]{stroke:var(--red)}
       <li><strong>Stripe</strong> (Stripe Payments UK Ltd, London, and its group), our payment processor. It processes your payment on our behalf, and for its own legal duties, such as preventing fraud, it acts as an independent controller.</li>
       <li><strong>Google</strong> (Google Workspace, from Google Ireland Ltd and Google LLC) sends our licence emails and sign-in codes from our own mailbox on our behalf, as our processor. It receives your email address and the message.</li>
       <li><strong>Our server host</strong>, as our processor, stores the licence service's data on our behalf in the United Kingdom.</li>
-      <li><strong>GitHub</strong> serves DX-CAD's public update file, documentation and downloads, and the <strong>Python Package Index</strong> serves <code>pip install dxcad</code>, under their own privacy policies.</li>
+      <!-- analytics:recipient --><li><strong>Cloudflare</strong> (Cloudflare, Inc. and its group) counts visits to this website for us, as our processor, through its Web Analytics script. Your browser sends it the page you visit, the site you came from and how quickly the page loaded; like any server it receives your internet address. Cloudflare says it does not track visitors from site to site.</li><!-- /analytics:recipient -->
+      <li><strong>GitHub</strong> hosts this website and serves DX-CAD's public update file, documentation and downloads, and the <strong>Python Package Index</strong> serves <code>pip install dxcad</code>, under their own privacy policies.</li>
     </ul>
     <p>Where data goes outside the United Kingdom, as with Google's mail servers, which may be in the United States, we rely on the UK's adequacy regulations for the UK Extension to the EU-US Data Privacy Framework, or on the UK's International Data Transfer Agreement or Addendum. We do not sell your data and we do not use it for advertising.</p>
 
     <h2 id="website">This website</h2>
-    <p>This site sets no cookies, runs no analytics or tracking, and loads nothing from other sites. The web server keeps a standard access log, including internet addresses, for no more than 30 days, for security. When you buy, Stripe's checkout page opens on Stripe's site; it may set its own cookies, under Stripe's privacy policy.</p>
+    <!-- analytics:website --><p>This site sets no cookies and runs no advertising or tracking code. It loads one small script from elsewhere: Cloudflare Web Analytics, which counts visits without cookies and without collecting personal data. It shows us, as totals, how many visits each page gets, which sites visitors came from (such as LinkedIn, YouTube or a search engine), and their country, browser and type of device. It does not identify you or follow you to other sites, and every page works if your browser blocks it.<!-- /analytics:website --> GitHub hosts the site; like any web host it receives your internet address with each page you ask for, and it keeps its own logs under its own privacy statement. We keep no access log of this site ourselves. When you buy, Stripe's checkout page opens on Stripe's site; it may set its own cookies, under Stripe's privacy policy.</p>
 
     <h2 id="bases">Why we may use your data</h2>
     <ul>
       <li><strong>To perform our contract with you:</strong> issuing, checking and supporting your licence.</li>
-      <li><strong>Our legitimate interests:</strong> keeping the service secure, preventing abuse and fraud, and answering your messages.</li>
+      <!-- analytics:interests --><li><strong>Our legitimate interests:</strong> keeping the service secure, preventing abuse and fraud, answering your messages, and counting visits to this website's pages.</li><!-- /analytics:interests -->
       <li><strong>Legal obligations:</strong> keeping accounting records.</li>
     </ul>
     <p>We do not make decisions about you by automated means that have legal or similarly significant effects.</p>
@@ -221,5 +222,6 @@ svg [stroke="#C8201F"]{stroke:var(--red)}
     <div class="full">You buy from Designmatix Ltd. Payments are processed securely by Stripe; we never see your card details.</div>
   </footer>
 </main>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ee088765e63440758f0e54d38249879a"}'></script>
 </body>
 </html>

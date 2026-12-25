@@ -215,3 +215,20 @@
   and the Release workflow runs build_pages.py after moving them, so the two pages cannot drift; --check fails if
   they do. latest.json's trial_until is kept but shown only when it is on or after the release date, so the build
   stays the same whatever day it runs. The trial is worded as the home page's pricing table words it, quoted.
+- 4038 (25 Dec 2026): first built as three channel addresses (/yt/, /li/, /lp/) for Cloudflare to count, then
+  reverted the same day: the site's headers show GitHub Pages behind Fastly and no Cloudflare, and the owner has no
+  Cloudflare account, so nothing would have counted them. Cloudflare Web Analytics, which needs no DNS change, was
+  chosen over a paid cookie-free service because it is free; it reports visits per page and per referring site (not
+  UTM tags). The script waits on the owner's token: until then the build adds nothing and the notice says the site
+  runs no analytics, so merging changes nothing a visitor sees but the notice's corrected hosting sentence.
+- 4038 (25 Dec 2026): the privacy notice's "the web server keeps a standard access log ... 30 days" became "GitHub
+  hosts the site ... keeps its own logs ... We keep no access log of this site ourselves": the owner runs no web
+  server for the site and keeps no visitor log (owner, 25 Dec 2026). The owner checked in Edge that the site sets
+  0 cookies.
+- 4038 (25 Dec 2026): the tests that hold a page to "loads nothing from elsewhere" read pages without the statistics
+  script (pagecheck.without_beacon); tests/test_analytics.py holds the script itself. The whole suite was run with a
+  test token set, in a scratch copy, as well as without.
+- 4038 (25 Dec 2026): the owner created the site in Cloudflare Web Analytics and gave its snippet; the token is set and
+  every page carries the script as the dashboard writes it (type="module", which runs after the page, in place of
+  the defer first written), without the dashboard's comment lines. The privacy notice now names Cloudflare Web
+  Analytics. The token is public by design: it is in every page.

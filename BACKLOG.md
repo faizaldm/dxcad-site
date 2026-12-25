@@ -258,3 +258,17 @@ Written by the owner. Each item: what to build, then the Accept line its tests c
   Accept: tests/test_build_pages.py: every home page download button is on the page, before pip; the trial words are
   quoted from the home page; a past trial date is not shown and a later one is; moving the home page's links moves
   the page's; a home page without its buttons or trial row stops the build; the whole suite passes.
+
+- [x] 4038. Cookie-free visit statistics, and a privacy notice that matches the site (owner, 25 Dec 2026) (S)
+  The owner wants to see which places bring visitors (LinkedIn, YouTube, search). Cloudflare was never put in front
+  of the site, so nothing counts visits today, and the privacy notice spoke of a 30-day access log the site's owner
+  does not keep. Cloudflare Web Analytics counts visits per page and per referring site with one script and no
+  cookies, without changing the domain's DNS.
+  - scripts/build_pages.py adds the script before </body> on every page while ANALYTICS_TOKEN holds the site token,
+    and none while it is empty; the privacy notice's three marked blocks (this website, who else receives data,
+    legitimate interests) are made to match. The notice now says GitHub hosts the site and keeps its own logs, and
+    that we keep none.
+  Accept: tests/test_analytics.py: with no token no page has the script and the notice says the site runs no
+  analytics; with a token every page has it once before </body>, the 3D views none, and the notice names Cloudflare
+  Web Analytics and Cloudflare as processor; a notice missing a block fails the build; the whole suite passes with a
+  token set as without.
