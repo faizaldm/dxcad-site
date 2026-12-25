@@ -10,6 +10,17 @@
 - Blocked: nothing. Merge note: 4037 (PR 3) and 4038 both add to the end of BACKLOG.md and DECISIONS.md.
 - Tests: 767 passed, 1 skipped (the no-token check) in 95 s with the token set; 768 passed without one; without -n (pytest-xdist is not installed in this session).
 
+## Session with the owner, 20 December 2026 (item 4037)
+
+- Done: 4037 (the download page shows the home page's download buttons first, the 30-day trial as the pricing
+  table words it, and no longer the past "Trial until 16 November 2026" or the "names no downloadable file" line).
+  One existing assertion changed with the behaviour: with no files in latest.json the page no longer says so
+  (test_download_page_lists_exactly_latest_jsons_files); nothing loosened.
+- Built on auto/growth-videos (4036, pull request 2), so the two merge one after the other without conflicts.
+- Decisions: in DECISIONS.md.
+- Blocked: nothing.
+- Tests: 769 passed in 85 s (without -n; pytest-xdist is not installed in this session).
+
 ## Session with the owner, 19 December 2026 (item 4036)
 
 - Done: 4036 (two more walkthroughs, picture links to YouTube, and links to the three series playlists, in the

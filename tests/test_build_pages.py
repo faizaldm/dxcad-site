@@ -1284,8 +1284,80 @@ def test_download_page_lists_exactly_latest_jsons_files():
               or f.get("url", "").rsplit("/", 1)[-1] for f in latest.get("files") or []]
     page = read(ROOT / "download.html")
     assert [r[0] for r in files_rows(page)] == listed
-    if not listed:      # latest.json names no file: the page says so, in place of a table
-        assert "names no downloadable file" in page
+    if not listed:      # 4037: no table and no "no file" line; the home page's buttons stand
+        assert "names no downloadable file" not in page and "<h2>Files</h2>" not in page
+
+
+def home_download_links(root=ROOT):
+    """(label, href) of every button to a release file in the home page's download section."""
+    home = read(Path(root) / "index.html")
+    section = re.search(r'<section id="download".*?</section>', home, re.S).group(0)
+    return re.findall(r'<a class="btn[^"]*" href="([^"]*/releases/download/[^"]*)">(.*?)</a>',
+                      section)
+
+
+def test_download_page_offers_every_download_button_the_home_page_has():
+    # 4037: the page a search or a video link lands on offers the files themselves
+    page = read(ROOT / "download.html")
+    links = home_download_links()
+    assert len(links) >= 4
+    for href, label in links:
+        assert '" href="%s">%s</a>' % (href, label) in page, href
+    for heading in ("Windows", "macOS and Linux", "Add-ons for Windows"):
+        assert "<h3>%s</h3>" % heading in page
+    first = page.index("/releases/download/")
+    assert first < page.index("pip install dxcad")          # the files come before pip
+    assert first < page.index("<h2>This version</h2>")
+    assert 'you accept the <a href="/eula.html">licence agreement</a>' in page
+    assert pagecheck.check_page(str(ROOT), "download.html") == []
+
+
+def test_download_page_gives_the_home_pages_trial_words_and_no_past_trial_date():
+    home, page = read(ROOT / "index.html"), read(ROOT / "download.html")
+    words = re.search(r"<dt>Free trial</dt><dd>(.*?)</dd>", page).group(1)
+    assert words.startswith("30 days from the first time DX-CAD starts")
+    assert "Every install gets " + words in home                # quoted, not invented
+    latest = latest_data()
+    if latest.get("trial_until", "9999") < latest["date"]:
+        assert "Trial until" not in page
+
+
+@pytest.mark.parametrize("trial_until, shown", [("2026-11-16", False), ("2027-01-31", True)])
+def test_a_trial_date_is_shown_only_when_it_is_not_before_the_release(tmp_path, trial_until,
+                                                                         shown):
+    root = copy_site(tmp_path / "site")
+    put_latest(root, version="0.1.10", date="2026-12-03", trial_until=trial_until)
+    assert run_script(root, "--all").returncode == 0
+    page = read(Path(root, "download.html"))
+    assert ("<dt>Trial until</dt>" in page) is shown
+    assert ("31 January 2027" in page) is shown
+
+
+def test_moved_home_page_links_move_the_download_page_too(tmp_path):
+    root = copy_site(tmp_path / "site")
+    home = Path(root, "index.html")
+    text = read(home)
+    old = re.search(r"/releases/download/(v[\d.]+)/DX-CAD-", text).group(1)
+    home.write_bytes(text.replace("/releases/download/%s/" % old,
+                                  "/releases/download/v9.9.9/").encode())
+    assert run_script(root, "--check").returncode == 1
+    assert run_script(root, "--all").returncode == 0
+    page = read(Path(root, "download.html"))
+    assert "/releases/download/v9.9.9/" in page
+    assert "/releases/download/%s/" % old not in page
+
+
+@pytest.mark.parametrize("cut, words", [
+    (r'<a class="btn[^"]*" href="[^"]*/releases/download/[^"]*">.*?</a>', "download button"),
+    (r'<th scope="row">Free trial</th>', "Free trial"),
+])
+def test_a_home_page_without_its_buttons_or_trial_row_stops_the_build(tmp_path, cut, words):
+    root = copy_site(tmp_path / "site")
+    home = Path(root, "index.html")
+    home.write_bytes(re.sub(cut, "", read(home)).encode())
+    result = run_script(root)
+    assert result.returncode != 0
+    assert "index.html" in result.stderr and words in result.stderr
 
 
 def test_download_page_lists_files_with_their_sizes_and_checksums(tmp_path):

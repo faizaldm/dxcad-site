@@ -1962,6 +1962,8 @@ DOWNLOAD_STYLE = """
 .doc dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 24px;margin:0 0 24px;max-width:none}
 .doc dl.facts dt{font-family:var(--cond);font-weight:700}
 .doc dl.facts dd{margin:0}
+.doc .get{margin:0 0 24px}
+.doc .get .btn{margin:4px 8px 4px 0}
 .doc .files{width:100%;border-collapse:collapse;margin:0 0 24px}
 .doc .files th,.doc .files td{border:1px solid var(--ink);padding:8px 10px;text-align:left;vertical-align:top}
 .doc .files code{word-break:break-all}
@@ -2026,9 +2028,38 @@ def size_words(n):
     return out
 
 
+HOME_DOWNLOAD_RE = re.compile(r'<section id="download".*?</section>', re.S)
+HOME_DOWNLOAD_BLOCK_RE = re.compile(r'<div><h3>(.*?)</h3>(.*?)</div>', re.S)
+HOME_DOWNLOAD_LINK_RE = re.compile(r'<a class="btn[^"]*" href="[^"]*/releases/download/[^"]*">')
+HOME_TRIAL_RE = re.compile(r'<th scope="row">Free trial</th><td>Every install gets ([^<]*?\. No card '
+                           r'needed\.)')
+ACCEPT_EULA = ('By downloading or using DX-CAD you accept the <a href="/eula.html">licence '
+               'agreement</a>.')
+
+
+def home_downloads(root):
+    """The home page's download blocks that carry a release file's button: (heading, the
+    block's HTML after its heading), as the page has them (item 4037).  The home page's
+    links are the ones each release moves (DX-CAD's site_review), so the download page
+    offers exactly what the home page offers."""
+    with open(os.path.join(root, "index.html"), encoding="utf-8") as f:
+        home = f.read()
+    section = HOME_DOWNLOAD_RE.search(home)
+    blocks = [(h.strip(), rest.strip()) for h, rest in
+              HOME_DOWNLOAD_BLOCK_RE.findall(section.group(0) if section else "")
+              if HOME_DOWNLOAD_LINK_RE.search(rest)]
+    if not blocks:
+        raise ValueError("index.html: its download section has no download button")
+    trial = HOME_TRIAL_RE.search(home)
+    if not trial:
+        raise ValueError("index.html: the pricing table has no Free trial row to quote")
+    return blocks, trial.group(1)
+
+
 def download_page(root, shell):
     d = read_latest(root)
     version, when = d["version"], d["when"]
+    blocks, trial = home_downloads(root)
     out = [
         '    <h1>Download DX-CAD</h1>',
         '    <p class="lead">The current version is <strong>%s</strong>, released on %s.</p>'
@@ -2036,34 +2067,36 @@ def download_page(root, shell):
     ]
     if d.get("note"):
         out.append('    <p>%s</p>' % esc(d["note"]))
+    out += ['    <h2 id="get">Download</h2>', '    <p>%s New to it? Make <a href="/tutorial.html">'
+            'your first part in ten minutes</a>. <a href="/#requirements">System requirements</a>.'
+            '</p>' % ACCEPT_EULA]
+    for heading, rest in blocks:
+        out += ['    <h3>%s</h3>' % heading, '    <div class="get">%s</div>' % rest]
     out += ['    <h2>This version</h2>', '    <dl class="facts">',
             '      <dt>Version</dt><dd>%s</dd>' % esc(version),
             '      <dt>Released</dt><dd><time datetime="%s">%s</time></dd>'
-            % (when.isoformat(), long_date(when))]
+            % (when.isoformat(), long_date(when)),
+            '      <dt>Free trial</dt><dd>%s</dd>' % trial]
     for key, label in (("licences_from", "Licences from"), ("trial_until", "Trial until")):
         v = d.get(key)
         if isinstance(v, str):
             try:
-                v = long_date(datetime.date.fromisoformat(v))
+                day = datetime.date.fromisoformat(v)
             except ValueError:
-                pass
-            out.append('      <dt>%s</dt><dd>%s</dd>' % (label, esc(str(v))))
+                day = None
+            if key == "trial_until" and day is not None and day < when:
+                continue        # 4037: a trial date before the release has passed; not shown
+            out.append('      <dt>%s</dt><dd>%s</dd>'
+                       % (label, esc(long_date(day) if day else v)))
     out.append('    </dl>')
     out += ['    <h2>Install with Python</h2>',
             '    <pre class="script"><code>pip install dxcad</code></pre>']
     if d.get("url"):
         out.append('    <p>This version\'s page on PyPI: <a href="%s">%s</a>.</p>'
                    % (esc(d["url"]), esc(d["url"])))
-    out.append('    <p>The installer for Windows, the builds for macOS and Linux and what they need '
-               'are on the <a href="/#download">home page</a>; the first steps are in the '
-               '<a href="/tutorial.html">tutorial</a>.</p>')
-    out.append('    <h2>Files</h2>')
     files = d["files"]
-    if not files:
-        out.append('    <p>The public record of this release names no downloadable file, so none is '
-                   'listed here with a size or a checksum. Use the install above, or the '
-                   '<a href="/#download">home page</a>.</p>')
-    else:
+    if files:
+        out.append('    <h2>Files</h2>')
         out += ['    <table class="files">',
                 '      <caption class="vh">Files of DX-CAD %s, with their sizes and SHA-256 '
                 'checksums</caption>' % esc(version),
@@ -2088,8 +2121,8 @@ def download_page(root, shell):
     out.append('    <p>See <a href="/releases.html">what is new in each release</a>.</p>')
     return make_page(
         shell, "download.html", "Download DX-CAD %s | DX-CAD by Designmatix" % version,
-        "Download DX-CAD %s, released on %s: the install, and each file with its size and "
-        "checksum where the public record gives one." % (version, long_date(when)),
+        "Download DX-CAD %s, released on %s: the installer for Windows, the builds for macOS "
+        "and Linux, the add-ons, and the install with Python." % (version, long_date(when)),
         "\n".join(out), DOWNLOAD_STYLE)
 
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download DX-CAD 0.1.10 | DX-CAD by Designmatix</title>
-<meta name="description" content="Download DX-CAD 0.1.10, released on 3 December 2026: the install, and each file with its size and checksum where the public record gives one.">
+<meta name="description" content="Download DX-CAD 0.1.10, released on 3 December 2026: the installer for Windows, the builds for macOS and Linux, the add-ons, and the install with Python.">
 <link rel="canonical" href="https://dxcad.designmatix.co.uk/download.html">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1E2FE0">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DX-CAD by Designmatix">
 <meta property="og:title" content="Download DX-CAD 0.1.10 | DX-CAD by Designmatix">
-<meta property="og:description" content="Download DX-CAD 0.1.10, released on 3 December 2026: the install, and each file with its size and checksum where the public record gives one.">
+<meta property="og:description" content="Download DX-CAD 0.1.10, released on 3 December 2026: the installer for Windows, the builds for macOS and Linux, the add-ons, and the install with Python.">
 <meta property="og:url" content="https://dxcad.designmatix.co.uk/download.html">
 <meta property="og:image" content="https://dxcad.designmatix.co.uk/img/og-dxcad.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Download DX-CAD 0.1.10 | DX-CAD by Designmatix">
-<meta name="twitter:description" content="Download DX-CAD 0.1.10, released on 3 December 2026: the install, and each file with its size and checksum where the public record gives one.">
+<meta name="twitter:description" content="Download DX-CAD 0.1.10, released on 3 December 2026: the installer for Windows, the builds for macOS and Linux, the add-ons, and the install with Python.">
 <meta name="twitter:image" content="https://dxcad.designmatix.co.uk/img/og-dxcad.png">
 <style>
 :root{--ink:#14213D;--ink-2:#4A5670;--blue:#1E2FE0;--blue-dark:#1624B8;--red:#C8201F;--line:#C9D1DC;--paper:#FFFFFF;--wash:#F3F5F9;
@@ -75,6 +75,8 @@ code{font-family:Consolas,"Cascadia Mono",monospace;font-size:15px;background:va
 .doc dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 24px;margin:0 0 24px;max-width:none}
 .doc dl.facts dt{font-family:var(--cond);font-weight:700}
 .doc dl.facts dd{margin:0}
+.doc .get{margin:0 0 24px}
+.doc .get .btn{margin:4px 8px 4px 0}
 .doc .files{width:100%;border-collapse:collapse;margin:0 0 24px}
 .doc .files th,.doc .files td{border:1px solid var(--ink);padding:8px 10px;text-align:left;vertical-align:top}
 .doc .files code{word-break:break-all}
@@ -118,19 +120,24 @@ svg [stroke="#C8201F"]{stroke:var(--red)}
     <h1>Download DX-CAD</h1>
     <p class="lead">The current version is <strong>0.1.10</strong>, released on 3 December 2026.</p>
     <p>DX-CAD 0.1.10 is out: see what changed in its release notes.</p>
+    <h2 id="get">Download</h2>
+    <p>By downloading or using DX-CAD you accept the <a href="/eula.html">licence agreement</a>. New to it? Make <a href="/tutorial.html">your first part in ten minutes</a>. <a href="/#requirements">System requirements</a>.</p>
+    <h3>Windows</h3>
+    <div class="get"><p>Installer for Windows 10 and 11, 64-bit, signed by Designmatix Ltd; or a portable zip that needs no installing. After installing, start DX-CAD from the Start menu (in the zip, run DX-CAD.exe; dxcad.exe beside it is the command line).</p><a class="btn" href="https://github.com/faizaldm/dxcad-site/releases/download/v0.1.10/DX-CAD-0.1.10-windows-x64-setup.exe">Download installer</a> <a class="btn ghost" href="https://github.com/faizaldm/dxcad-site/releases/download/v0.1.10/DX-CAD-0.1.10-windows-x64.zip">Portable zip</a></div>
+    <h3>Add-ons for Windows</h3>
+    <div class="get"><p>Fabrication, Drafting Pro and Architecture, free during your trial. Download the file, then in DX-CAD choose Help &gt; Add-ons..., press Install from File..., pick it, and restart DX-CAD. Questions: <a href="mailto:support@designmatix.co.uk">support@designmatix.co.uk</a>.</p><a class="btn ghost" href="https://github.com/faizaldm/dxcad-site/releases/download/v0.1.6/dxcad_fabrication-0.1.2-cp312-cp312-win_amd64.whl">Fabrication</a> <a class="btn ghost" href="https://github.com/faizaldm/dxcad-site/releases/download/v0.1.6/dxcad_drafting_pro-0.1.2-cp312-cp312-win_amd64.whl">Drafting Pro</a> <a class="btn ghost" href="https://github.com/faizaldm/dxcad-site/releases/download/v0.1.9/dxcad_architecture-0.1.0-cp312-cp312-win_amd64.whl">Architecture</a></div>
+    <h3>macOS and Linux</h3>
+    <div class="get"><p>An app for Macs with an Apple chip (M1 or later) on macOS 13 or later, and an AppImage for 64-bit Linux. The macOS app is signed by Designmatix Ltd and notarised by Apple: open the disk image and drag DX-CAD to Applications. If macOS still says it could not verify DX-CAD, choose Done, then in System Settings &gt; Privacy &amp; Security choose Open Anyway beside DX-CAD (on macOS 14 and earlier, right-click DX-CAD and choose Open). On Linux, mark the AppImage executable (chmod +x).</p><a class="btn ghost" href="https://github.com/faizaldm/dxcad-site/releases/download/v0.1.10/DX-CAD-0.1.10-macos.dmg">macOS</a> <a class="btn ghost" href="https://github.com/faizaldm/dxcad-site/releases/download/v0.1.10/DX-CAD-x86_64.AppImage">Linux</a></div>
     <h2>This version</h2>
     <dl class="facts">
       <dt>Version</dt><dd>0.1.10</dd>
       <dt>Released</dt><dd><time datetime="2026-12-03">3 December 2026</time></dd>
+      <dt>Free trial</dt><dd>30 days from the first time DX-CAD starts: every feature, with the Fabrication, Drafting Pro and Architecture add-ons, for any use, including commercial work. No card needed.</dd>
       <dt>Licences from</dt><dd>1 November 2026</dd>
-      <dt>Trial until</dt><dd>16 November 2026</dd>
     </dl>
     <h2>Install with Python</h2>
     <pre class="script"><code>pip install dxcad</code></pre>
     <p>This version's page on PyPI: <a href="https://pypi.org/project/dxcad/0.1.10/">https://pypi.org/project/dxcad/0.1.10/</a>.</p>
-    <p>The installer for Windows, the builds for macOS and Linux and what they need are on the <a href="/#download">home page</a>; the first steps are in the <a href="/tutorial.html">tutorial</a>.</p>
-    <h2>Files</h2>
-    <p>The public record of this release names no downloadable file, so none is listed here with a size or a checksum. Use the install above, or the <a href="/#download">home page</a>.</p>
     <p>See <a href="/releases.html">what is new in each release</a>.</p>
   </article>
   </div>

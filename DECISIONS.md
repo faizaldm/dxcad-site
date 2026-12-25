@@ -210,6 +210,11 @@
   than a new page, so the header and footer stay as they are and the sitemap is unchanged. The two pictures are the
   videos' own title pictures at 1280 x 720 (under 125 KB each); the series are YouTube playlists the owner's
   channel made that day, linked, never embedded.
+- 4037 (20 Dec 2026): the download page takes its buttons from the home page's download section rather than from
+  latest.json, which names no file: the home page's links are the ones each release moves (DX-CAD's site_review),
+  and the Release workflow runs build_pages.py after moving them, so the two pages cannot drift; --check fails if
+  they do. latest.json's trial_until is kept but shown only when it is on or after the release date, so the build
+  stays the same whatever day it runs. The trial is worded as the home page's pricing table words it, quoted.
 - 4038 (25 Dec 2026): first built as three channel addresses (/yt/, /li/, /lp/) for Cloudflare to count, then
   reverted the same day: the site's headers show GitHub Pages behind Fastly and no Cloudflare, and the owner has no
   Cloudflare account, so nothing would have counted them. Cloudflare Web Analytics, which needs no DNS change, was
@@ -227,4 +232,3 @@
   every page carries the script as the dashboard writes it (type="module", which runs after the page, in place of
   the defer first written), without the dashboard's comment lines. The privacy notice now names Cloudflare Web
   Analytics. The token is public by design: it is in every page.
-
