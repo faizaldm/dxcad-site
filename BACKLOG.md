@@ -272,3 +272,18 @@ Written by the owner. Each item: what to build, then the Accept line its tests c
   analytics; with a token every page has it once before </body>, the 3D views none, and the notice names Cloudflare
   Web Analytics and Cloudflare as processor; a notice missing a block fails the build; the whole suite passes with a
   token set as without.
+
+- [x] 4039. Trial pages for advertisements: one headline, one picture, one button (owner, 26 Dec 2026) (S)
+  The advertisements sent visitors to the home page and then to download.html, which lists every installer: no use
+  on a phone, where most of them read the advertisement, and neither page opens with the advertisement's promise.
+  - trial/brief-to-drawings.html and trial/flat-patterns.html, made by scripts/build_pages.py (TRIAL_PAGES): the
+    advertisement's headline, the home page's own sentence under it, "Download for Windows" (the home page's
+    installer link, so each release moves it), "Email myself the link" (a mailto: link with no address, which opens
+    the reader's own mail with the download page's address; first on a narrow screen, by CSS), the trial as the
+    pricing table words it, one picture with the home page's alt text, three points, and the home page's updates
+    form. No price, no script, no embed. Every quoted sentence must still be on the home page, or the build stops.
+  Accept: tests/test_trial_pages.py: each page passes the site checks and is in the sitemap; its one button is the
+  home page's installer link, and moving that link moves the pages; the mailto: link names no address and carries
+  the download page; every sentence, the trial words, the picture's alt text, the form and the video link are the
+  home page's; no price, script or embed; a home page without a quoted sentence stops the build; the whole suite
+  passes.

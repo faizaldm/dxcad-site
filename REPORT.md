@@ -1,5 +1,16 @@
 # Report
 
+## Session with the owner, 26 December 2026 (item 4039)
+
+- Done: 4039 (two trial pages for advertisements, trial/brief-to-drawings.html and trial/flat-patterns.html: the
+  advertisement's headline, one picture, "Download for Windows", "Email myself the link" for readers on a phone,
+  the trial terms and the updates form, all in the home page's own words and links).
+- For the owner: point each advertisement at its page (the addresses are in the pull request). Owner check 17: on
+  a phone, press "Email myself the link" and see your mail app open with the download page's address.
+- Decisions: in DECISIONS.md.
+- Blocked: nothing.
+- Tests: 800 passed, 1 skipped (the no-token check) in 84 s (without -n; pytest-xdist is not installed in this session).
+
 ## Session with the owner, 25 December 2026 (item 4038)
 
 - Done: 4038 (cookie-free visit statistics with Cloudflare Web Analytics, switched on by one token in the build
