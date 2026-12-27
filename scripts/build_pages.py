@@ -25,6 +25,8 @@ Pages made here:
     search.html, search.json
                       the search page, and the list of every page it searches
     download.html     from data/core/latest.json: the version, its date, its files
+    trial/NAME.html   the pages an advertisement lands on (TRIAL_PAGES), every
+                      sentence, link and picture of them the home page's own
     404.html          the page GitHub Pages shows for an address that is not here
     footer            FOOTER, below, is the footer of every page: made pages are
                       given it, and in the hand-made pages it replaces the footer
@@ -44,6 +46,7 @@ import posixpath
 import re
 import struct
 import sys
+import urllib.parse
 from html.parser import HTMLParser
 
 SITE = "https://dxcad.designmatix.co.uk/"
@@ -2130,6 +2133,157 @@ def build_download(root, shell, date):
     return {"download.html": (download_page(root, shell), date)}
 
 
+# ------------------------------------------------------------ trial pages ---
+#
+# Item 4039: the pages an advertisement lands on.  One per advertisement, each
+# with that advertisement's headline, one picture, one download button, a link
+# the visitor posts to their own inbox (most of them read the advertisement on
+# a phone, where an installer is no use) and the home page's updates form.
+# Every sentence, link, picture and price word is the home page's own: a home
+# page that no longer says one of them stops the build.
+
+TRIAL = "trial"
+TRIAL_STYLE = """
+.doc .kicker{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:var(--ink-2);margin:0 0 8px}
+.doc .lead{font-size:19px;max-width:62ch;margin:0 0 24px}
+.doc .cta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.doc .shot{display:block;width:100%;height:auto;margin:28px 0 8px;border:1px solid var(--line)}
+.updates{margin:8px 0 0;max-width:460px}.updates label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}.updates label span{font-weight:400;color:var(--ink-2)}
+.updates .row{display:flex;gap:8px}.updates input[type=email]{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.updates input[type=email]:focus{outline:2px solid var(--blue);outline-offset:1px}.updates .small{margin-top:6px}
+.updates .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media (max-width:640px){.doc .cta .btn{flex:1 1 100%;text-align:center}.doc .cta .self{order:-1}}
+"""
+
+TRIAL_PAGES = [
+    {"slug": "brief-to-drawings",
+     "h1": "From a short brief to production drawings",
+     "lead": "From a short brief, an AI agent working in DX-CAD drew a 384 kW immersion cooling "
+             "skid for AI servers: five A1 general arrangement sheets, 30 A3 detail sheets and "
+             "1:1 DXF cut files.",
+     "picture": "img/hero-ics400.jpg",
+     "points": [
+         "Ask the built-in assistant to build or change a model and watch each step appear; "
+         "one Undo takes it back.",
+         "Drawing documents that follow their model, on ISO and ANSI sheets from A4 to A0 with "
+         "your title block.",
+         "Use the AI your company approves, or none at all: IT decides.",
+     ],
+     "video": True,
+     "title": "From a short brief to production drawings: free 30-day trial | DX-CAD by Designmatix",
+     "description": "An AI agent working in DX-CAD drew a 384 kW cooling skid from a short brief, "
+                    "with its drawing sheets and DXF cut files. Try DX-CAD free for 30 days: "
+                    "download it for Windows, or email yourself the link."},
+    {"slug": "flat-patterns",
+     "h1": "Flat patterns for the laser and press brake",
+     "lead": "Flat patterns by K-factor, checked against hand calculations in DX-CAD's own test "
+             "suite, and exported as DXF with one line per bend, ready for your CAM.",
+     "picture": "img/fabrication-square-to-round.png",
+     "points": [
+         "Base flanges, flanges with returns and hems, corner treatments and relief.",
+         "Cones, transitions, lobster elbows, tees and Y-pieces developed to flats with marking "
+         "tables.",
+         "Fabrication and Drafting Pro add-ons free during your trial.",
+     ],
+     "video": False,
+     "title": "Flat patterns for the laser and press brake: free 30-day trial | DX-CAD by Designmatix",
+     "description": "Unfold sheet metal to flat patterns by K-factor and export DXF with one "
+                    "line per bend. Try DX-CAD free for 30 days: download it for Windows, or "
+                    "email yourself the link."},
+]
+
+HOME_INSTALLER_RE = re.compile(r'href="([^"]*/releases/download/[^"]*-setup\.exe)"')
+HOME_WINDOWS = "Installer for Windows 10 and 11, 64-bit, signed by Designmatix Ltd"
+HOME_FORM_RE = re.compile(r'<form class="updates".*?</form>', re.S)
+HOME_VIDEO_RE = re.compile(r'<a class="btn" href="(https://youtu\.be/[\w-]+)">(Watch on YouTube '
+                           r'\([^)<]*\))</a>')
+SELF_MAIL = ("mailto:?subject=%s&body=%s"
+             % (urllib.parse.quote("DX-CAD free trial"),
+                urllib.parse.quote("Download DX-CAD on your computer: %sdownload.html" % SITE)))
+
+
+def page_words(text):
+    """A page's words as a reader sees them: no tags, entities read, one space."""
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", text)).split())
+
+
+def trial_home(root):
+    """What the trial pages take from the home page: its text and words, the Windows
+    installer's link, the trial as the pricing table words it, the updates form
+    and the first video's link."""
+    home = read_text(os.path.join(root, "index.html"))
+    blocks, trial = home_downloads(root)
+    installer = None
+    for heading, rest in blocks:
+        found = HOME_INSTALLER_RE.search(rest)
+        if heading == "Windows" and found:
+            installer = found.group(1)
+    if not installer:
+        raise ValueError("index.html: its Windows download block has no installer link")
+    form = HOME_FORM_RE.search(home)
+    if not form:
+        raise ValueError("index.html: it has no updates form to show on the trial pages")
+    video = HOME_VIDEO_RE.search(home)
+    if not video:
+        raise ValueError("index.html: its video section has no Watch on YouTube button")
+    words = page_words(home)
+    if HOME_WINDOWS not in words:
+        raise ValueError("index.html no longer says %r (the trial pages quote it)" % HOME_WINDOWS)
+    return {"text": home, "words": words, "installer": installer, "trial": trial,
+            "form": "\n".join("    " + ln.strip() for ln in form.group(0).split("\n")),
+            "video": video.groups()}
+
+
+def home_alt(home, picture):
+    """The alt text the home page gives a picture."""
+    m = re.search(r'<img src="%s" alt="([^"]*)"' % re.escape(picture), home["text"])
+    if not m:
+        raise ValueError("index.html no longer shows %s (a trial page shows it)" % picture)
+    return m.group(1)
+
+
+def trial_page(root, shell, spec, home, latest):
+    for sentence in [spec["lead"]] + spec["points"]:
+        if sentence not in home["words"]:
+            raise ValueError("index.html no longer says %r (trial/%s.html quotes it)"
+                             % (sentence, spec["slug"]))
+    rel = "%s/%s.html" % (TRIAL, spec["slug"])
+    out = [
+        '    <p class="kicker">30-day free trial</p>',
+        '    <h1>%s</h1>' % esc(spec["h1"]),
+        '    <p class="lead">%s</p>' % esc(spec["lead"]),
+        '    <p class="cta"><a class="btn" href="%s">Download for Windows</a> '
+        '<a class="btn ghost self" href="%s">Email myself the link</a></p>'
+        % (home["installer"], esc(SELF_MAIL)),
+        '    <p class="small">Free for %s %s</p>' % (home["trial"], ACCEPT_EULA),
+        '    <p class="small">Version %s, %s. %s. Reading this on a phone? Email yourself the '
+        'link and install DX-CAD at your desk. <a href="/download.html">Downloads for macOS, '
+        'Linux and Python</a>.</p>' % (esc(latest["version"]), long_date(latest["when"]),
+                                       HOME_WINDOWS),
+        '    <img class="shot" src="/%s" alt="%s">' % (spec["picture"],
+                                                       home_alt(home, spec["picture"])),
+        '    <h2>What you get</h2>',
+        '    <ul>',
+    ]
+    out += ['      <li>%s</li>' % esc(point) for point in spec["points"]]
+    out.append('    </ul>')
+    if spec["video"]:
+        out.append('    <p><a href="%s">%s</a>, or see <a href="/">everything DX-CAD does</a>.</p>'
+                   % home["video"])
+    else:
+        out.append('    <p>See the <a href="/flat-patterns/">free sample flat patterns</a>, or '
+                   '<a href="/">everything DX-CAD does</a>.</p>')
+    out += ['    <h2>Not ready to install?</h2>', home["form"]]
+    return rel, make_page(shell, rel, spec["title"], spec["description"], "\n".join(out),
+                          TRIAL_STYLE)
+
+
+def build_trial(root, shell, date):
+    home, latest = trial_home(root), read_latest(root)
+    return dict((rel, (page, date)) for rel, page in
+                (trial_page(root, shell, spec, home, latest) for spec in TRIAL_PAGES))
+
+
 # -------------------------------------------------------------------- faq ---
 
 FAQ_STYLE = """
@@ -2821,6 +2975,7 @@ def build_all(root):
     made.update(build_tutorial(root, shell, date))
     made.update(build_docs(root, shell, date))
     made.update(build_download(root, shell, date))
+    made.update(build_trial(root, shell, date))
     made.update(build_faq(root, shell, date))
     made.update(build_shortcuts(root, shell, date))
     flat_pages, flat_files = build_flat_patterns(root, shell, date)

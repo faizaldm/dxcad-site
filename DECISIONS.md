@@ -232,3 +232,18 @@
   every page carries the script as the dashboard writes it (type="module", which runs after the page, in place of
   the defer first written), without the dashboard's comment lines. The privacy notice now names Cloudflare Web
   Analytics. The token is public by design: it is in every page.
+- 4039 (26 Dec 2026): two trial pages, one per advertisement now running ("brief to drawings" and "flat patterns"),
+  not one page for both: a visitor should land on the promise the advertisement made. A third advertisement is one
+  more entry in TRIAL_PAGES.
+- 4039 (26 Dec 2026): "Email myself the link" is a mailto: link with no address, not a form: the owner's updates
+  service confirms a subscription and does not send a download link, and the site may not promise an email it does
+  not send. The reader's own mail app opens with the download page's address, so nothing is collected. The home
+  page's updates form stands below it, in its own words, for readers who want news. If the owner's service later
+  sends the download link in its confirmation email, the form's label can say so; that is for the owner to decide.
+- 4039 (26 Dec 2026): the pages write no sentence of their own about the product: headline apart, the lead and the
+  three points are sentences of the home page, checked at build time, and the trial words, installer link, picture
+  alt text, form and video link are read from it. No price is shown; the pricing table stays the one place for it.
+- 4039 (26 Dec 2026): the pages are in the sitemap and may be indexed, as every page must be (CLAUDE.md); they are
+  not in the header, the footer or the 404 page's list, since they are for visitors who arrive from an
+  advertisement. Visits to each are counted per page by the statistics already on the site (4038), which is how the
+  two advertisements will be compared.
