@@ -4,8 +4,8 @@
    "Drawings and sheets",
    "Parts, sketches and features",
    "3D view, GUI and usability",
-   "Sheet metal and flat patterns",
    "Rendering and pictures",
+   "Sheet metal and flat patterns",
    "Other"
   ],
   "rows": [
@@ -17,8 +17,8 @@
      "Drawings and sheets": 65,
      "Parts, sketches and features": 46,
      "3D view, GUI and usability": 43,
-     "Sheet metal and flat patterns": 33,
      "Rendering and pictures": 7,
+     "Sheet metal and flat patterns": 33,
      "Other": 110
     },
     "tests": 6848,
@@ -32,8 +32,8 @@
      "Drawings and sheets": 0,
      "Parts, sketches and features": 4,
      "3D view, GUI and usability": 14,
-     "Sheet metal and flat patterns": 2,
      "Rendering and pictures": 2,
+     "Sheet metal and flat patterns": 2,
      "Other": 24
     },
     "tests": 7121,
@@ -47,8 +47,8 @@
      "Drawings and sheets": 0,
      "Parts, sketches and features": 0,
      "3D view, GUI and usability": 1,
-     "Sheet metal and flat patterns": 1,
      "Rendering and pictures": 0,
+     "Sheet metal and flat patterns": 1,
      "Other": 1
     },
     "tests": 7175,
@@ -62,8 +62,8 @@
      "Drawings and sheets": 3,
      "Parts, sketches and features": 1,
      "3D view, GUI and usability": 4,
-     "Sheet metal and flat patterns": 3,
      "Rendering and pictures": 0,
+     "Sheet metal and flat patterns": 3,
      "Other": 8
     },
     "tests": 7312,
@@ -77,8 +77,8 @@
      "Drawings and sheets": 0,
      "Parts, sketches and features": 0,
      "3D view, GUI and usability": 0,
-     "Sheet metal and flat patterns": 0,
      "Rendering and pictures": 0,
+     "Sheet metal and flat patterns": 0,
      "Other": 2
     },
     "tests": 7318,
@@ -92,8 +92,8 @@
      "Drawings and sheets": 12,
      "Parts, sketches and features": 2,
      "3D view, GUI and usability": 15,
-     "Sheet metal and flat patterns": 1,
      "Rendering and pictures": 0,
+     "Sheet metal and flat patterns": 1,
      "Other": 20
     },
     "tests": 7677,
@@ -107,8 +107,8 @@
      "Drawings and sheets": 23,
      "Parts, sketches and features": 8,
      "3D view, GUI and usability": 10,
-     "Sheet metal and flat patterns": 4,
      "Rendering and pictures": 3,
+     "Sheet metal and flat patterns": 4,
      "Other": 43
     },
     "tests": 8238,
@@ -122,8 +122,8 @@
      "Drawings and sheets": 23,
      "Parts, sketches and features": 14,
      "3D view, GUI and usability": 11,
-     "Sheet metal and flat patterns": 0,
      "Rendering and pictures": 17,
+     "Sheet metal and flat patterns": 0,
      "Other": 19
     },
     "tests": 8903,
@@ -137,8 +137,8 @@
      "Drawings and sheets": 1,
      "Parts, sketches and features": 1,
      "3D view, GUI and usability": 7,
-     "Sheet metal and flat patterns": 1,
      "Rendering and pictures": 1,
+     "Sheet metal and flat patterns": 1,
      "Other": 5
     },
     "tests": 9008,
@@ -152,8 +152,8 @@
      "Drawings and sheets": 2,
      "Parts, sketches and features": 6,
      "3D view, GUI and usability": 13,
-     "Sheet metal and flat patterns": 4,
      "Rendering and pictures": 3,
+     "Sheet metal and flat patterns": 4,
      "Other": 37
     },
     "tests": 9404,
@@ -167,8 +167,8 @@
      "Drawings and sheets": 18,
      "Parts, sketches and features": 27,
      "3D view, GUI and usability": 6,
-     "Sheet metal and flat patterns": 1,
      "Rendering and pictures": 0,
+     "Sheet metal and flat patterns": 1,
      "Other": 21
     },
     "tests": 9937,
@@ -182,12 +182,27 @@
      "Drawings and sheets": 92,
      "Parts, sketches and features": 38,
      "3D view, GUI and usability": 21,
-     "Sheet metal and flat patterns": 12,
      "Rendering and pictures": 23,
+     "Sheet metal and flat patterns": 12,
      "Other": 56
     },
     "tests": 11455,
     "test_files": 1200
+   },
+   {
+    "version": "0.1.12",
+    "date": "2026-12-28",
+    "cum": 1047,
+    "new": {
+     "Drawings and sheets": 1,
+     "Parts, sketches and features": 8,
+     "3D view, GUI and usability": 5,
+     "Rendering and pictures": 25,
+     "Sheet metal and flat patterns": 2,
+     "Other": 11
+    },
+    "tests": 11865,
+    "test_files": 1251
    }
   ]
  },
@@ -520,6 +535,32 @@
     "Rendering and pictures": 56,
     "AI, agents and MCP": 36,
     "Fabrication shapes in the core": 32,
+    "Licence, trial and updates": 18,
+    "Plugins and SDK": 36,
+    "Import and export": 13,
+    "Architecture support in the core": 4
+   }
+  },
+  {
+   "version": "0.1.12",
+   "date": "2026-12-28",
+   "items_cumulative": 1047,
+   "items_new": 52,
+   "test_files": 1251,
+   "test_functions": 11865,
+   "by_area": {
+    "Python, scripting and automation": 40,
+    "Build, release, CI and tests": 41,
+    "3D view, GUI and usability": 150,
+    "Parts, sketches and features": 155,
+    "Sheet metal and flat patterns": 64,
+    "Drawings and sheets": 240,
+    "Assemblies": 32,
+    "Docs, site and help": 15,
+    "Other": 84,
+    "Rendering and pictures": 81,
+    "AI, agents and MCP": 36,
+    "Fabrication shapes in the core": 38,
     "Licence, trial and updates": 18,
     "Plugins and SDK": 36,
     "Import and export": 13,

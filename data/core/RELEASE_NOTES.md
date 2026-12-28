@@ -3,6 +3,93 @@
 What each release of DX-CAD brings, in plain words, newest first. The full
 record of every change is in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.1.12
+
+An update to 0.1.11, 28 December 2026. It installs over 0.1.11, and your
+files, settings and add-ons are kept. The manufacturing video looks like a
+shop: parts are made one at a time on machines worth looking at, with
+materials, shadows, a moving camera, weld beads and paint that stay to the
+end. A tank's plates are cut flat with their openings and rolled, and its
+dished ends are pressed and flanged. The first video is DX-CAD's own; you
+look at it, then make a Blender one if you want it. New steps show
+machining, forging, casting, dipping, blasting, powder coating, composites
+and an assembly line.
+
+### Manufacturing video
+
+- Every step is drawn on a proper machine: a cutting table, plate rolls, a
+  press brake, a band saw, a pillar drill, a welding torch and a grinder, of
+  DX-CAD's own design. <!-- 1604, 1605, 1606, 1607, 1609 -->
+- Each part has its material, with light, shadow and a floor; parts are made
+  one at a time, lying as they would on the machine, and a small one can be
+  seen. <!-- 1608, 2056, 2057, 2064 -->
+- Welds show their bead, its glow and the torch, and a finished bead stays to
+  the end, with the paint over it; paint stays on, and a leak test has its
+  gauge and bubbles. <!-- 1611, 1617, 1618, 2058 -->
+- The camera moves slowly and fits what a step shows, above a slim caption
+  that says each thing once; a named camera shows what its lens says.
+  <!-- 2059, 2063, 2065, 2068 -->
+- Quick preview, Best quality and Blender show the same video: the same parts
+  being made, captions, framing, light and colours.
+  <!-- 2060, 2062, 2069, 2070, 2071, 2072, 2073 -->
+- A part an add-on makes from flat plate, a tank's shell with its nozzle
+  holes, lies flat on the cutting table, its openings are cut first, and it
+  goes level into the rolls. <!-- 1619 -->
+- A tank's dished end is made from its disc: cut, its crown pressed stroke by
+  stroke with "dish", its knuckle and straight flange turned over with
+  "flange". <!-- 1620 -->
+- The first video is DX-CAD's own. You look at it with its steps, and make a
+  Blender one afterwards if you want it. <!-- 1613 -->
+- Blender is found, checked and switched on or off in one place, and a
+  Blender video keeps one Blender open rather than starting it again for each
+  frame. <!-- 1612, 2066 -->
+- No frame is drawn twice, the time said is nearer the time taken, and the
+  computer stays awake until the video is made. <!-- 2067 -->
+- weld() takes the small gaps real models have, and a slow joint is named
+  rather than freezing the window. <!-- 1615 -->
+- The guide's sample is a whole 5000 litre tank made on the new machines.
+  <!-- 1610 -->
+- New steps you write in op() lines: machining on a horizontal machining
+  centre, with its passes, tool changes, chips and coolant.
+  <!-- 2047, 2048, 2049 -->
+- Forging, the hot billet between dies in a forge; and casting, the mould,
+  the pour and the shake-out in a foundry. <!-- 1597, 1598, 2054, 2055 -->
+- Grit and shot blasting in their room and machine; powder coating, sprayed in
+  a booth then cured in an oven; and dipping along a line of tanks.
+  <!-- 1593, 1594, 1595, 1596, 2050, 2051 -->
+- Composites: plies laid one by one on the tool, then the vacuum bag and the
+  cure. <!-- 1599, 1600 -->
+- An assembly line made from your steps' own stations, with a conveyor, racks,
+  robots and people. <!-- 2052, 2053 -->
+- Each process is a file of its own, so more can be added, and an op() line
+  takes its values in details=. <!-- 2046 -->
+
+### Add-ons and the plugin API
+
+- Plugin API 17 has two more calls: window.can_write_video() says whether MP4
+  can be written on this computer, and run_model(project, parts=True) answers
+  each part as the model left it. <!-- 1602, 1603 -->
+
+### Known limitations
+
+- The newer steps (machining, forging, casting, dipping, blasting, powder
+  coating, composites, dished ends and the assembly line's stations) are
+  written in the model's op() lines; the Manufacturing Video box keeps them
+  but does not offer them in its list yet.
+- On a Mac the manufacturing video cannot be made yet, as its pictures are
+  drawn without a window: make it on Windows or Linux. The steps are written,
+  checked and kept on a Mac as anywhere.
+- Cancel may wait until the frames under way are drawn, and the check for
+  overlapping parts can take minutes on a big model.
+- A part in a very light colour comes out nearly white, and a paint's colour a
+  little lighter than picked.
+- A dished end is formed at one thickness: thinning at the knuckle is not
+  worked out, and its disc is before any trimming allowance.
+- A video made in Blender still takes hours at full size. Have someone
+  qualified check the steps before anyone builds from them.
+- Those of 0.1.11, 0.1.10, 0.1.9, 0.1.8, 0.1.7, 0.1.6 and 0.1.0, below, still
+  hold, but for 0.1.11's on what a Blender video leaves out.
+
 ## 0.1.11
 
 An update to 0.1.10, 28 December 2026. It installs over 0.1.10, and your

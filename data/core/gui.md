@@ -1187,11 +1187,16 @@ steps, then press Next, Next, Make Video, and Start in the box that says how lon
 takes. With no steps yet, press Write starter steps first.
 
 The box is one window in three parts, shown one at a time with Back and Next, each
-with one plain sentence at the top saying what to do now. The process is checked
-first, under a bar that counts the pairs of parts checked for overlaps ("Checking
-parts for overlaps, 310 of 2,000") with Cancel; pairs whose boxes do not meet are
-passed without the exact test, and a pair already checked with both parts unchanged
-is not checked again.
+with one plain sentence at the top saying what to do now. While it gets ready, a
+small box opens at once and says what it is doing ("Reading 73 parts...", then
+"Checking the steps for overlaps, 310 of 2,000...") with a bar and Cancel; the
+window keeps answering, and Cancel stops it at once. Pairs whose boxes do not meet
+are passed without the exact test, and a pair already checked with both parts
+unchanged is not checked again. The box can be made wider and taller and opens at
+the size it was left at; the Check column is shown next to Step, so it is always in
+sight. A long part name is cut in the middle, its whole text in its tooltip; a name
+with a comma in it stays one part. The title and the end text keep their line
+breaks.
 
 1. What happens: the steps, a table of Step (a typed number), What happens (Put in
    place, Slide into place, Lower into place or Test), Parts, Seconds, From and
@@ -1200,11 +1205,13 @@ is not checked again.
    longest side of its parts); a fit or a test is In place. View is This step's
    parts (where a step starts), Whole model, or a camera you saved (item 2035).
    Machine is Show the machine, as at first, or No machine for a making step's
-   simple machine; the part says once that machines are scenery, not to scale with
-   your machine (item 2041). Under the table, the Title, the Text (three lines), the
-   Safety note and Show sizes of the step picked, your own words for the strip under
-   the video's picture (item 2042), and the line "Have someone qualified check the steps
-   before anyone builds from them." Edit a cell, or Add Step and Remove. The order
+    machine (the shop's, item 1609); the part says once that machines are scenery, not
+    to scale with your machine (item 2041). Under the table, the Title, the Text (three lines), the
+    Safety note and Show sizes of the step picked, your own words for the caption over
+    the video's picture (items 2042 and 2059), and the line "Have someone qualified check the steps
+   before anyone builds from them." Edit a cell, or Add Step and Remove; a step whose
+   process takes values of its own has Details..., a form made from them (item 2046),
+   written with the other edits. The order
    changes only by the typed number or in the script, as in the Assembly Sequence
    box; rows cannot be dragged. Next writes the op() lines into the model as one
    undo step. A finding of the process check is said in the Check column of its row,
@@ -1223,7 +1230,9 @@ is not checked again.
    More line under the table opens video.yaml.
 2. How it looks: Size, Quality (Quick preview, drawn at half size; Best quality,
    slower, path traced at full size; or Best quality, rendered in Blender, slower,
-   the Blender found on this machine), the title and the end text.
+   the Blender found on this machine), "15 frames a second (quicker, for checking)",
+   off at first, which draws every other frame and shows it twice for any quality,
+   the video as long (item 2067), the title and the end text.
 3. Make it: Save as, the file to write, whose "..." opens the save dialog for MP4
    and GIF videos in the folder of what is typed; the length; the time it takes,
    worked out when you press Make Video; and Make Video. Make Video is taken only for
@@ -1234,15 +1243,28 @@ The steps play only in the video made from the model as it stands and in that
 video's own player: nothing here previews a change, and no control chooses between a
 before, an after or a blended view.
 
+### The step Details box
+
+Details... under the Manufacturing Video box's table opens the values of the picked step's
+process (item 2046): a form made from what the process takes, a line for words, a box for a
+number with its unit and limits (at "(none)", one below its lowest, the value is left
+out), a tick, a drop-down, and a table of rows with Add Row and Remove Row that shows 15
+rows. OK keeps them for the step; they are written into the model as its op()'s
+`details=` with the box's other edits at Next, one undo step. The same form shows the
+assembly line's Stations... (item 2053). See [A process's details](manufacturing.md#a-processs-details).
+
 ### The Manufacturing Video consent box
 
 After Save, before any frame is drawn for the video, a box says the video's
 frames and length, the quality and the size. While it times a few of the
-video's own frames, drawn the way the video draws them (the first frame to
-draw, one from the busiest segment and the last), and the writing of the
-file, it shows a bar and Cancel. Then it says how long making the video
-takes, "about" a time "between" the fastest and the slowest frame's figure,
-that this is an estimate timed on this computer now, and "DX-CAD cannot be
+video's own frames, drawn the way the video draws them (item 2067: for each
+kind of step, up to four kinds, its first frame with the step's start, one
+early in it and one late, where a step's slowest frames are), and the writing
+of the file, it shows a bar and Cancel. Then it says how long making the video
+takes, "about" a time "between" a low and a high worked out step by step from
+those frames, each step's frames scaled by how much it shows and the range
+widened by how much the frames timed differ, that this is an estimate timed
+on this computer now, and "DX-CAD cannot be
 used for anything else until the video is finished. If you cancel, the parts
 already drawn are kept, and starting the video again carries on from there."
 Start makes the video; Cancel ends there and writes nothing. Frames kept
@@ -1262,6 +1284,25 @@ the parts cannot be used, with Start again and Cancel. Start again empties
 the folder, after asking. Once the video is written the folder is removed,
 unless "Keep the parts" is ticked.
 
+### The Manufacturing Video getting-ready box
+
+Tools > Manufacturing Video... opens this small box at once while the Manufacturing
+Video box gets ready. It says what it is doing, "Reading 73 parts..." and then
+"Checking the steps for overlaps, 310 of 2,000...", with a bar and Cancel. The window
+keeps answering. Cancel stops it at once and opens nothing; when it is done, the
+Manufacturing Video box opens.
+
+### The Manufacturing Video review box
+
+When the first video is made, the review box plays it in the window (Play, and
+Open video for your own player; where this computer cannot play it there, it
+says so). It asks "Your video is ready. Watch it through: are the steps, words
+and order right?" with two answers. Change the steps opens the Manufacturing
+Video box again. Looks right keeps the review beside the video. Where Blender
+is ready, it then offers a Blender version (Keep this video, the default, or
+Make Blender version); otherwise it says where the video is saved, with Open
+video and Done. The window stays free while the box is up.
+
 ### The Manufacturing Video progress box
 
 While the video is made, the rest of the window is greyed and takes no
@@ -1269,7 +1310,10 @@ clicks. The box says the stage ("Drawing frames", "Joining the parts", then
 "Writing" and the file's name), a bar, "Frame 1,240 of 3,600 drawn, 2,360
 left", the percent, the time gone and "about 2 h 10 min left", worked out
 from the frames drawn so far once three are ("working it out" before), the
-file's name and Cancel. Cancel ends the work, keeps every finished part and
+file's name, "You can lock the screen. Keep the laptop open and plugged in." and
+Cancel. Item 2067: the computer is kept from sleeping while the video is made
+(the screen may still lock), and let go at the end, on Cancel and on an error.
+Cancel ends the work, keeps every finished part and
 no half file, and the status bar says so: "Kept 14 of 20 parts (70 percent)
 in scissor_lift.parts. Start the video again to carry on from there." A full
 disk stops it with the same words. Closing DX-CAD while it works asks first;
