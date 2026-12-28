@@ -1,0 +1,530 @@
+{
+ "chart": {
+  "areas": [
+   "Drawings and sheets",
+   "Parts, sketches and features",
+   "3D view, GUI and usability",
+   "Sheet metal and flat patterns",
+   "Rendering and pictures",
+   "Other"
+  ],
+  "rows": [
+   {
+    "version": "0.1.0",
+    "date": "2026-10-15",
+    "cum": 304,
+    "new": {
+     "Drawings and sheets": 65,
+     "Parts, sketches and features": 46,
+     "3D view, GUI and usability": 43,
+     "Sheet metal and flat patterns": 33,
+     "Rendering and pictures": 7,
+     "Other": 110
+    },
+    "tests": 6848,
+    "test_files": 668
+   },
+   {
+    "version": "0.1.1",
+    "date": "2026-10-24",
+    "cum": 350,
+    "new": {
+     "Drawings and sheets": 0,
+     "Parts, sketches and features": 4,
+     "3D view, GUI and usability": 14,
+     "Sheet metal and flat patterns": 2,
+     "Rendering and pictures": 2,
+     "Other": 24
+    },
+    "tests": 7121,
+    "test_files": 696
+   },
+   {
+    "version": "0.1.2",
+    "date": "2026-10-25",
+    "cum": 353,
+    "new": {
+     "Drawings and sheets": 0,
+     "Parts, sketches and features": 0,
+     "3D view, GUI and usability": 1,
+     "Sheet metal and flat patterns": 1,
+     "Rendering and pictures": 0,
+     "Other": 1
+    },
+    "tests": 7175,
+    "test_files": 702
+   },
+   {
+    "version": "0.1.3",
+    "date": "2026-10-30",
+    "cum": 372,
+    "new": {
+     "Drawings and sheets": 3,
+     "Parts, sketches and features": 1,
+     "3D view, GUI and usability": 4,
+     "Sheet metal and flat patterns": 3,
+     "Rendering and pictures": 0,
+     "Other": 8
+    },
+    "tests": 7312,
+    "test_files": 715
+   },
+   {
+    "version": "0.1.4",
+    "date": "2026-11-01",
+    "cum": 374,
+    "new": {
+     "Drawings and sheets": 0,
+     "Parts, sketches and features": 0,
+     "3D view, GUI and usability": 0,
+     "Sheet metal and flat patterns": 0,
+     "Rendering and pictures": 0,
+     "Other": 2
+    },
+    "tests": 7318,
+    "test_files": 716
+   },
+   {
+    "version": "0.1.5",
+    "date": "2026-11-04",
+    "cum": 424,
+    "new": {
+     "Drawings and sheets": 12,
+     "Parts, sketches and features": 2,
+     "3D view, GUI and usability": 15,
+     "Sheet metal and flat patterns": 1,
+     "Rendering and pictures": 0,
+     "Other": 20
+    },
+    "tests": 7677,
+    "test_files": 757
+   },
+   {
+    "version": "0.1.6",
+    "date": "2026-11-13",
+    "cum": 515,
+    "new": {
+     "Drawings and sheets": 23,
+     "Parts, sketches and features": 8,
+     "3D view, GUI and usability": 10,
+     "Sheet metal and flat patterns": 4,
+     "Rendering and pictures": 3,
+     "Other": 43
+    },
+    "tests": 8238,
+    "test_files": 829
+   },
+   {
+    "version": "0.1.7",
+    "date": "2026-11-20",
+    "cum": 599,
+    "new": {
+     "Drawings and sheets": 23,
+     "Parts, sketches and features": 14,
+     "3D view, GUI and usability": 11,
+     "Sheet metal and flat patterns": 0,
+     "Rendering and pictures": 17,
+     "Other": 19
+    },
+    "tests": 8903,
+    "test_files": 894
+   },
+   {
+    "version": "0.1.8",
+    "date": "2026-11-24",
+    "cum": 615,
+    "new": {
+     "Drawings and sheets": 1,
+     "Parts, sketches and features": 1,
+     "3D view, GUI and usability": 7,
+     "Sheet metal and flat patterns": 1,
+     "Rendering and pictures": 1,
+     "Other": 5
+    },
+    "tests": 9008,
+    "test_files": 907
+   },
+   {
+    "version": "0.1.9",
+    "date": "2026-11-29",
+    "cum": 680,
+    "new": {
+     "Drawings and sheets": 2,
+     "Parts, sketches and features": 6,
+     "3D view, GUI and usability": 13,
+     "Sheet metal and flat patterns": 4,
+     "Rendering and pictures": 3,
+     "Other": 37
+    },
+    "tests": 9404,
+    "test_files": 950
+   },
+   {
+    "version": "0.1.10",
+    "date": "2026-12-04",
+    "cum": 753,
+    "new": {
+     "Drawings and sheets": 18,
+     "Parts, sketches and features": 27,
+     "3D view, GUI and usability": 6,
+     "Sheet metal and flat patterns": 1,
+     "Rendering and pictures": 0,
+     "Other": 21
+    },
+    "tests": 9937,
+    "test_files": 1015
+   },
+   {
+    "version": "0.1.11",
+    "date": "2026-12-28",
+    "cum": 995,
+    "new": {
+     "Drawings and sheets": 92,
+     "Parts, sketches and features": 38,
+     "3D view, GUI and usability": 21,
+     "Sheet metal and flat patterns": 12,
+     "Rendering and pictures": 23,
+     "Other": 56
+    },
+    "tests": 11455,
+    "test_files": 1200
+   }
+  ]
+ },
+ "generated": "2026-12-28",
+ "product": "DX-CAD core",
+ "source": "https://github.com/faizaldm/DX-CAD: BACKLOG.md ticked items at each release tag; tests = test functions under tests/",
+ "areas": [
+  "Sheet metal and flat patterns",
+  "Fabrication shapes in the core",
+  "Drawings and sheets",
+  "Parts, sketches and features",
+  "Assemblies",
+  "3D view, GUI and usability",
+  "Rendering and pictures",
+  "Import and export",
+  "Python, scripting and automation",
+  "AI, agents and MCP",
+  "Plugins and SDK",
+  "Licence, trial and updates",
+  "Build, release, CI and tests",
+  "Docs, site and help",
+  "Architecture support in the core",
+  "3D printing",
+  "Other"
+ ],
+ "versions": [
+  {
+   "version": "0.1.0",
+   "date": "2026-10-15",
+   "items_cumulative": 304,
+   "items_new": 304,
+   "test_files": 668,
+   "test_functions": 6848,
+   "by_area": {
+    "Python, scripting and automation": 9,
+    "Build, release, CI and tests": 12,
+    "3D view, GUI and usability": 43,
+    "Parts, sketches and features": 46,
+    "Sheet metal and flat patterns": 33,
+    "Drawings and sheets": 65,
+    "Assemblies": 5,
+    "Docs, site and help": 9,
+    "Other": 31,
+    "Rendering and pictures": 7,
+    "AI, agents and MCP": 13,
+    "Fabrication shapes in the core": 6,
+    "Licence, trial and updates": 7,
+    "Plugins and SDK": 13,
+    "Import and export": 4,
+    "Architecture support in the core": 1
+   }
+  },
+  {
+   "version": "0.1.1",
+   "date": "2026-10-24",
+   "items_cumulative": 350,
+   "items_new": 46,
+   "test_files": 696,
+   "test_functions": 7121,
+   "by_area": {
+    "Python, scripting and automation": 10,
+    "Build, release, CI and tests": 14,
+    "3D view, GUI and usability": 57,
+    "Parts, sketches and features": 50,
+    "Sheet metal and flat patterns": 35,
+    "Drawings and sheets": 65,
+    "Assemblies": 5,
+    "Docs, site and help": 9,
+    "Other": 38,
+    "Rendering and pictures": 9,
+    "AI, agents and MCP": 14,
+    "Fabrication shapes in the core": 7,
+    "Licence, trial and updates": 13,
+    "Plugins and SDK": 18,
+    "Import and export": 5,
+    "Architecture support in the core": 1
+   }
+  },
+  {
+   "version": "0.1.2",
+   "date": "2026-10-25",
+   "items_cumulative": 353,
+   "items_new": 3,
+   "test_files": 702,
+   "test_functions": 7175,
+   "by_area": {
+    "Python, scripting and automation": 10,
+    "Build, release, CI and tests": 14,
+    "3D view, GUI and usability": 58,
+    "Parts, sketches and features": 50,
+    "Sheet metal and flat patterns": 36,
+    "Drawings and sheets": 65,
+    "Assemblies": 5,
+    "Docs, site and help": 9,
+    "Other": 38,
+    "Rendering and pictures": 9,
+    "AI, agents and MCP": 14,
+    "Fabrication shapes in the core": 7,
+    "Licence, trial and updates": 13,
+    "Plugins and SDK": 19,
+    "Import and export": 5,
+    "Architecture support in the core": 1
+   }
+  },
+  {
+   "version": "0.1.3",
+   "date": "2026-10-30",
+   "items_cumulative": 372,
+   "items_new": 19,
+   "test_files": 715,
+   "test_functions": 7312,
+   "by_area": {
+    "Python, scripting and automation": 11,
+    "Build, release, CI and tests": 17,
+    "3D view, GUI and usability": 62,
+    "Parts, sketches and features": 51,
+    "Sheet metal and flat patterns": 39,
+    "Drawings and sheets": 68,
+    "Assemblies": 5,
+    "Docs, site and help": 9,
+    "Other": 39,
+    "Rendering and pictures": 9,
+    "AI, agents and MCP": 15,
+    "Fabrication shapes in the core": 7,
+    "Licence, trial and updates": 13,
+    "Plugins and SDK": 20,
+    "Import and export": 6,
+    "Architecture support in the core": 1
+   }
+  },
+  {
+   "version": "0.1.4",
+   "date": "2026-11-01",
+   "items_cumulative": 374,
+   "items_new": 2,
+   "test_files": 716,
+   "test_functions": 7318,
+   "by_area": {
+    "Python, scripting and automation": 11,
+    "Build, release, CI and tests": 18,
+    "3D view, GUI and usability": 62,
+    "Parts, sketches and features": 51,
+    "Sheet metal and flat patterns": 39,
+    "Drawings and sheets": 68,
+    "Assemblies": 5,
+    "Docs, site and help": 9,
+    "Other": 39,
+    "Rendering and pictures": 9,
+    "AI, agents and MCP": 16,
+    "Fabrication shapes in the core": 7,
+    "Licence, trial and updates": 13,
+    "Plugins and SDK": 20,
+    "Import and export": 6,
+    "Architecture support in the core": 1
+   }
+  },
+  {
+   "version": "0.1.5",
+   "date": "2026-11-04",
+   "items_cumulative": 424,
+   "items_new": 50,
+   "test_files": 757,
+   "test_functions": 7677,
+   "by_area": {
+    "Python, scripting and automation": 18,
+    "Build, release, CI and tests": 21,
+    "3D view, GUI and usability": 77,
+    "Parts, sketches and features": 53,
+    "Sheet metal and flat patterns": 40,
+    "Drawings and sheets": 80,
+    "Assemblies": 5,
+    "Docs, site and help": 9,
+    "Other": 42,
+    "Rendering and pictures": 9,
+    "AI, agents and MCP": 22,
+    "Fabrication shapes in the core": 7,
+    "Licence, trial and updates": 13,
+    "Plugins and SDK": 20,
+    "Import and export": 7,
+    "Architecture support in the core": 1
+   }
+  },
+  {
+   "version": "0.1.6",
+   "date": "2026-11-13",
+   "items_cumulative": 515,
+   "items_new": 91,
+   "test_files": 829,
+   "test_functions": 8238,
+   "by_area": {
+    "Python, scripting and automation": 26,
+    "Build, release, CI and tests": 26,
+    "3D view, GUI and usability": 87,
+    "Parts, sketches and features": 61,
+    "Sheet metal and flat patterns": 44,
+    "Drawings and sheets": 103,
+    "Assemblies": 11,
+    "Docs, site and help": 12,
+    "Other": 46,
+    "Rendering and pictures": 12,
+    "AI, agents and MCP": 28,
+    "Fabrication shapes in the core": 10,
+    "Licence, trial and updates": 13,
+    "Plugins and SDK": 25,
+    "Import and export": 8,
+    "Architecture support in the core": 3
+   }
+  },
+  {
+   "version": "0.1.7",
+   "date": "2026-11-20",
+   "items_cumulative": 599,
+   "items_new": 84,
+   "test_files": 894,
+   "test_functions": 8903,
+   "by_area": {
+    "Python, scripting and automation": 29,
+    "Build, release, CI and tests": 27,
+    "3D view, GUI and usability": 98,
+    "Parts, sketches and features": 75,
+    "Sheet metal and flat patterns": 44,
+    "Drawings and sheets": 126,
+    "Assemblies": 19,
+    "Docs, site and help": 12,
+    "Other": 49,
+    "Rendering and pictures": 29,
+    "AI, agents and MCP": 28,
+    "Fabrication shapes in the core": 12,
+    "Licence, trial and updates": 13,
+    "Plugins and SDK": 27,
+    "Import and export": 8,
+    "Architecture support in the core": 3
+   }
+  },
+  {
+   "version": "0.1.8",
+   "date": "2026-11-24",
+   "items_cumulative": 615,
+   "items_new": 16,
+   "test_files": 907,
+   "test_functions": 9008,
+   "by_area": {
+    "Python, scripting and automation": 29,
+    "Build, release, CI and tests": 28,
+    "3D view, GUI and usability": 105,
+    "Parts, sketches and features": 76,
+    "Sheet metal and flat patterns": 45,
+    "Drawings and sheets": 127,
+    "Assemblies": 19,
+    "Docs, site and help": 12,
+    "Other": 50,
+    "Rendering and pictures": 30,
+    "AI, agents and MCP": 29,
+    "Fabrication shapes in the core": 13,
+    "Licence, trial and updates": 14,
+    "Plugins and SDK": 27,
+    "Import and export": 8,
+    "Architecture support in the core": 3
+   }
+  },
+  {
+   "version": "0.1.9",
+   "date": "2026-11-29",
+   "items_cumulative": 680,
+   "items_new": 65,
+   "test_files": 950,
+   "test_functions": 9404,
+   "by_area": {
+    "Python, scripting and automation": 36,
+    "Build, release, CI and tests": 32,
+    "3D view, GUI and usability": 118,
+    "Parts, sketches and features": 82,
+    "Sheet metal and flat patterns": 49,
+    "Drawings and sheets": 129,
+    "Assemblies": 19,
+    "Docs, site and help": 14,
+    "Other": 61,
+    "Rendering and pictures": 33,
+    "AI, agents and MCP": 32,
+    "Fabrication shapes in the core": 16,
+    "Licence, trial and updates": 17,
+    "Plugins and SDK": 28,
+    "Import and export": 11,
+    "Architecture support in the core": 3
+   }
+  },
+  {
+   "version": "0.1.10",
+   "date": "2026-12-04",
+   "items_cumulative": 753,
+   "items_new": 73,
+   "test_files": 1015,
+   "test_functions": 9937,
+   "by_area": {
+    "Python, scripting and automation": 37,
+    "Build, release, CI and tests": 34,
+    "3D view, GUI and usability": 124,
+    "Parts, sketches and features": 109,
+    "Sheet metal and flat patterns": 50,
+    "Drawings and sheets": 147,
+    "Assemblies": 21,
+    "Docs, site and help": 14,
+    "Other": 71,
+    "Rendering and pictures": 33,
+    "AI, agents and MCP": 34,
+    "Fabrication shapes in the core": 18,
+    "Licence, trial and updates": 17,
+    "Plugins and SDK": 29,
+    "Import and export": 12,
+    "Architecture support in the core": 3
+   }
+  },
+  {
+   "version": "0.1.11",
+   "date": "2026-12-28",
+   "items_cumulative": 995,
+   "items_new": 242,
+   "test_files": 1200,
+   "test_functions": 11455,
+   "by_area": {
+    "Python, scripting and automation": 40,
+    "Build, release, CI and tests": 41,
+    "3D view, GUI and usability": 145,
+    "Parts, sketches and features": 147,
+    "Sheet metal and flat patterns": 62,
+    "Drawings and sheets": 239,
+    "Assemblies": 28,
+    "Docs, site and help": 15,
+    "Other": 83,
+    "Rendering and pictures": 56,
+    "AI, agents and MCP": 36,
+    "Fabrication shapes in the core": 32,
+    "Licence, trial and updates": 18,
+    "Plugins and SDK": 36,
+    "Import and export": 13,
+    "Architecture support in the core": 4
+   }
+  }
+ ]
+}

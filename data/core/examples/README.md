@@ -51,6 +51,8 @@ the plane of a face of a part already built.
 | [steel_structure.py](steel_structure.py) | A two-level industrial steel platform, 3 x 2 bays. |
 | [tight_fits.py](tight_fits.py) | A shaft in a housing with two collars and a cover, at fits of 0.05 to 0.2 mm. |
 | [tray.py](tray.py) | A sheet metal tray, a flange bent up on each edge of its base. |
+| [welded_bracket.py](welded_bracket.py) | A bracket of two plates, the upright welded to the base along both its sides. |
+| [welded_frame.py](welded_frame.py) | A welded frame: two square hollow section posts on a base plate, a rail across their tops. |
 
 Seven of them show what v0.1 adds: sheet metal with relief and holes
 (relieved_tray.py) and dimensioned to the outside (channel.py), parts placed

@@ -21,7 +21,7 @@ These are the pages.
 | [gui.md](gui.md) | The window: how to open it, every menu and action it has with its shortcut, the model pane and the run key. |
 | [agents.md](agents.md) | `dxcad serve`, the MCP server: how to point Claude Code and Claude Desktop at it, where it may write, and every tool it offers. |
 | [plugins.md](plugins.md) | Plugins: how a package adds model names, `dxcad` subcommands, MCP tools and window actions, with a minimal example. |
-| [drawing.md](drawing.md) | Drawings and model.py: the drawing functions a plugin adds to the model language, and the drawing a plugin's tool is handed. |
+| [drawing.md](drawing.md) | Drawings and model.py: the drawing functions a plugin adds to the model language, and the drawing a plugin's tool is handed; a production drawing set's portrait and blank sheets, tables, notes blocks, registers and revision tables, Convert Shop Records, and `dxcad drawing` and `dxcad print`. |
 | [sheetmetal.md](sheetmetal.md) | Sheet metal: how a sheet part is made, flanged and unfolded to a flat pattern, from a model.py, the command line, the window and the agent door, with a worked tray. |
 | [gallery.md](gallery.md) | The gallery: every example rendered, with its script, and the sheet parts' flat patterns. |
 | [contributing.md](contributing.md) | Contributing: where the rules are, and a first contribution walked through, a gallery part from starter to signed-off commit. |
@@ -33,6 +33,8 @@ These are the pages.
 | [3d-pdf.md](3d-pdf.md) | 3D PDF: the model on one PDF page that turns, pans, zooms and measures in Acrobat Reader, a picture of it in browsers. |
 | [render.md](render.md) | Photo-real renders: a still path traced with soft light, shadows and a sky, by quality, from View > Render..., `dxcad render --quality` or an assistant. |
 | [wall-from-photo.md](wall-from-photo.md) | Wall from Photo: one photo of a flat wall squared up at true scale, traced on layers, dimensioned by you and saved as a DXF with a note of its accuracy, worked through on a pair of patio doors with sidelights. |
+| [manufacturing.md](manufacturing.md) | Fasteners and lifting points: the records a model writes of how its parts are bolted together and lifted, checked by the run, saved in the project file and shown in the 3D view, with an example. |
+| [scans.md](scans.md) | Scans: a laser scan inserted as a reference from PLY, PTS or XYZ, placed where you type, clipped and sliced, and traced over in the 3D view and under a drawing's plan or section view; what DX-CAD does not do with it. |
 | [examples/README.md](examples/README.md) | The example parts, a model.py each, with what every one of them shows and how to run it. |
 | [examples/bracket.md](examples/bracket.md) | The worked example: a bracket with four holes, made by an agent from one sentence. |
 | [examples/dimensions.md](examples/dimensions.md) | Where each fastener figure in the examples comes from. |

@@ -164,6 +164,14 @@ pattern and the grating are sparse (LUG_PITCH = 240 and BAR_PITCH = 62 draw
 them closer) and each member's faces are whole (MESH_SEG = 300 cuts them into
 short facets). All five together build the full model, in about 25 s.
 
+At its end, erection records for its manufacturing video change no part:
+column A1's four anchor bolts as fastener() records, and the end bay's lower
+X-bracing, its braces and gusset plates, lifted in by crane in one op slung
+from lifting_point() records on the two braces. `dxcad video check
+steel_structure.py` checks the process against them (a couple of minutes, as
+it looks for overlaps among all 391 parts), and `dxcad video update` makes the
+video, with a lift shot at each lifting point.
+
 Tags: solid, assembly, mates, showcase
 """
 
@@ -995,7 +1003,22 @@ for side, sgn in (("left", -1), ("right", 1)):
         color=YELLOW,
         part_number="HR2",
         properties={"material": "S275, galvanised and painted", "section": f"CHS {RAIL_D}x3.2"},
-    )</code></pre>
+    )
+
+# ---------------------------------------------------------------- erection records
+# For the platform's manufacturing video (docs/manufacturing.md); they change no part.
+# Column A1's four cast-in anchors hold its base plate to its plinth; the end bay's
+# lower X-bracing, its two CHS braces bolted to their four gusset plates on the
+# ground, is lifted in by crane as one, slung from each brace's tube.
+for k in range(1, 5):
+    fastener(
+        f"A1-{k}", "anchor bolt", f"M{ANCHOR_D:.0f}", "8.8", "base_plate_A1", f"hole {k}", "+",
+        ["base_plate_A1", "plinth_A1"], torque=250, tool="socket 36",
+    )
+X_BAY = [f"VB_A1-B1_S1_{k}" for k in (1, 2)] + [f"gusset_A1-B1_S1_{k}" for k in (1, 2, 3, 4)]
+lifting_point("L1", "VB_A1-B1_S1_1", "cylinder 1", "two-leg chain sling", 250)
+lifting_point("L2", "VB_A1-B1_S1_2", "cylinder 1", "two-leg chain sling", 250)
+sequence([op("1.1", "grid A1-B1", X_BAY, "lift", 4, rigging=["L1", "L2"])])</code></pre>
   </article>
   </div>
 
