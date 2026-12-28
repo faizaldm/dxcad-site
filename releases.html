@@ -149,140 +149,140 @@ svg [stroke="#C8201F"]{stroke:var(--red)}
     <p>An update to 0.1.10, 28 December 2026. It installs over 0.1.10, and your files, settings and add-ons are kept. The steps you write for an assembly become a manufacturing video, made in a guided box: parts are cut, rolled, bent, welded, fitted and painted. A drawing can be released at a revision and revised; gear trains are checked for collisions step by step; a building's laser scan comes in as a reference to slice and trace over; your own STEP assemblies and DXF drawings open from File &gt; Open; big assemblies and their drawings open and export much quicker; and a trial shows its days left and the way to buy.</p>
     <h3>Modelling</h3>
     <ul>
-      <li>Model &gt; Check Collisions at Steps... turns a gear train or a timeline through the steps you ask, lists each overlap in words, and shows the parts at the step you pick with what they share in red. &lt;!-- 1465, 1470 --&gt;</li>
-      <li>The Loft box has a smooth loft, a guide from the edges you pick, and start and end tangents; the Sweep box has a twist. &lt;!-- 1466 --&gt;</li>
-      <li>Write each weld once in model.py; it is kept in the file, listed by <code>dxcad bom --welds</code>, and changes no shape. &lt;!-- 1410 --&gt;</li>
-      <li><code>dxcad bom --cut-list</code> reads each part's section, such as SHS 50 x 50 x 4, from the part itself, with its length and mass. &lt;!-- 1411 --&gt;</li>
-      <li><code>group()</code> makes parts a sub-assembly that is made, bought or outsourced; an outsourced one is one item in the parts list, with no part sheets. &lt;!-- 1412 --&gt;</li>
-      <li>Add-ons draw sheet pictures up to 4096 pixels a side, with parts coloured, see-through or cut away. &lt;!-- 1414 --&gt;</li>
-      <li>Sub-assembly sheets named with their levels, a parts list by level, and modification sheets of outsourced parts, the work on them drawn thick. &lt;!-- 1413 --&gt;</li>
-      <li>Model &gt; Mass Properties... gives the volume, area, mass, centre, box and principal moments of a part or the whole model, with Copy and Save as CSV, and View &gt; Measurements lists every measurement of the session. &lt;!-- 1571, 1572 --&gt;</li>
-      <li>File &gt; Export OBJ... writes the parts with their names and colours. &lt;!-- 1573 --&gt;</li>
-      <li>Select &gt; Save Selection As... keeps the picked parts under a name in the project. &lt;!-- 1575 --&gt;</li>
-      <li>A model that sets out only levels and grid lines, with no part yet, runs. &lt;!-- 1574 --&gt;</li>
+      <li>Model &gt; Check Collisions at Steps... turns a gear train or a timeline through the steps you ask, lists each overlap in words, and shows the parts at the step you pick with what they share in red.</li>
+      <li>The Loft box has a smooth loft, a guide from the edges you pick, and start and end tangents; the Sweep box has a twist.</li>
+      <li>Write each weld once in model.py; it is kept in the file, listed by <code>dxcad bom --welds</code>, and changes no shape.</li>
+      <li><code>dxcad bom --cut-list</code> reads each part's section, such as SHS 50 x 50 x 4, from the part itself, with its length and mass.</li>
+      <li><code>group()</code> makes parts a sub-assembly that is made, bought or outsourced; an outsourced one is one item in the parts list, with no part sheets.</li>
+      <li>Add-ons draw sheet pictures up to 4096 pixels a side, with parts coloured, see-through or cut away.</li>
+      <li>Sub-assembly sheets named with their levels, a parts list by level, and modification sheets of outsourced parts, the work on them drawn thick.</li>
+      <li>Model &gt; Mass Properties... gives the volume, area, mass, centre, box and principal moments of a part or the whole model, with Copy and Save as CSV, and View &gt; Measurements lists every measurement of the session.</li>
+      <li>File &gt; Export OBJ... writes the parts with their names and colours.</li>
+      <li>Select &gt; Save Selection As... keeps the picked parts under a name in the project.</li>
+      <li>A model that sets out only levels and grid lines, with no part yet, runs.</li>
     </ul>
     <h3>Manufacturing video</h3>
     <ul>
-      <li>Write each bolt and lifting point once in model.py, with its torque, tool, hook or safe load, and the operations of each station on the assembly sequence; they are kept in the file and move with their parts. &lt;!-- 1358, 1359 --&gt;</li>
-      <li><code>dxcad video check</code> and Tools &gt; Check Manufacturing Process check those records before anything is drawn and name each record that is wrong; they never choose a fix for you. &lt;!-- 1360 --&gt;</li>
-      <li>Tools &gt; Manufacturing Video... and <code>dxcad video update</code> make the video: a close-up of each bolt run down with its torque in the caption, each lift with its slings, and each operation, from a video.yaml you can edit. &lt;!-- 1361, 1370, 1371, 1372 --&gt;</li>
-      <li>After a change, only the frames it touches are drawn again, and you are told why each one is; frames are kept and drawn by several processes at once, as a quick preview or a path-traced final, in DX-CAD or in Blender. &lt;!-- 1362, 1363, 1373, 1374, 1375, 1376 --&gt;</li>
-      <li><code>dxcad video publish</code> keeps numbered versions, each saying what changed, with a version tag on the picture, and lays the music you choose under it. &lt;!-- 1364, 1377, 1378 --&gt;</li>
-      <li>Tools &gt; Manufacturing Video Panel shows what is out of date and why, lists the checks' findings (a row takes the view to its record), and adds close-ups and lift shots for the records you pick. &lt;!-- 1365, 1379, 1380, 1381 --&gt;</li>
-      <li>Two worked examples, the scissor lift's bolts and the steel platform's crane lift, and a walk-through of both in the help. &lt;!-- 1382, 1383 --&gt;</li>
-      <li>The final is traced with fewer passes and cleaned by a denoiser, so an eight-station video of two and a half minutes has its final in about 11 minutes on an 8-core laptop, where it took some 40, and its preview in under a minute and a half. &lt;!-- 1366, 1385, 1386, 1440 --&gt;</li>
-      <li>A one-minute demo of the scissor lift's video and a 30-second cut, with the files they were made from, are on the help page. &lt;!-- 1389 --&gt;</li>
-      <li>Tools &gt; Manufacturing Video... is a guided box: your steps in a table, how the video looks, and one button. It can write starter steps for a model that has none, and it names a step that cannot be made before you start. &lt;!-- 2034, 2045 --&gt;</li>
-      <li>Parts slide and lower into place, and each step is seen from its own view. Steps can cut, roll, bend, drill, weld, grind, paint, galvanise and leak test, drawn from the model's own plates, flanges, holes and welds, with simple machines round them. &lt;!-- 2035, 2036, 2037, 2038, 2039, 2040, 2041 --&gt;</li>
-      <li>A step carries your own title, words, sizes and safety note in a strip under the picture, and the guide makes a whole tank this way. &lt;!-- 2042, 2043 --&gt;</li>
-      <li>Before a video is made, DX-CAD times a few of its own frames on your computer and says about how long it takes; Start or Cancel. A box shows the frames drawn and left, the time gone and the time left. &lt;!-- 2013 --&gt;</li>
-      <li>A long video is made as parts kept beside it, so one stopped by Cancel, a closed window or a crash carries on from the last finished part, or starts again if you prefer. &lt;!-- 2014, 2018 --&gt;</li>
+      <li>Write each bolt and lifting point once in model.py, with its torque, tool, hook or safe load, and the operations of each station on the assembly sequence; they are kept in the file and move with their parts.</li>
+      <li><code>dxcad video check</code> and Tools &gt; Check Manufacturing Process check those records before anything is drawn and name each record that is wrong; they never choose a fix for you.</li>
+      <li>Tools &gt; Manufacturing Video... and <code>dxcad video update</code> make the video: a close-up of each bolt run down with its torque in the caption, each lift with its slings, and each operation, from a video.yaml you can edit.</li>
+      <li>After a change, only the frames it touches are drawn again, and you are told why each one is; frames are kept and drawn by several processes at once, as a quick preview or a path-traced final, in DX-CAD or in Blender.</li>
+      <li><code>dxcad video publish</code> keeps numbered versions, each saying what changed, with a version tag on the picture, and lays the music you choose under it.</li>
+      <li>Tools &gt; Manufacturing Video Panel shows what is out of date and why, lists the checks' findings (a row takes the view to its record), and adds close-ups and lift shots for the records you pick.</li>
+      <li>Two worked examples, the scissor lift's bolts and the steel platform's crane lift, and a walk-through of both in the help.</li>
+      <li>The final is traced with fewer passes and cleaned by a denoiser, so an eight-station video of two and a half minutes has its final in about 11 minutes on an 8-core laptop, where it took some 40, and its preview in under a minute and a half.</li>
+      <li>A one-minute demo of the scissor lift's video and a 30-second cut, with the files they were made from, are on the help page.</li>
+      <li>Tools &gt; Manufacturing Video... is a guided box: your steps in a table, how the video looks, and one button. It can write starter steps for a model that has none, and it names a step that cannot be made before you start.</li>
+      <li>Parts slide and lower into place, and each step is seen from its own view. Steps can cut, roll, bend, drill, weld, grind, paint, galvanise and leak test, drawn from the model's own plates, flanges, holes and welds, with simple machines round them.</li>
+      <li>A step carries your own title, words, sizes and safety note in a strip under the picture, and the guide makes a whole tank this way.</li>
+      <li>Before a video is made, DX-CAD times a few of its own frames on your computer and says about how long it takes; Start or Cancel. A box shows the frames drawn and left, the time gone and the time left.</li>
+      <li>A long video is made as parts kept beside it, so one stopped by Cancel, a closed window or a crash carries on from the last finished part, or starts again if you prefer.</li>
     </ul>
     <h3>Drawings</h3>
     <ul>
-      <li>Release a drawing at a revision: its views, annotations and title block then refuse edits and its views stay as released, while it still prints and exports. Drawing &gt; Start Revision makes the next revision editable and keeps the released file as a copy. &lt;!-- 1484 --&gt;</li>
-      <li>The help's Released drawings page says how, and F1 on Start Revision opens it. &lt;!-- 1498 --&gt;</li>
-      <li>A big drawing opens with all its views' lines in under half the time it took, its part sheets step from one to the next in under half the time, and exporting its sheets one by one reads the model once. A whole model's sheet exports with its views worked out at once. The views, values and files are the same. &lt;!-- 1499, 1501, 1502, 1503, 1504, 1510 --&gt;</li>
-      <li>A dimension placed by clicks on a 200-part drawing takes about a third of a second, the first as quick as the second, and only the annotations are drawn again. &lt;!-- 1404, 1429 --&gt;</li>
-      <li>More hatch patterns: ANSI33 to ANSI36 and ANSI38, the ISO line patterns ISO02W100 to ISO15W100 with their dashes and dots, and SOLID, a filled hatch. Each is written to DXF under its own name. &lt;!-- 1491 --&gt;</li>
-      <li>Two more sheets with the default title block and its fields: A0 landscape and A4 portrait. &lt;!-- 1508 --&gt;</li>
-      <li>File &gt; Sheet Setup... turns any sheet portrait or landscape and gives it its own title block, DX-CAD's, ISO, ANSI or a DXF of yours; each sheet is printed and exported at its own size. &lt;!-- 1521 --&gt;</li>
-      <li>Drawing &gt; Add Blank Sheet adds a sheet with only its frame and title block, for tables, notes and pictures. &lt;!-- 1522 --&gt;</li>
-      <li>A view can be placed with its centre at a point on the sheet. &lt;!-- 1523 --&gt;</li>
-      <li>A drawing's sheets can be numbered 1 of N over the whole drawing, and two more title blocks have the customer, the project, the status and who approved it. &lt;!-- 1524 --&gt;</li>
-      <li>Drawing &gt; Parts List Layout... sets the list's column widths, text and row heights and wrapping; a parts list can show any part property and number its items by part number. &lt;!-- 1527, 1528 --&gt;</li>
-      <li>Drawing &gt; Add Table... puts a table on a sheet, typed or read from a CSV file, that runs on in columns and onto further sheets when it is long. A notes block, a register of the drawing's sheets and a revision table whose rows you type go on a sheet the same way. &lt;!-- 1535, 1536, 1537 --&gt;</li>
-      <li>A drawing that uses any of these is saved in a newer drawing format, which DX-CAD 0.1.10 and earlier refuse in words; other drawings are saved as before. &lt;!-- 1520 --&gt;</li>
-      <li>File &gt; Convert Shop Records... makes the shop add-on's texts, notes, tables and dimensions a drawing's own, in a new file, and says what it converted and what it kept. &lt;!-- 1534 --&gt;</li>
-      <li><code>dxcad drawing --page N</code> writes one sheet, and a <code>.png</code> output a picture of each sheet; <code>dxcad print</code> prints a DXF from any CAD program, or a drawing, to PDF or PNG with no window. &lt;!-- 1530, 1423, 1424 --&gt;</li>
-      <li>A big drawing keeps its views' lines and its parts' measures in its file, so it opens again on the same model in seconds: the 439-part genset's, with no window, in about 3 s where it took nearly 5 minutes. &lt;!-- 1513, 1541, 1542 --&gt;</li>
-      <li>Drawing &gt; Save Sheet as Template... keeps a sheet's size, title block, typed fields and texts under a name, and New Sheet from Template... uses it. &lt;!-- 1438 --&gt;</li>
-      <li>Drawing &gt; Export Sheets as Images... and <code>dxcad print --png</code> write every sheet as a PNG at the dpi you type; <code>dxcad print --sheet N</code> prints one sheet, and <code>--list</code> names them. &lt;!-- 1561, 2002 --&gt;</li>
-      <li>A drawing's PDF carries its title, author and revision as document information, and a bookmark for each sheet. &lt;!-- 1565 --&gt;</li>
-      <li>The Project Browser lists each drawing's sheets and tables; a click shows one. &lt;!-- 1437 --&gt;</li>
-      <li>A first section view cuts each part once, and a drawing keeps its holes' and slots' descriptions, so a big drawing's sections and callouts come quicker. &lt;!-- 1549, 1550, 1551 --&gt;</li>
-      <li>A sheet picture larger than 2048 pixels takes about a third less memory. &lt;!-- 1585 --&gt;</li>
-      <li>One schedule can cover several categories, with one total. &lt;!-- 1587 --&gt;</li>
+      <li>Release a drawing at a revision: its views, annotations and title block then refuse edits and its views stay as released, while it still prints and exports. Drawing &gt; Start Revision makes the next revision editable and keeps the released file as a copy.</li>
+      <li>The help's Released drawings page says how, and F1 on Start Revision opens it.</li>
+      <li>A big drawing opens with all its views' lines in under half the time it took, its part sheets step from one to the next in under half the time, and exporting its sheets one by one reads the model once. A whole model's sheet exports with its views worked out at once. The views, values and files are the same.</li>
+      <li>A dimension placed by clicks on a 200-part drawing takes about a third of a second, the first as quick as the second, and only the annotations are drawn again.</li>
+      <li>More hatch patterns: ANSI33 to ANSI36 and ANSI38, the ISO line patterns ISO02W100 to ISO15W100 with their dashes and dots, and SOLID, a filled hatch. Each is written to DXF under its own name.</li>
+      <li>Two more sheets with the default title block and its fields: A0 landscape and A4 portrait.</li>
+      <li>File &gt; Sheet Setup... turns any sheet portrait or landscape and gives it its own title block, DX-CAD's, ISO, ANSI or a DXF of yours; each sheet is printed and exported at its own size.</li>
+      <li>Drawing &gt; Add Blank Sheet adds a sheet with only its frame and title block, for tables, notes and pictures.</li>
+      <li>A view can be placed with its centre at a point on the sheet.</li>
+      <li>A drawing's sheets can be numbered 1 of N over the whole drawing, and two more title blocks have the customer, the project, the status and who approved it.</li>
+      <li>Drawing &gt; Parts List Layout... sets the list's column widths, text and row heights and wrapping; a parts list can show any part property and number its items by part number.</li>
+      <li>Drawing &gt; Add Table... puts a table on a sheet, typed or read from a CSV file, that runs on in columns and onto further sheets when it is long. A notes block, a register of the drawing's sheets and a revision table whose rows you type go on a sheet the same way.</li>
+      <li>A drawing that uses any of these is saved in a newer drawing format, which DX-CAD 0.1.10 and earlier refuse in words; other drawings are saved as before.</li>
+      <li>File &gt; Convert Shop Records... makes the shop add-on's texts, notes, tables and dimensions a drawing's own, in a new file, and says what it converted and what it kept.</li>
+      <li><code>dxcad drawing --page N</code> writes one sheet, and a <code>.png</code> output a picture of each sheet; <code>dxcad print</code> prints a DXF from any CAD program, or a drawing, to PDF or PNG with no window.</li>
+      <li>A big drawing keeps its views' lines and its parts' measures in its file, so it opens again on the same model in seconds: the 439-part genset's, with no window, in about 3 s where it took nearly 5 minutes.</li>
+      <li>Drawing &gt; Save Sheet as Template... keeps a sheet's size, title block, typed fields and texts under a name, and New Sheet from Template... uses it.</li>
+      <li>Drawing &gt; Export Sheets as Images... and <code>dxcad print --png</code> write every sheet as a PNG at the dpi you type; <code>dxcad print --sheet N</code> prints one sheet, and <code>--list</code> names them.</li>
+      <li>A drawing's PDF carries its title, author and revision as document information, and a bookmark for each sheet.</li>
+      <li>The Project Browser lists each drawing's sheets and tables; a click shows one.</li>
+      <li>A first section view cuts each part once, and a drawing keeps its holes' and slots' descriptions, so a big drawing's sections and callouts come quicker.</li>
+      <li>A sheet picture larger than 2048 pixels takes about a third less memory.</li>
+      <li>One schedule can cover several categories, with one total.</li>
     </ul>
     <h3>Scans</h3>
     <ul>
-      <li>File &gt; Insert Scan... brings in a laser scan of a building, from a PLY, PTS or XYZ file, as a reference: placed at the site's survey point, turned and moved by what you type, and kept in the project as a link to its file, never copied into your model. &lt;!-- 1390, 1391, 1392, 1393 --&gt;</li>
-      <li>Clip a scan to a box you type, and slice it at a height you type or along a line you type or draw; the slice's points are shown in a colour of their own, to trace over with the ordinary tools. &lt;!-- 1394 --&gt;</li>
-      <li>A slice's points can be shown under a plan or a section view of a drawing. &lt;!-- 1395 --&gt;</li>
+      <li>File &gt; Insert Scan... brings in a laser scan of a building, from a PLY, PTS or XYZ file, as a reference: placed at the site's survey point, turned and moved by what you type, and kept in the project as a link to its file, never copied into your model.</li>
+      <li>Clip a scan to a box you type, and slice it at a height you type or along a line you type or draw; the slice's points are shown in a colour of their own, to trace over with the ordinary tools.</li>
+      <li>A slice's points can be shown under a plan or a section view of a drawing.</li>
       <li>DX-CAD finds nothing in a scan for you: no walls, floors or openings, no snapping to its points, and nothing you draw is moved to fit it.</li>
-      <li>An add-on can read the project's scans and a slice's points, nothing more, with plugin API 13. &lt;!-- 1396 --&gt;</li>
+      <li>An add-on can read the project's scans and a slice's points, nothing more, with plugin API 13.</li>
     </ul>
     <h3>Window</h3>
     <ul>
-      <li>File &gt; Open takes your own files: a STEP assembly opens with each part's name, colour, nesting and place, in millimetres or inches as it was written, and a DXF opens as a sketch with its layers, blocks, arcs, splines, text and units. A DWG, a damaged file or a kind DX-CAD does not read is said in plain words, with what would work. &lt;!-- 1500 --&gt;</li>
-      <li>A big assembly opens quicker: its parts are read straight from the file. &lt;!-- 1505 --&gt;</li>
-      <li>Parts and assemblies are saved in a newer layout that opens a big assembly in half the time. DX-CAD 0.1.10 and earlier cannot open files saved by 0.1.11; File &gt; Save a Copy for Older DX-CAD... writes one they open. &lt;!-- 1506, 1511 --&gt;</li>
-      <li>On a short screen with many toolbars shown, their icons are drawn smaller, down to 16 px, so the window fits; on a larger screen nothing changes. &lt;!-- 1509 --&gt;</li>
-      <li>The 3D view and the sheet work from a laptop's touchpad: scroll to pan, pinch to zoom, in View &gt; Controls. &lt;!-- 1563 --&gt;</li>
-      <li>View &gt; Clip... cuts the 3D picture at a plane you move, and changes nothing in the model. &lt;!-- 1439 --&gt;</li>
-      <li>Help &gt; Keyboard Shortcuts lets you change a shortcut, and saves them all as a one-page PDF. &lt;!-- 1576, 1581 --&gt;</li>
-      <li>Edit &gt; Copy Picture puts the view or the sheet on the clipboard, at the window's size or a size you type. &lt;!-- 2008 --&gt;</li>
-      <li>Open Recent shows each file's folder and when it was last opened. &lt;!-- 1566 --&gt;</li>
+      <li>File &gt; Open takes your own files: a STEP assembly opens with each part's name, colour, nesting and place, in millimetres or inches as it was written, and a DXF opens as a sketch with its layers, blocks, arcs, splines, text and units. A DWG, a damaged file or a kind DX-CAD does not read is said in plain words, with what would work.</li>
+      <li>A big assembly opens quicker: its parts are read straight from the file.</li>
+      <li>Parts and assemblies are saved in a newer layout that opens a big assembly in half the time. DX-CAD 0.1.10 and earlier cannot open files saved by 0.1.11; File &gt; Save a Copy for Older DX-CAD... writes one they open.</li>
+      <li>On a short screen with many toolbars shown, their icons are drawn smaller, down to 16 px, so the window fits; on a larger screen nothing changes.</li>
+      <li>The 3D view and the sheet work from a laptop's touchpad: scroll to pan, pinch to zoom, in View &gt; Controls.</li>
+      <li>View &gt; Clip... cuts the 3D picture at a plane you move, and changes nothing in the model.</li>
+      <li>Help &gt; Keyboard Shortcuts lets you change a shortcut, and saves them all as a one-page PDF.</li>
+      <li>Edit &gt; Copy Picture puts the view or the sheet on the clipboard, at the window's size or a size you type.</li>
+      <li>Open Recent shows each file's folder and when it was last opened.</li>
     </ul>
     <h3>Add-ons and the plugin API</h3>
     <ul>
       <li>Plugin API 17 is 0.1.11's: Plugin API 13 to 17 are new in it. Add-ons built for 0.1.10 load as before. An add-on that releases a drawing, keeps its own data in one or is told when one opens needs plugin API 13.</li>
-      <li>An add-on's own data is kept in a drawing file, as it already was in a part or an assembly, and Undo takes it back. &lt;!-- 1485 --&gt;</li>
-      <li>An add-on can be told when a drawing opens, and say a line on the status bar; it changes nothing by itself. &lt;!-- 1486 --&gt;</li>
-      <li>DX-CAD carries keyring, so an add-on can keep a key you paste in your system's own keyring. &lt;!-- 1487, 1488 --&gt;</li>
-      <li>A view an add-on draws, such as a section, is told where the other views sit, and is drawn again when one moves. &lt;!-- 1490 --&gt;</li>
-      <li>An add-on's annotations are told the drawing's dimension precision, and drawn again when you change it. &lt;!-- 1492 --&gt;</li>
-      <li>An add-on can open a part or an assembly in a tab of its own, as File &gt; Open does, and hears why when it cannot. &lt;!-- 1493 --&gt;</li>
-      <li>An add-on can render a site with its own true north, so a sun for a date and time lights a turned site where it should. &lt;!-- 1494 --&gt;</li>
-      <li>An add-on can give DX-CAD's own dimensions a tolerance, a style and text you type, one undo step, shown on the sheet and in the PDF and DXF. &lt;!-- 1495 --&gt;</li>
-      <li>An add-on can write the drawing in front as it stands, unsaved changes and all, every sheet of it or one, and read its file, its sheets, its revision and whether it is released, so it can send or print the open drawing. &lt;!-- 1515 --&gt;</li>
-      <li>An add-on's balloons on a big assembly's view drawn as outlines are placed in seconds: each part's region comes from its own outline, where the whole view's lines took up to half an hour to cut. &lt;!-- 1516 --&gt;</li>
-      <li>An add-on can read a section's visible lines and the part each is of, for its balloons and dimensions on a section view. &lt;!-- 1517 --&gt;</li>
-      <li>An add-on can crop a standard view to an outline: only the lines inside it are drawn, on the sheet and in the PDF and DXF, with the annotations inside it; Undo takes it back. &lt;!-- 1518 --&gt;</li>
-      <li>An add-on's command can have a help page of its own, opened by F1 in its box and found by Help's search, and other names that Search Commands finds it by. &lt;!-- 1403 --&gt;</li>
-      <li>A view's lines and regions an add-on reads are worked out once and kept until the model changes, so its second command on a view does not wait. &lt;!-- 1405 --&gt;</li>
-      <li>As a drawing opens, the regions of its views drawn as outlines are worked out behind the window, so an add-on's first balloons on them do not wait. &lt;!-- 1409, 1421 --&gt;</li>
-      <li>Plugin API 14: an add-on's texts turn, align and go bold, and are measured for it; its views may carry dimensions and hatches; and it can read a section's cut faces, hatched by each part's material, and crop its own views. &lt;!-- 1525, 1526, 1529 --&gt;</li>
-      <li>Plugin API 15: an add-on can read the cut list's and the weld list's rows, keep a table in a drawing and fill it again, draw pictures for a sheet, and start DX-CAD's window in its tests as you have it. &lt;!-- 1422 --&gt;</li>
+      <li>An add-on's own data is kept in a drawing file, as it already was in a part or an assembly, and Undo takes it back.</li>
+      <li>An add-on can be told when a drawing opens, and say a line on the status bar; it changes nothing by itself.</li>
+      <li>DX-CAD carries keyring, so an add-on can keep a key you paste in your system's own keyring.</li>
+      <li>A view an add-on draws, such as a section, is told where the other views sit, and is drawn again when one moves.</li>
+      <li>An add-on's annotations are told the drawing's dimension precision, and drawn again when you change it.</li>
+      <li>An add-on can open a part or an assembly in a tab of its own, as File &gt; Open does, and hears why when it cannot.</li>
+      <li>An add-on can render a site with its own true north, so a sun for a date and time lights a turned site where it should.</li>
+      <li>An add-on can give DX-CAD's own dimensions a tolerance, a style and text you type, one undo step, shown on the sheet and in the PDF and DXF.</li>
+      <li>An add-on can write the drawing in front as it stands, unsaved changes and all, every sheet of it or one, and read its file, its sheets, its revision and whether it is released, so it can send or print the open drawing.</li>
+      <li>An add-on's balloons on a big assembly's view drawn as outlines are placed in seconds: each part's region comes from its own outline, where the whole view's lines took up to half an hour to cut.</li>
+      <li>An add-on can read a section's visible lines and the part each is of, for its balloons and dimensions on a section view.</li>
+      <li>An add-on can crop a standard view to an outline: only the lines inside it are drawn, on the sheet and in the PDF and DXF, with the annotations inside it; Undo takes it back.</li>
+      <li>An add-on's command can have a help page of its own, opened by F1 in its box and found by Help's search, and other names that Search Commands finds it by.</li>
+      <li>A view's lines and regions an add-on reads are worked out once and kept until the model changes, so its second command on a view does not wait.</li>
+      <li>As a drawing opens, the regions of its views drawn as outlines are worked out behind the window, so an add-on's first balloons on them do not wait.</li>
+      <li>Plugin API 14: an add-on's texts turn, align and go bold, and are measured for it; its views may carry dimensions and hatches; and it can read a section's cut faces, hatched by each part's material, and crop its own views.</li>
+      <li>Plugin API 15: an add-on can read the cut list's and the weld list's rows, keep a table in a drawing and fill it again, draw pictures for a sheet, and start DX-CAD's window in its tests as you have it.</li>
     </ul>
     <ul>
-      <li>An add-on can draw a sheet picture at an exact printed scale, with no margin round the model, under plugin API 16. &lt;!-- 1427 --&gt;</li>
-      <li>An add-on can draw a sheet picture up to 12,000 pixels a side, an A1 sheet at 300 dpi, drawn in tiles and joined with no seam. &lt;!-- 1434 --&gt;</li>
-      <li>A cut-away picture is cut once and kept: after a change only the parts changed are cut again, and a drawing keeps its cuts for the next time it is opened. &lt;!-- 1435 --&gt;</li>
-      <li>An add-on's sheet tool or view kind can put DX-CAD's own table on the sheet, filled again each time it draws. &lt;!-- 1428 --&gt;</li>
-      <li>A drawing's first section through its parts' middle is worked out as the drawing opens, so an add-on's section view answers at once. &lt;!-- 1430 --&gt;</li>
-      <li>An add-on can write a model line that is not a part, a level or a grid, set or take out a weld for a pair of parts, and have its say on a part's cut-list row, under plugin API 16; and Delete takes a part's weld lines with it. &lt;!-- 1544, 1546, 1547, 1548 --&gt;</li>
-      <li>Help &gt; Add-ons... and <code>dxcad doctor --addons</code> show each add-on's version, plugin API, licence and help page in one table. &lt;!-- 1556, 1557, 1562 --&gt;</li>
-      <li>Plugin API 17: an add-on shows a part being made in a manufacturing video, and runs a model beside the file it came from. The boxes, menus, cut lists, views, annotations, sheet tools and help pages of an add-on gain the calls they asked for, and a long function runs in a process of its own. &lt;!-- 1552, 1553, 1554, 1555, 1558, 1560, 1564, 1567, 1568, 1569, 1570, 1577, 1578, 1579, 1580, 1582, 1583, 1590, 1591, 2007, 2030 --&gt;</li>
+      <li>An add-on can draw a sheet picture at an exact printed scale, with no margin round the model, under plugin API 16.</li>
+      <li>An add-on can draw a sheet picture up to 12,000 pixels a side, an A1 sheet at 300 dpi, drawn in tiles and joined with no seam.</li>
+      <li>A cut-away picture is cut once and kept: after a change only the parts changed are cut again, and a drawing keeps its cuts for the next time it is opened.</li>
+      <li>An add-on's sheet tool or view kind can put DX-CAD's own table on the sheet, filled again each time it draws.</li>
+      <li>A drawing's first section through its parts' middle is worked out as the drawing opens, so an add-on's section view answers at once.</li>
+      <li>An add-on can write a model line that is not a part, a level or a grid, set or take out a weld for a pair of parts, and have its say on a part's cut-list row, under plugin API 16; and Delete takes a part's weld lines with it.</li>
+      <li>Help &gt; Add-ons... and <code>dxcad doctor --addons</code> show each add-on's version, plugin API, licence and help page in one table.</li>
+      <li>Plugin API 17: an add-on shows a part being made in a manufacturing video, and runs a model beside the file it came from. The boxes, menus, cut lists, views, annotations, sheet tools and help pages of an add-on gain the calls they asked for, and a long function runs in a process of its own.</li>
     </ul>
     <h3>Agents and Claude Desktop</h3>
     <ul>
-      <li>An assistant can open a drawing file, see each sheet, write a sheet or all of them to PDF or DXF and add a view, in the folders you list in Settings as well as its own; and saving or checking interference runs as a job it can follow and cancel. &lt;!-- 1531, 1532, 1533 --&gt;</li>
-      <li>An assistant can list a drawing's sheets, views and tables, and put a table with its own rows on a sheet. &lt;!-- 1436, 1559 --&gt;</li>
-      <li>The status bar says once that an assistant is connected and names it, and the Connect button hides while one is linked. &lt;!-- 2044 --&gt;</li>
+      <li>An assistant can open a drawing file, see each sheet, write a sheet or all of them to PDF or DXF and add a view, in the folders you list in Settings as well as its own; and saving or checking interference runs as a job it can follow and cancel.</li>
+      <li>An assistant can list a drawing's sheets, views and tables, and put a table with its own rows on a sheet.</li>
+      <li>The status bar says once that an assistant is connected and names it, and the Connect button hides while one is linked.</li>
     </ul>
     <h3>Licensing</h3>
     <ul>
-      <li>On trial, a first-run tour of three steps shows you how to make a part, draw it and export it (Help &gt; Tour shows it again); the days left are in the title bar and on the start page with Buy... and Enter licence...; and one reminder comes at 7, 3 and 1 days left, the add-ons' trial days with it. Nothing is sent anywhere. &lt;!-- 1388 --&gt;</li>
-      <li>Help &gt; Licence... opens "Licence Info": the last day your licence works, how many add-ons and seats it has, how long it works offline, every product by name (DX-EMS Link among them) and the install id. &lt;!-- 2011, 2012 --&gt;</li>
+      <li>On trial, a first-run tour of three steps shows you how to make a part, draw it and export it (Help &gt; Tour shows it again); the days left are in the title bar and on the start page with Buy... and Enter licence...; and one reminder comes at 7, 3 and 1 days left, the add-ons' trial days with it. Nothing is sent anywhere.</li>
+      <li>Help &gt; Licence... opens "Licence Info": the last day your licence works, how many add-ons and seats it has, how long it works offline, every product by name (DX-EMS Link among them) and the install id.</li>
     </ul>
     <h3>Install</h3>
     <ul>
-      <li>0.1.11 installs over 0.1.10. A release now goes out when only the project's own test machines failed, and the whole suite was run twice before this one. &lt;!-- 1356, 1367, 1369, 1489, 1496, 1497, 1507, 1397, 1398, 1399, 1400, 1401, 1425, 1433, 1545 --&gt;</li>
-      <li><code>dxcad print</code> and <code>dxcad drawing</code> run on a Linux server with no display, from a pip install or the AppImage; the install page says how. &lt;!-- 1431 --&gt;</li>
+      <li>0.1.11 installs over 0.1.10. A release now goes out when only the project's own test machines failed, and the whole suite was run twice before this one.</li>
+      <li><code>dxcad print</code> and <code>dxcad drawing</code> run on a Linux server with no display, from a pip install or the AppImage; the install page says how.</li>
     </ul>
     <h3>Fixes</h3>
     <ul>
-      <li>A guided loft through a sketch's circles or rectangles follows its guide, where it was refused. &lt;!-- 1387 --&gt;</li>
-      <li><code>dxcad examples NAME --output DIR/model.py</code> makes the folder when it is not there. &lt;!-- 1384 --&gt;</li>
-      <li>A manufacturing video's music file that cannot be read is named even on a machine that cannot write MP4. &lt;!-- 1406 --&gt;</li>
-      <li>An add-on's tests that start DX-CAD's window no longer meet the first-run tour, so a tool such as Section View follows the cursor again after its clicks. &lt;!-- 1514 --&gt;</li>
-      <li>An add-on's tests no longer fail with <code>KeyError: '__import__'</code> when an earlier test's window has its licence checked after it closed. &lt;!-- 1402 --&gt;</li>
-      <li>Glass in a photo-real render lets light straight through again, so a room lit inside is seen through its window as it should be. &lt;!-- 1512, 1543 --&gt;</li>
-      <li><code>dxcad run MODEL.py --output FILE</code> keeps the model's welds in the file, as saving from the window does. &lt;!-- 1426 --&gt;</li>
-      <li><code>dxcad doctor</code> in a wheel install without Visual Studio's C++ tools says Explorer's thumbnails come with the installer, rather than asking for a build. &lt;!-- 1432 --&gt;</li>
-      <li>Model &gt; Play Motion says in a box why it does not start, is never left ticked when nothing moves, and says on the status bar what it plays and when a joint has reached the end of its range. &lt;!-- 2015, 2016 --&gt;</li>
-      <li>File &gt; Convert Shop Records... on a drawing with no shop records says the file is current and needs no conversion, and writes no new file. &lt;!-- 2017 --&gt;</li>
+      <li>A guided loft through a sketch's circles or rectangles follows its guide, where it was refused.</li>
+      <li><code>dxcad examples NAME --output DIR/model.py</code> makes the folder when it is not there.</li>
+      <li>A manufacturing video's music file that cannot be read is named even on a machine that cannot write MP4.</li>
+      <li>An add-on's tests that start DX-CAD's window no longer meet the first-run tour, so a tool such as Section View follows the cursor again after its clicks.</li>
+      <li>An add-on's tests no longer fail with <code>KeyError: '__import__'</code> when an earlier test's window has its licence checked after it closed.</li>
+      <li>Glass in a photo-real render lets light straight through again, so a room lit inside is seen through its window as it should be.</li>
+      <li><code>dxcad run MODEL.py --output FILE</code> keeps the model's welds in the file, as saving from the window does.</li>
+      <li><code>dxcad doctor</code> in a wheel install without Visual Studio's C++ tools says Explorer's thumbnails come with the installer, rather than asking for a build.</li>
+      <li>Model &gt; Play Motion says in a box why it does not start, is never left ticked when nothing moves, and says on the status bar what it plays and when a joint has reached the end of its range.</li>
+      <li>File &gt; Convert Shop Records... on a drawing with no shop records says the file is current and needs no conversion, and writes no new file.</li>
     </ul>
     <h3>Known limitations</h3>
     <ul>
@@ -303,37 +303,37 @@ svg [stroke="#C8201F"]{stroke:var(--red)}
     <p>An update to 0.1.9, 3 December 2026. It installs over 0.1.9, and your files, settings and add-ons are kept. Parts now move: gear trains, chains, rolling wheels, timelines you write and linkages that solve themselves; the sketcher has clickable constraints and dimensions; modelling gains cuts, datums, holes, threads, patterns and standard bolts; and the free drawing sheet has the editing tools you would expect.</p>
     <h3>Modelling</h3>
     <ul>
-      <li>Gears, chains and rolling wheels turn together when you drive one part, in the 3D view, in Animate and in the web page; a timeline you write spins, moves and turns parts at the times you give. &lt;!-- 1311, 1313, 1314, 1351, 1352 --&gt;</li>
-      <li>Linkages: hinges and sliders you write, closed loops such as four-bar and crank-slider solved as they move, collisions said while they move, and a scissor lift and a door stay to start from. &lt;!-- 1353, 1354, 1355 --&gt;</li>
-      <li>Explode moves round parts along their axes; explode steps you write show with trail lines; an assembly sequence you write plays step by step; Replace Part keeps the mates it can; a material library gives mass, and there are more mates. &lt;!-- 1310, 1347, 1467, 1469, 1477 --&gt;</li>
-      <li>The sketcher: constraints picked by clicking, eight more of them, dimensions on the sketch edited by double click, fixed geometry in green, construction lines, extend, offset, projected edges, points and text. &lt;!-- 1333, 1334, 1335, 1336, 1337, 1348, 1349, 1454, 1455, 1464 --&gt;</li>
-      <li>Extrude Cut and Revolve Cut, extrude options, datum planes and axes, Shell, Draft, Loft and Sweep boxes, a hole wizard, threads, guided lofts, twisted sweeps, more fillets and chamfers, feature patterns, ribs, thicken, split and move body, and ISO bolts, nuts and washers. Move takes an exact distance. &lt;!-- 1319, 1338, 1339, 1340, 1344, 1346, 1457, 1458, 1459, 1460, 1461, 1462, 1463 --&gt;</li>
+      <li>Gears, chains and rolling wheels turn together when you drive one part, in the 3D view, in Animate and in the web page; a timeline you write spins, moves and turns parts at the times you give.</li>
+      <li>Linkages: hinges and sliders you write, closed loops such as four-bar and crank-slider solved as they move, collisions said while they move, and a scissor lift and a door stay to start from.</li>
+      <li>Explode moves round parts along their axes; explode steps you write show with trail lines; an assembly sequence you write plays step by step; Replace Part keeps the mates it can; a material library gives mass, and there are more mates.</li>
+      <li>The sketcher: constraints picked by clicking, eight more of them, dimensions on the sketch edited by double click, fixed geometry in green, construction lines, extend, offset, projected edges, points and text.</li>
+      <li>Extrude Cut and Revolve Cut, extrude options, datum planes and axes, Shell, Draft, Loft and Sweep boxes, a hole wizard, threads, guided lofts, twisted sweeps, more fillets and chamfers, feature patterns, ribs, thicken, split and move body, and ISO bolts, nuts and washers. Move takes an exact distance.</li>
     </ul>
     <h3>Drawings</h3>
     <ul>
-      <li>The free drawing sheet draws circles, arcs, rectangles, text and leaders, dimensions them, and edits with Move, Copy, Rotate, Scale, Mirror, Array, Trim, Offset, Extend, Fillet, Chamfer, Break and Join, with snaps, Ortho, Polar and text styles. &lt;!-- 1341, 1342, 1472, 1473, 1474, 1475 --&gt;</li>
-      <li>Projected and auxiliary views, views kept aligned, centre lines, layers, and an exploded view with trail lines. &lt;!-- 1343, 1345, 1468 --&gt;</li>
+      <li>The free drawing sheet draws circles, arcs, rectangles, text and leaders, dimensions them, and edits with Move, Copy, Rotate, Scale, Mirror, Array, Trim, Offset, Extend, Fillet, Chamfer, Break and Join, with snaps, Ortho, Polar and text styles.</li>
+      <li>Projected and auxiliary views, views kept aligned, centre lines, layers, and an exploded view with trail lines.</li>
     </ul>
     <h3>Window</h3>
     <ul>
-      <li>Connect Claude Desktop is in reach with a file open, and "Please wait" shows however a project opens. &lt;!-- 1305, 1316 --&gt;</li>
+      <li>Connect Claude Desktop is in reach with a file open, and "Please wait" shows however a project opens.</li>
     </ul>
     <h3>Add-ons and the plugin API</h3>
     <ul>
-      <li>Plugin API 12: add-ons can add help animations, sheets, parts lists, hatches and dimension styles, set a drawing's title block fields, tag them in the DXF and read the bill of materials. Add-ons built for 0.1.9 load as before. &lt;!-- 1332, 1451, 1452, 1453, 1478, 1479, 1481, 1482, 1483 --&gt;</li>
+      <li>Plugin API 12: add-ons can add help animations, sheets, parts lists, hatches and dimension styles, set a drawing's title block fields, tag them in the DXF and read the bill of materials. Add-ons built for 0.1.9 load as before.</li>
     </ul>
     <h3>Install</h3>
     <ul>
-      <li>0.1.10 installs over 0.1.9. The project's own checks run every night, and releases cost less to make. &lt;!-- 1320, 1321, 1322, 1323, 1324, 1325, 1328, 1329, 1330, 1331, 1350, 1449, 1450, 1456, 1471, 1476, 1480 --&gt;</li>
+      <li>0.1.10 installs over 0.1.9. The project's own checks run every night, and releases cost less to make.</li>
     </ul>
     <h3>Fixes</h3>
     <ul>
-      <li>Measure's first pick on a part is as quick as the rest. &lt;!-- 1307 --&gt;</li>
+      <li>Measure's first pick on a part is as quick as the rest.</li>
     </ul>
     <h3>Known limitations</h3>
     <ul>
       <li>Motion and linkages move parts by the relations and joints you write; nothing is simulated by forces, and a collision is reported, not prevented.</li>
-      <li>On macOS, hidden lines in some very complex drawings can still differ slightly from Windows and Linux; a fix is coming. &lt;!-- 1302 --&gt;</li>
+      <li>On macOS, hidden lines in some very complex drawings can still differ slightly from Windows and Linux; a fix is coming.</li>
       <li>Those of 0.1.9, 0.1.8, 0.1.7, 0.1.6 and 0.1.0, below, still hold.</li>
     </ul>
     </div>
@@ -344,54 +344,54 @@ svg [stroke="#C8201F"]{stroke:var(--red)}
     <p>An update to 0.1.8, 26 November 2026. It installs over 0.1.8, and your files, settings and add-ons are kept. A photo of a wall becomes a drawing at true scale; projects can be checked, watched and built as families from a table; what you do in the boxes can be recorded as a script; renders make a walkthrough film; and Help &gt; Licence says plainly when your licence ends.</p>
     <h3>Rendering</h3>
     <ul>
-      <li>Every render of a project can make a walkthrough film, an MP4 in a dated folder, and only the frames that see a changed part are rendered again. &lt;!-- 1250, 1252, 1253 --&gt;</li>
-      <li>View &gt; Render... renders from a named camera or what the 3D view shows, and remembers the choice for each project. &lt;!-- 1256 --&gt;</li>
-      <li>The Render box sets finishes from your texture folders for each of the model's colours and for the ground. &lt;!-- 1257 --&gt;</li>
-      <li>Render Pack's box keeps its stage in sight, and its lenses, the pictures to leave out and the drafts to render at final quality are drop-downs of ticks. &lt;!-- 1258, 1259 --&gt;</li>
+      <li>Every render of a project can make a walkthrough film, an MP4 in a dated folder, and only the frames that see a changed part are rendered again.</li>
+      <li>View &gt; Render... renders from a named camera or what the 3D view shows, and remembers the choice for each project.</li>
+      <li>The Render box sets finishes from your texture folders for each of the model's colours and for the ground.</li>
+      <li>Render Pack's box keeps its stage in sight, and its lenses, the pictures to leave out and the drafts to render at final quality are drop-downs of ticks.</li>
     </ul>
     <h3>Modelling</h3>
     <ul>
-      <li>Model &gt; Box..., Hole... and Fillet... each write one line of your model and run it. &lt;!-- 1281 --&gt;</li>
-      <li>Tools &gt; Record Macro... writes what you do in DX-CAD's boxes as a Python script to read, edit and run with Run Macro.... &lt;!-- 1271 --&gt;</li>
-      <li>Check Project rebuilds every part and reports what changed since the reference you accepted, with no cloud; Watch and Export runs your script and exports when its files change; checks you write run after every rebuild; and Build Family... makes one part and its files for each row of a table. &lt;!-- 1267, 1268, 1269, 1270, 1272 --&gt;</li>
+      <li>Model &gt; Box..., Hole... and Fillet... each write one line of your model and run it.</li>
+      <li>Tools &gt; Record Macro... writes what you do in DX-CAD's boxes as a Python script to read, edit and run with Run Macro....</li>
+      <li>Check Project rebuilds every part and reports what changed since the reference you accepted, with no cloud; Watch and Export runs your script and exports when its files change; checks you write run after every rebuild; and Build Family... makes one part and its files for each row of a table.</li>
     </ul>
     <h3>Sheet metal</h3>
     <ul>
-      <li>Flat patterns can carry curved fold lines, which DX-CAD Fabrication uses for duct seams. &lt;!-- 1265 --&gt;</li>
+      <li>Flat patterns can carry curved fold lines, which DX-CAD Fabrication uses for duct seams.</li>
     </ul>
     <h3>Drawings</h3>
     <ul>
-      <li>File &gt; Wall from Photo... squares a photo of a flat wall at true scale from four corners you click and the sizes you type; trace it with the sketch tools over the photo, on layers, and Sketch &gt; Save Wall DXF... writes the drawing with your dimensions and a note of its accuracy. &lt;!-- 1275, 1276, 1282 --&gt;</li>
+      <li>File &gt; Wall from Photo... squares a photo of a flat wall at true scale from four corners you click and the sizes you type; trace it with the sketch tools over the photo, on layers, and Sketch &gt; Save Wall DXF... writes the drawing with your dimensions and a note of its accuracy.</li>
     </ul>
     <h3>Window</h3>
     <ul>
-      <li>Every box where you type a file or folder has a "..." button, and every list in a box shows 15 rows when it has that many. &lt;!-- 1247, 1255 --&gt;</li>
-      <li>File &gt; Export 3D Web Page... gives the page review and markup tools. &lt;!-- 1279 --&gt;</li>
-      <li>The web page's Markup holds the view still and has a bar of its own: revision clouds, arrows, pen and notes in the colour and weight you choose, Undo, and Save PNG or Share the marked-up picture. &lt;!-- 1309 --&gt;</li>
+      <li>Every box where you type a file or folder has a "..." button, and every list in a box shows 15 rows when it has that many.</li>
+      <li>File &gt; Export 3D Web Page... gives the page review and markup tools.</li>
+      <li>The web page's Markup holds the view still and has a bar of its own: revision clouds, arrows, pen and notes in the colour and weight you choose, Undo, and Save PNG or Share the marked-up picture.</li>
     </ul>
     <h3>Add-ons and the plugin API</h3>
     <ul>
-      <li>Plugin API 10: add-ons can write their own walkthrough films with window.write_video. Add-ons built for 0.1.8 load as before. &lt;!-- 1254 --&gt;</li>
+      <li>Plugin API 10: add-ons can write their own walkthrough films with window.write_video. Add-ons built for 0.1.8 load as before.</li>
     </ul>
     <h3>Licensing</h3>
     <ul>
-      <li>Help &gt; Licence says when your licence ends, its seats and until when it works offline, in three plain lines with its products, and shows only the end of your key once it is activated. &lt;!-- 1285 --&gt;</li>
-      <li>When the trial has ended, a notice at start says what still works, with a link to buy and "Don't remind me again"; Connect Claude Desktop is greyed and says why. &lt;!-- 1286, 1287 --&gt;</li>
+      <li>Help &gt; Licence says when your licence ends, its seats and until when it works offline, in three plain lines with its products, and shows only the end of your key once it is activated.</li>
+      <li>When the trial has ended, a notice at start says what still works, with a link to buy and "Don't remind me again"; Connect Claude Desktop is greyed and says why.</li>
     </ul>
     <h3>Install</h3>
     <ul>
-      <li>0.1.9 installs over 0.1.8. Releases are now made by one workflow that builds, signs and publishes DX-CAD and its SDK together. &lt;!-- 1245, 1249, 1251, 1260, 1261, 1263, 1266, 1274, 1277, 1278, 1280, 1283, 1284 --&gt;</li>
+      <li>0.1.9 installs over 0.1.8. Releases are now made by one workflow that builds, signs and publishes DX-CAD and its SDK together.</li>
     </ul>
     <h3>Fixes</h3>
     <ul>
-      <li>"Please wait" shows in the Windows build while a file opens or a model builds. &lt;!-- 1262, 1264 --&gt;</li>
-      <li>A long, quiet stretch of the test suite is no longer taken for a hang. &lt;!-- 1273 --&gt;</li>
+      <li>"Please wait" shows in the Windows build while a file opens or a model builds.</li>
+      <li>A long, quiet stretch of the test suite is no longer taken for a hang.</li>
     </ul>
     <h3>Known limitations</h3>
     <ul>
       <li>Wall from Photo works on one photo of one flat wall: only that plane is true to scale, and lines are traced by hand with the sketch tools. How the squared photo looks under the 3D view is still to be checked by eye.</li>
       <li>Check Project reports every measured change over your tolerance in one report, and you accept the whole new reference or not. Watch and Export only runs your script and exports.</li>
-      <li>On macOS, hidden lines in some very complex drawings can differ slightly from Windows and Linux; a fix is coming. &lt;!-- 1300 --&gt;</li>
+      <li>On macOS, hidden lines in some very complex drawings can differ slightly from Windows and Linux; a fix is coming.</li>
       <li>Those of 0.1.8, 0.1.7, 0.1.6 and 0.1.0, below, still hold.</li>
     </ul>
     </div>
@@ -402,36 +402,36 @@ svg [stroke="#C8201F"]{stroke:var(--red)}
     <p>An update to 0.1.7, 21 November 2026. It installs over 0.1.7, and your files, settings and add-ons are kept. Your own texture maps make finishes, the 3D view can be kept as a camera, every render shows how far it has got with Cancel, and big files say they are opening. Help &gt; Licence can check your licence at once, so a licence extended on the server shows without a wait. Drafting Pro's Balloon View on a big assembly no longer ends DX-CAD.</p>
     <h3>Rendering</h3>
     <ul>
-      <li>A finish from your own folder of texture maps, such as a free CC0 set, made with New from folder... in the Render box's Materials: renders draw its colour, normal and roughness maps, Blender gets them too, and the project keeps it. &lt;!-- 1241 --&gt;</li>
-      <li>View &gt; Save View as Camera... keeps what the 3D view shows as a named camera, for close-ups and rooms, and View &gt; Cameras... goes to, renames or removes them. &lt;!-- 1236 --&gt;</li>
-      <li>Every render shows the picture it is on, its percent, the time so far and the time left, with Cancel, and the window stays free while it renders. &lt;!-- 1234 --&gt;</li>
-      <li>Render packs frame the standard views whole, and sunrise, sunset, dusk and hazy skies come out well exposed. &lt;!-- 1235 --&gt;</li>
-      <li>Render Pack's Cameras is a drop-down of ticks showing 15 cameras at a time, with Select all and Clear, and says what is ticked when closed. &lt;!-- 1246 --&gt;</li>
+      <li>A finish from your own folder of texture maps, such as a free CC0 set, made with New from folder... in the Render box's Materials: renders draw its colour, normal and roughness maps, Blender gets them too, and the project keeps it.</li>
+      <li>View &gt; Save View as Camera... keeps what the 3D view shows as a named camera, for close-ups and rooms, and View &gt; Cameras... goes to, renames or removes them.</li>
+      <li>Every render shows the picture it is on, its percent, the time so far and the time left, with Cancel, and the window stays free while it renders.</li>
+      <li>Render packs frame the standard views whole, and sunrise, sunset, dusk and hazy skies come out well exposed.</li>
+      <li>Render Pack's Cameras is a drop-down of ticks showing 15 cameras at a time, with Select all and Clear, and says what is ticked when closed.</li>
     </ul>
     <h3>Drawings</h3>
     <ul>
-      <li>A saved drawing opens at the levels of detail it was saved with, in seconds. &lt;!-- 1214, 1239 --&gt;</li>
+      <li>A saved drawing opens at the levels of detail it was saved with, in seconds.</li>
     </ul>
     <h3>Window</h3>
     <ul>
-      <li>When a file takes more than half a second to open, a small box says "Opening NAME, please wait..." and what it is doing. &lt;!-- 1232 --&gt;</li>
+      <li>When a file takes more than half a second to open, a small box says "Opening NAME, please wait..." and what it is doing.</li>
     </ul>
     <h3>Agents and Claude Desktop</h3>
     <ul>
-      <li>A notice in the window's corner, and a line on the status bar, say when Claude Desktop connects or disconnects; Settings &gt; Runs turns the notice off. &lt;!-- 1233 --&gt;</li>
+      <li>A notice in the window's corner, and a line on the status bar, say when Claude Desktop connects or disconnects; Settings &gt; Runs turns the notice off.</li>
     </ul>
     <h3>Licensing</h3>
     <ul>
-      <li>Help &gt; Licence has a Refresh button that asks the licence service now and shows your licence's new end date and products, and every start checks the licence once; <code>dxcad licence refresh</code> does the same from the command line. &lt;!-- 1244 --&gt;</li>
+      <li>Help &gt; Licence has a Refresh button that asks the licence service now and shows your licence's new end date and products, and every start checks the licence once; <code>dxcad licence refresh</code> does the same from the command line.</li>
     </ul>
     <h3>Install</h3>
     <ul>
-      <li>0.1.8 installs over 0.1.7, and the test suite's macOS and Linux runs were put right after 0.1.7's, the steel structure example's braces put back to back for it. Add-ons built for 0.1.7 load as before. &lt;!-- 1231, 1242, 1243, 1248 --&gt;</li>
+      <li>0.1.8 installs over 0.1.7, and the test suite's macOS and Linux runs were put right after 0.1.7's, the steel structure example's braces put back to back for it. Add-ons built for 0.1.7 load as before.</li>
     </ul>
     <h3>Fixes</h3>
     <ul>
-      <li>Drafting Pro's Balloon View on a big assembly could end DX-CAD; it no longer can. &lt;!-- 1237 --&gt;</li>
-      <li>The Parts dock's properties scroll where the window is short, so DX-CAD fits a 1366 x 768 screen with every toolbar shown, and a photo-real render on Linux tidies up in the right order. &lt;!-- 1238 --&gt;</li>
+      <li>Drafting Pro's Balloon View on a big assembly could end DX-CAD; it no longer can.</li>
+      <li>The Parts dock's properties scroll where the window is short, so DX-CAD fits a 1366 x 768 screen with every toolbar shown, and a photo-real render on Linux tidies up in the right order.</li>
     </ul>
     <h3>Known limitations</h3>
     <ul>
@@ -448,55 +448,55 @@ svg [stroke="#C8201F"]{stroke:var(--red)}
     <p>An update to 0.1.6, 20 November 2026. It installs over 0.1.6, and your files, settings and add-ons are kept. DX-CAD now makes photo-real pictures: finishes, daylight, lamps and an architect's camera, with its own renderer for a quick preview and Blender for finished pictures, a whole set of cameras in one unattended run, and render packs that sweep cameras, light and looks into drafts to pick from. Drawings of big assemblies show an outline at once and let you pick how much detail each view shows. Parts can be turned with Edit &gt; Rotate.... Add-ons get plugin API 9, and assistants such as Claude Desktop can use add-ons' commands and render in the background.</p>
     <h3>Rendering</h3>
     <ul>
-      <li>View &gt; Render... makes a photo-real still, Draft, Good or Final, with a bar and Cancel; the grain is smoothed away. It is the quick preview. &lt;!-- 1183, 1184, 1193, 1206 --&gt;</li>
-      <li>Finishes such as oak, brick, glass, water, grass and lawn, each with its texture, given to a part or a face in the Render box's Materials... or in the model with <code>finish=</code>; their colour, roughness and tile can be changed. &lt;!-- 1185, 1190, 1191, 1192, 1203, 1212 --&gt;</li>
-      <li>Daylight from a clear sky, with the sun where it is at your site at the time and date you give, or your own HDR picture; a daylight render sets its own exposure, and the project keeps its site and its parts' looks. &lt;!-- 1186, 1221, 1222 --&gt;</li>
-      <li>Lamps in lumens and kelvin, points, spots, areas and glowing parts, kept in the project. &lt;!-- 1187, 1194, 1195 --&gt;</li>
-      <li>An architect's camera, with eye height, a lens in mm, upright verticals and depth of field; named cameras are kept in the project and the picture is named after its camera. &lt;!-- 1188, 1196, 1197, 1209 --&gt;</li>
-      <li>Parts render in their own colours, leaves from both sides, glass and water see-through, and grass and lawn look like turf. &lt;!-- 1207, 1208, 1219 --&gt;</li>
-      <li>Finished pictures come from Blender: File &gt; Export for Render... hands it the scene, the Render box can render in Blender, and DX-CAD finds Blender itself. &lt;!-- 1189, 1205 --&gt;</li>
-      <li>File &gt; Render Set in Blender... and <code>dxcad render-set</code> render every camera of a set in one unattended run, skip what is done already, carry on past a failed picture and make a contact sheet. &lt;!-- 1227 --&gt;</li>
-      <li>File &gt; Render Pack... and <code>dxcad render-pack</code> sweep one recipe of cameras, lenses, heights, times of day, dates, skies, HDR pictures, exposures, depth of field and lamps into quick drafts on a contact sheet, then render only the ones you tick at final quality. &lt;!-- 1229 --&gt;</li>
+      <li>View &gt; Render... makes a photo-real still, Draft, Good or Final, with a bar and Cancel; the grain is smoothed away. It is the quick preview.</li>
+      <li>Finishes such as oak, brick, glass, water, grass and lawn, each with its texture, given to a part or a face in the Render box's Materials... or in the model with <code>finish=</code>; their colour, roughness and tile can be changed.</li>
+      <li>Daylight from a clear sky, with the sun where it is at your site at the time and date you give, or your own HDR picture; a daylight render sets its own exposure, and the project keeps its site and its parts' looks.</li>
+      <li>Lamps in lumens and kelvin, points, spots, areas and glowing parts, kept in the project.</li>
+      <li>An architect's camera, with eye height, a lens in mm, upright verticals and depth of field; named cameras are kept in the project and the picture is named after its camera.</li>
+      <li>Parts render in their own colours, leaves from both sides, glass and water see-through, and grass and lawn look like turf.</li>
+      <li>Finished pictures come from Blender: File &gt; Export for Render... hands it the scene, the Render box can render in Blender, and DX-CAD finds Blender itself.</li>
+      <li>File &gt; Render Set in Blender... and <code>dxcad render-set</code> render every camera of a set in one unattended run, skip what is done already, carry on past a failed picture and make a contact sheet.</li>
+      <li>File &gt; Render Pack... and <code>dxcad render-pack</code> sweep one recipe of cameras, lenses, heights, times of day, dates, skies, HDR pictures, exposures, depth of field and lamps into quick drafts on a contact sheet, then render only the ones you tick at final quality.</li>
     </ul>
     <h3>Modelling</h3>
     <ul>
-      <li>Edit &gt; Rotate... turns the picked parts, or a sub-assembly as one, about an axis you pick or type, by an angle you type, in one undo step. &lt;!-- 1162 --&gt;</li>
-      <li>Big models build faster: their booleans now use every core of the machine, and every shape comes out the same. &lt;!-- 1180, 1215 --&gt;</li>
-      <li>Animate's build video is framed once and turns at a steady speed, and can carry captions from a CSV file. &lt;!-- 1158 --&gt;</li>
-      <li>Colours given to parts made in a function or a loop are kept in the view, in renders and in saved assemblies. &lt;!-- 1156 --&gt;</li>
+      <li>Edit &gt; Rotate... turns the picked parts, or a sub-assembly as one, about an axis you pick or type, by an angle you type, in one undo step.</li>
+      <li>Big models build faster: their booleans now use every core of the machine, and every shape comes out the same.</li>
+      <li>Animate's build video is framed once and turns at a steady speed, and can carry captions from a CSV file.</li>
+      <li>Colours given to parts made in a function or a loop are kept in the view, in renders and in saved assemblies.</li>
     </ul>
     <h3>Drawings</h3>
     <ul>
-      <li>On a big assembly each view first shows the model's outline, then a bar on the view lets you pick the detail: the outline, the sub-assemblies, the parts, or the parts and their fasteners. Quick draft lines show while the exact ones are worked out; Cancel keeps what is drawn, and a saved drawing opens at its levels. &lt;!-- 1163, 1166, 1167, 1168, 1169, 1170, 1173, 1174, 1214 --&gt;</li>
-      <li>PDF, DXF and Print always get the exact lines, at each view's level. &lt;!-- 1171 --&gt;</li>
-      <li>Moving a view, or changing a note or a dimension, takes under a second on a big model, and a balloon finds its place at once. &lt;!-- 1164, 1165, 1175, 1226 --&gt;</li>
-      <li>The time each level takes is measured on the three biggest models. &lt;!-- 1172 --&gt;</li>
-      <li><code>dxcad drawing --table FILE.csv</code> puts a table from a CSV file on the drawing's sheets. &lt;!-- 1160 --&gt;</li>
+      <li>On a big assembly each view first shows the model's outline, then a bar on the view lets you pick the detail: the outline, the sub-assemblies, the parts, or the parts and their fasteners. Quick draft lines show while the exact ones are worked out; Cancel keeps what is drawn, and a saved drawing opens at its levels.</li>
+      <li>PDF, DXF and Print always get the exact lines, at each view's level.</li>
+      <li>Moving a view, or changing a note or a dimension, takes under a second on a big model, and a balloon finds its place at once.</li>
+      <li>The time each level takes is measured on the three biggest models.</li>
+      <li><code>dxcad drawing --table FILE.csv</code> puts a table from a CSV file on the drawing's sheets.</li>
     </ul>
     <h3>Add-ons and the plugin API</h3>
     <ul>
-      <li>Plugin API 8: an add-on can read each drawing view's level of detail and its lines, name its undo steps, show words and progress from its sheet tools, give its fields a tip and a unit, style the lines of its own views and tell which of its views was clicked. &lt;!-- 1176, 1177, 1201 --&gt;</li>
-      <li>Add-ons for buildings can rewrite a part's line whatever it carries, list levels and types in their dialogs, host elements that move with their host and cut every layer of a wall, count and total their schedules, and offer starter projects. &lt;!-- 1178, 1198, 1199, 1200, 1202, 1210, 1211, 1213 --&gt;</li>
-      <li>Plugin API 9: add-ons can give finishes, lamps and cameras and render, hand back shapes in their own colours, keep their data in the project with Undo, be called after each run and as a project opens, and add rows to a render set. Add-ons written for earlier APIs load as before. &lt;!-- 1204, 1216, 1224, 1225 --&gt;</li>
+      <li>Plugin API 8: an add-on can read each drawing view's level of detail and its lines, name its undo steps, show words and progress from its sheet tools, give its fields a tip and a unit, style the lines of its own views and tell which of its views was clicked.</li>
+      <li>Add-ons for buildings can rewrite a part's line whatever it carries, list levels and types in their dialogs, host elements that move with their host and cut every layer of a wall, count and total their schedules, and offer starter projects.</li>
+      <li>Plugin API 9: add-ons can give finishes, lamps and cameras and render, hand back shapes in their own colours, keep their data in the project with Undo, be called after each run and as a project opens, and add rows to a render set. Add-ons written for earlier APIs load as before.</li>
     </ul>
     <h3>Agents and Claude Desktop</h3>
     <ul>
-      <li>An assistant such as Claude Desktop can capture the view at the size it asks with only the parts it names, use your add-ons' own commands, and start a long render, or a render pack's stage, that goes on after its reply, asking how it stands or stopping it. &lt;!-- 1159, 1217, 1223 --&gt;</li>
+      <li>An assistant such as Claude Desktop can capture the view at the size it asks with only the parts it names, use your add-ons' own commands, and start a long render, or a render pack's stage, that goes on after its reply, asking how it stands or stopping it.</li>
     </ul>
     <h3>Licensing</h3>
     <ul>
-      <li>Architecture is on sale beside Drafting Pro and Fabrication, so the 30-day trial unlocks all three. &lt;!-- 1153 --&gt;</li>
-      <li>The add-ons show their price, GBP 129 for Drafting Pro, GBP 189 for Fabrication and GBP 169 for Architecture, and Buy opens the pricing on dxcad.designmatix.co.uk. &lt;!-- 1182, 1228 --&gt;</li>
-      <li>Help &gt; Licence and <code>dxcad licence status</code> say the day your licence ends, then the day it works offline until, and "1 seat" for one. &lt;!-- 1181 --&gt;</li>
+      <li>Architecture is on sale beside Drafting Pro and Fabrication, so the 30-day trial unlocks all three.</li>
+      <li>The add-ons show their price, GBP 129 for Drafting Pro, GBP 189 for Fabrication and GBP 169 for Architecture, and Buy opens the pricing on dxcad.designmatix.co.uk.</li>
+      <li>Help &gt; Licence and <code>dxcad licence status</code> say the day your licence ends, then the day it works offline until, and "1 seat" for one.</li>
     </ul>
     <h3>Install</h3>
     <ul>
-      <li>The release is checked by installing it on a second Windows laptop, and the test suite and its macOS and Linux runs were put right after 0.1.6's. &lt;!-- 1154, 1155, 1157, 1179 --&gt;</li>
+      <li>The release is checked by installing it on a second Windows laptop, and the test suite and its macOS and Linux runs were put right after 0.1.6's.</li>
     </ul>
     <h3>Fixes</h3>
     <ul>
-      <li>Big renders come out whole, never black or striped, and the shade under eaves is smooth. &lt;!-- 1218, 1220 --&gt;</li>
-      <li>Export 3D PDF and Export 3D Web Page show one progress bar while they work, and no DX-CAD dialog pops up over another program. &lt;!-- 1161 --&gt;</li>
+      <li>Big renders come out whole, never black or striped, and the shade under eaves is smooth.</li>
+      <li>Export 3D PDF and Export 3D Web Page show one progress bar while they work, and no DX-CAD dialog pops up over another program.</li>
     </ul>
     <h3>Known limitations</h3>
     <ul>

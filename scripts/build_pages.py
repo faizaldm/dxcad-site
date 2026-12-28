@@ -82,6 +82,10 @@ def parse_release_notes(text):
     A block is ("p", text), ("h3", text) or ("ul", [items]).  Text is as the
     notes give it, with its lines joined.
     """
+    # The notes name each line's items in a comment, for DX-CAD's own tests: never shown.
+    # One on a line of its own takes its line with it, so a list is not cut in two.
+    text = re.sub(r"(?m)^[ \t]*<!--[^\n]*?-->[ \t]*\n", "", text)
+    text = re.sub(r"[ \t]*<!--.*?-->", "", text, flags=re.S)
     releases = []
     current = None
     lines = text.split("\n")

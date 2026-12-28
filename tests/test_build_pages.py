@@ -2050,3 +2050,11 @@ def test_readme_says_where_the_footer_and_the_owner_checks_are():
     text = " ".join(read(ROOT / "README.md").split())
     assert "footer from `FOOTER` in the script" in text
     assert "docs/qa/owner-checks.md" in text
+
+
+def test_the_notes_comments_are_never_shown():
+    notes = NOTES + "\n- One line, on\n  two. <!-- 1465, 1470 -->\n- Another\n  <!-- 1466 -->\n- And one more.\n"
+    blocks = [b for r in bp.parse_release_notes(notes) for b in r["blocks"]]
+    assert "<!--" not in repr(blocks)
+    assert ["One line, on two.", "Another", "And one more."] == blocks[-1][1][-3:]
+    assert "&lt;!--" not in read(ROOT / "releases.html")
