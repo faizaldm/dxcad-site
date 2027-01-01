@@ -3,6 +3,115 @@
 What each release of DX-CAD brings, in plain words, newest first. The full
 record of every change is in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.1.13
+
+An update to 0.1.12, 31 December 2026. It installs over 0.1.12, and your
+files, settings and add-ons are kept. Drawings come out larger and easier to
+read the first time, flat patterns and their bend tables read clearly, and
+building an assembly by its menus is steadier: mates, copies, picking and
+Undo do what they say. The Manufacturing Video box offers every step, and a
+video survives Cancel, a restart or a full disk.
+
+### Modelling
+
+- Check Interference is much quicker: a frame of 300 parts takes about a
+  twentieth of the time. <!-- 1654 -->
+- A face picked for a mate after Undo is the right one, and a mate whose hole
+  or face is gone says which part lost it. <!-- 1639, 2086 -->
+- A click picks the part in front however close you are, a mate takes a hole
+  by its round edge, and a sketch answers the pointer wherever you look.
+  <!-- 1640, 1647 -->
+- Duplicate, Pattern and Insert Part... keep copies of a part used from its own
+  file. A part saved to its own file keeps its colour, material, flat pattern
+  and script. <!-- 1641, 1646 -->
+- Five faults met building by the menus are mended: the new part is picked, a
+  mated part moves only as its mates allow, sheet metal is moved safely, a
+  sketch snaps to the origin and an angle mate works as a hinge.
+  <!-- 1642 -->
+
+### Manufacturing video
+
+- The Manufacturing Video box offers every step, found by typing part of its
+  name, opens at once and says what it is doing. <!-- 1614, 1623, 1624 -->
+- The time said before a long video starts is close, as a range.
+  <!-- 1616, 2080 -->
+- Round seams turn on tank rotators, and paint, leak tests and weld beads look
+  as they do in a shop. <!-- 1621, 1622 -->
+- A part keeps its own colour, a masked face stays bare, and a part inside
+  another is seen through it. <!-- 1628, 1631, 1634, 2076 -->
+- Galvanise, blast, paint and coat steps show their part, even where no step put
+  it in place first.
+- Cancel stops after the frame being drawn, the window stays free, and the
+  check for overlapping parts has a time limit. <!-- 1635, 2074, 2075 -->
+- Resume draws only what changed, and a killed run, a second run, a full disk
+  or a sleep spoils nothing. <!-- 1632, 1636, 1637 -->
+- A small model shows each newer process, and the guide's videos are made
+  again. <!-- 1601, 1627 -->
+
+### Sheet metal
+
+- Show Flat Pattern's bend table reads as a table at any zoom, and View > Fit
+  shows the flat with it. Size boxes, the slot tool and the Flange box are
+  easier to use. <!-- 1649 -->
+- After Undo or Redo the flat pattern is the part's as it stands.
+  <!-- 1644 -->
+
+### Drawings
+
+- A new drawing from File > Drawing fills its paper: its views are laid out by
+  their real size at the largest standard scale they fit at, beside the parts
+  list. `dxcad drawing` lays a sheet out as before.
+  <!-- 1648, 1650 -->
+- A sheet metal part's sheet gives the flat pattern a scale of its own, and an
+  assembly of part files gets each part's own flat. A flat can stand anywhere
+  free on the sheet and be dragged. <!-- 1651, 1656 -->
+- Bend notes that do not fit become numbers with a table beside the flat, and
+  a short dimension's text stands outside its arrows. <!-- 1652, 1653 -->
+- Parts that are the same are one line of the parts list, whatever material
+  they take it from. <!-- 1657 -->
+- The drawing type reads upwards inside the sheet's left margin, clear of the
+  border. <!-- 1658 -->
+- 1:50 is among the scales, and Drawing Scale... takes one you type.
+  <!-- 1655 -->
+
+### Window
+
+- Undo and Redo say what they take back in plain words, and labels keep degree
+  signs and accents. <!-- 2087, 2088 -->
+- The Assistant's panel shows a numbered plan or a table without spoiling the
+  rest of the conversation. <!-- 1643 -->
+- A file that is old, damaged, moved or locked is refused in words that say
+  what to do, and files from every release so far open. <!-- 2082 -->
+- Every export was read back and compared with its model; accents in STEP
+  names and special characters in PDFs are mended. <!-- 2083 -->
+
+### Add-ons
+
+- Add-ons can draw marks and colours over the 3D view and change a line of the
+  model as one undo step. <!-- 1645 -->
+
+### Agents and Claude Desktop
+
+- An agent's mistake is answered in words and changes nothing. <!-- 2085 -->
+
+### Licensing
+
+- A trouble reaching the licence service or the update site is said in plain
+  words. <!-- 2084 -->
+
+### Known limitations
+
+- A video made in Blender still takes hours at full size. Have someone
+  qualified check the steps before anyone builds from them.
+- In the Flat view, a bend's note with no room at that zoom is shown as its
+  number, or in the bend table alone. Zoom in to read it.
+- On a Mac the manufacturing video may still not be made. DX-CAD now tries to
+  draw without a window there, and says so in words where it cannot: make the
+  video on Windows or Linux then. <!-- 2077 -->
+- Those of 0.1.12, 0.1.11, 0.1.10, 0.1.9, 0.1.8, 0.1.7, 0.1.6 and 0.1.0, below,
+  still hold, but for 0.1.12's on the steps the box did not offer and on
+  Cancel.
+
 ## 0.1.12
 
 An update to 0.1.11, 28 December 2026. It installs over 0.1.11, and your

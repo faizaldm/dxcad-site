@@ -179,10 +179,10 @@ Run on OCCT 7.9.3, each case a model.py as `dxcad run` runs one.
 | text a twentieth of a millimetre high | valid | |
 | text a thousandth of a millimetre high | valid | |
 | text of no height | refused | text is drawn above 0 high and above 0 deep, not 0.0 and 1.0. What would work: give the text a size and a depth above 0 |
-| a mate to a hole the part has not got | refused | 'hole 1': the part has 0 holes. What would work: name a hole the part has: 'hole 1' asks past its 0 holes, counted as dxcad describe lists them |
+| a mate to a hole the part has not got | refused | mate('b', 'cylinder 1', 'p', 'hole 1', 'concentric'): on 'p', 'hole 1': the part has 0 holes. What would work: name a hole the part has: 'hole 1' asks past its 0 holes, counted as dxcad describe lists them |
 | a mate against the one before it | refused | mate('b', '<Z', 'p', '<Z', 'coincident') disagrees with the mates before it: it misses by 180 degrees. What would work: drop or change this mate, or one before it: the mates before it already hold the part, and this one misses by 180 degrees |
 | an angle the mates before it rule out | refused | mate('b', '>X', 'p', '>Z', 'angle', 45) disagrees with the mates before it: it misses by 45 degrees. What would work: drop or change this mate, or one before it: the mates before it already hold the part, and this one misses by 45 degrees |
 | a mate to a part placed after | refused | mate('b', '<Z', 'p', '>Z', 'coincident'): 'p' is placed after 'b'; a part is mated to parts placed before it. What would work: register 'p' before the part mated to it, and mate to parts placed earlier |
-| a plane past the last one | refused | '<Z 3': 1 plane faces -Z, at z = 0. What would work: name a plane the part has facing -Z,: '<Z 3' is past the last one, as dxcad describe lists them |
+| a plane past the last one | refused | mate('b', '<Z 3', 'p', '>Z', 'coincident'): on 'b', '<Z 3': 1 plane faces -Z, at z = 0. What would work: name a plane the part has facing -Z,: '<Z 3' is past the last one, as dxcad describe lists them |
 
 <!-- end of generated limitations -->

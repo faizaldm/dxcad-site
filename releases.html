@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What is new in each DX-CAD release | DX-CAD by Designmatix</title>
-<meta name="description" content="What each DX-CAD release brought, in plain words, newest first. The latest is 0.1.12, 28 December 2026.">
+<meta name="description" content="What each DX-CAD release brought, in plain words, newest first. The latest is 0.1.13, 31 December 2026.">
 <link rel="canonical" href="https://dxcad.designmatix.co.uk/releases.html">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1E2FE0">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DX-CAD by Designmatix">
 <meta property="og:title" content="What is new in each DX-CAD release | DX-CAD by Designmatix">
-<meta property="og:description" content="What each DX-CAD release brought, in plain words, newest first. The latest is 0.1.12, 28 December 2026.">
+<meta property="og:description" content="What each DX-CAD release brought, in plain words, newest first. The latest is 0.1.13, 31 December 2026.">
 <meta property="og:url" content="https://dxcad.designmatix.co.uk/releases.html">
 <meta property="og:image" content="https://dxcad.designmatix.co.uk/img/og-dxcad.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What is new in each DX-CAD release | DX-CAD by Designmatix">
-<meta name="twitter:description" content="What each DX-CAD release brought, in plain words, newest first. The latest is 0.1.12, 28 December 2026.">
+<meta name="twitter:description" content="What each DX-CAD release brought, in plain words, newest first. The latest is 0.1.13, 31 December 2026.">
 <meta name="twitter:image" content="https://dxcad.designmatix.co.uk/img/og-dxcad.png">
 <link rel="alternate" type="application/atom+xml" title="DX-CAD releases" href="/releases.xml">
 <script type="application/ld+json">
@@ -35,14 +35,14 @@
  "url": "https://dxcad.designmatix.co.uk/",
  "applicationCategory": "DesignApplication",
  "operatingSystem": "Windows 10, Windows 11, macOS 13 or later (Apple silicon), Linux (x86_64)",
- "softwareVersion": "0.1.12",
+ "softwareVersion": "0.1.13",
  "releaseNotes": "https://dxcad.designmatix.co.uk/releases.html",
  "publisher": {
   "@type": "Organization",
   "name": "Designmatix Ltd",
   "url": "https://designmatix.co.uk/"
  },
- "downloadUrl": "https://pypi.org/project/dxcad/0.1.12/"
+ "downloadUrl": "https://pypi.org/project/dxcad/0.1.13/"
 }
 </script>
 <style>
@@ -124,10 +124,11 @@ svg [stroke="#C8201F"]{stroke:var(--red)}
   <div class="sheet">
   <article class="doc">
     <h1>What is new in each release</h1>
-    <p class="meta">DX-CAD by Designmatix Ltd. Newest first. The latest is 0.1.12, 28 December 2026.</p>
+    <p class="meta">DX-CAD by Designmatix Ltd. Newest first. The latest is 0.1.13, 31 December 2026.</p>
     <p>What each release of DX-CAD brings, in plain words. Each one installs over the one before, and your files, settings and add-ons are kept.</p>
     <nav class="toc" aria-label="Releases"><strong>Releases</strong>
       <ol>
+        <li><a href="#v0-1-13">DX-CAD 0.1.13</a>, 31 December 2026</li>
         <li><a href="#v0-1-12">DX-CAD 0.1.12</a>, 28 December 2026</li>
         <li><a href="#v0-1-11">DX-CAD 0.1.11</a>, 28 December 2026</li>
         <li><a href="#v0-1-10">DX-CAD 0.1.10</a>, 3 December 2026</li>
@@ -143,6 +144,71 @@ svg [stroke="#C8201F"]{stroke:var(--red)}
         <li><a href="#v0-1-0">DX-CAD 0.1.0</a>, 16 October 2026</li>
       </ol>
     </nav>
+
+    <div class="release" id="v0-1-13">
+    <h2>DX-CAD 0.1.13</h2>
+    <p class="meta"><time datetime="2026-12-31">31 December 2026</time></p>
+    <p>An update to 0.1.12, 31 December 2026. It installs over 0.1.12, and your files, settings and add-ons are kept. Drawings come out larger and easier to read the first time, flat patterns and their bend tables read clearly, and building an assembly by its menus is steadier: mates, copies, picking and Undo do what they say. The Manufacturing Video box offers every step, and a video survives Cancel, a restart or a full disk.</p>
+    <h3>Modelling</h3>
+    <ul>
+      <li>Check Interference is much quicker: a frame of 300 parts takes about a twentieth of the time.</li>
+      <li>A face picked for a mate after Undo is the right one, and a mate whose hole or face is gone says which part lost it.</li>
+      <li>A click picks the part in front however close you are, a mate takes a hole by its round edge, and a sketch answers the pointer wherever you look.</li>
+      <li>Duplicate, Pattern and Insert Part... keep copies of a part used from its own file. A part saved to its own file keeps its colour, material, flat pattern and script.</li>
+      <li>Five faults met building by the menus are mended: the new part is picked, a mated part moves only as its mates allow, sheet metal is moved safely, a sketch snaps to the origin and an angle mate works as a hinge.</li>
+    </ul>
+    <h3>Manufacturing video</h3>
+    <ul>
+      <li>The Manufacturing Video box offers every step, found by typing part of its name, opens at once and says what it is doing.</li>
+      <li>The time said before a long video starts is close, as a range.</li>
+      <li>Round seams turn on tank rotators, and paint, leak tests and weld beads look as they do in a shop.</li>
+      <li>A part keeps its own colour, a masked face stays bare, and a part inside another is seen through it.</li>
+      <li>Galvanise, blast, paint and coat steps show their part, even where no step put it in place first.</li>
+      <li>Cancel stops after the frame being drawn, the window stays free, and the check for overlapping parts has a time limit.</li>
+      <li>Resume draws only what changed, and a killed run, a second run, a full disk or a sleep spoils nothing.</li>
+      <li>A small model shows each newer process, and the guide's videos are made again.</li>
+    </ul>
+    <h3>Sheet metal</h3>
+    <ul>
+      <li>Show Flat Pattern's bend table reads as a table at any zoom, and View &gt; Fit shows the flat with it. Size boxes, the slot tool and the Flange box are easier to use.</li>
+      <li>After Undo or Redo the flat pattern is the part's as it stands.</li>
+    </ul>
+    <h3>Drawings</h3>
+    <ul>
+      <li>A new drawing from File &gt; Drawing fills its paper: its views are laid out by their real size at the largest standard scale they fit at, beside the parts list. <code>dxcad drawing</code> lays a sheet out as before.</li>
+      <li>A sheet metal part's sheet gives the flat pattern a scale of its own, and an assembly of part files gets each part's own flat. A flat can stand anywhere free on the sheet and be dragged.</li>
+      <li>Bend notes that do not fit become numbers with a table beside the flat, and a short dimension's text stands outside its arrows.</li>
+      <li>Parts that are the same are one line of the parts list, whatever material they take it from.</li>
+      <li>The drawing type reads upwards inside the sheet's left margin, clear of the border.</li>
+      <li>1:50 is among the scales, and Drawing Scale... takes one you type.</li>
+    </ul>
+    <h3>Window</h3>
+    <ul>
+      <li>Undo and Redo say what they take back in plain words, and labels keep degree signs and accents.</li>
+      <li>The Assistant's panel shows a numbered plan or a table without spoiling the rest of the conversation.</li>
+      <li>A file that is old, damaged, moved or locked is refused in words that say what to do, and files from every release so far open.</li>
+      <li>Every export was read back and compared with its model; accents in STEP names and special characters in PDFs are mended.</li>
+    </ul>
+    <h3>Add-ons</h3>
+    <ul>
+      <li>Add-ons can draw marks and colours over the 3D view and change a line of the model as one undo step.</li>
+    </ul>
+    <h3>Agents and Claude Desktop</h3>
+    <ul>
+      <li>An agent's mistake is answered in words and changes nothing.</li>
+    </ul>
+    <h3>Licensing</h3>
+    <ul>
+      <li>A trouble reaching the licence service or the update site is said in plain words.</li>
+    </ul>
+    <h3>Known limitations</h3>
+    <ul>
+      <li>A video made in Blender still takes hours at full size. Have someone qualified check the steps before anyone builds from them.</li>
+      <li>In the Flat view, a bend's note with no room at that zoom is shown as its number, or in the bend table alone. Zoom in to read it.</li>
+      <li>On a Mac the manufacturing video may still not be made. DX-CAD now tries to draw without a window there, and says so in words where it cannot: make the video on Windows or Linux then.</li>
+      <li>Those of 0.1.12, 0.1.11, 0.1.10, 0.1.9, 0.1.8, 0.1.7, 0.1.6 and 0.1.0, below, still hold, but for 0.1.12's on the steps the box did not offer and on Cancel.</li>
+    </ul>
+    </div>
 
     <div class="release" id="v0-1-12">
     <h2>DX-CAD 0.1.12</h2>

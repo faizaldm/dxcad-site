@@ -279,11 +279,11 @@ test suite fails when it and the cases disagree.</p>
         <tr><td>text a twentieth of a millimetre high</td><td>valid</td><td></td></tr>
         <tr><td>text a thousandth of a millimetre high</td><td>valid</td><td></td></tr>
         <tr><td>text of no height</td><td>refused</td><td>text is drawn above 0 high and above 0 deep, not 0.0 and 1.0. What would work: give the text a size and a depth above 0</td></tr>
-        <tr><td>a mate to a hole the part has not got</td><td>refused</td><td>'hole 1': the part has 0 holes. What would work: name a hole the part has: 'hole 1' asks past its 0 holes, counted as dxcad describe lists them</td></tr>
+        <tr><td>a mate to a hole the part has not got</td><td>refused</td><td>mate('b', 'cylinder 1', 'p', 'hole 1', 'concentric'): on 'p', 'hole 1': the part has 0 holes. What would work: name a hole the part has: 'hole 1' asks past its 0 holes, counted as dxcad describe lists them</td></tr>
         <tr><td>a mate against the one before it</td><td>refused</td><td>mate('b', '&lt;Z', 'p', '&lt;Z', 'coincident') disagrees with the mates before it: it misses by 180 degrees. What would work: drop or change this mate, or one before it: the mates before it already hold the part, and this one misses by 180 degrees</td></tr>
         <tr><td>an angle the mates before it rule out</td><td>refused</td><td>mate('b', '&gt;X', 'p', '&gt;Z', 'angle', 45) disagrees with the mates before it: it misses by 45 degrees. What would work: drop or change this mate, or one before it: the mates before it already hold the part, and this one misses by 45 degrees</td></tr>
         <tr><td>a mate to a part placed after</td><td>refused</td><td>mate('b', '&lt;Z', 'p', '&gt;Z', 'coincident'): 'p' is placed after 'b'; a part is mated to parts placed before it. What would work: register 'p' before the part mated to it, and mate to parts placed earlier</td></tr>
-        <tr><td>a plane past the last one</td><td>refused</td><td>'&lt;Z 3': 1 plane faces -Z, at z = 0. What would work: name a plane the part has facing -Z,: '&lt;Z 3' is past the last one, as dxcad describe lists them</td></tr>
+        <tr><td>a plane past the last one</td><td>refused</td><td>mate('b', '&lt;Z 3', 'p', '&gt;Z', 'coincident'): on 'b', '&lt;Z 3': 1 plane faces -Z, at z = 0. What would work: name a plane the part has facing -Z,: '&lt;Z 3' is past the last one, as dxcad describe lists them</td></tr>
       </tbody>
     </table>
     </div>

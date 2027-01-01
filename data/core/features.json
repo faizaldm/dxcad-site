@@ -203,10 +203,25 @@
     },
     "tests": 11865,
     "test_files": 1251
+   },
+   {
+    "version": "0.1.13",
+    "date": "2027-01-01",
+    "cum": 1102,
+    "new": {
+     "Drawings and sheets": 7,
+     "Parts, sketches and features": 9,
+     "3D view, GUI and usability": 7,
+     "Rendering and pictures": 8,
+     "Sheet metal and flat patterns": 6,
+     "Other": 18
+    },
+    "tests": 12238,
+    "test_files": 1300
    }
   ]
  },
- "generated": "2026-12-28",
+ "generated": "2027-01-01",
  "product": "DX-CAD core",
  "source": "https://github.com/faizaldm/DX-CAD: BACKLOG.md ticked items at each release tag; tests = test functions under tests/",
  "areas": [
@@ -564,6 +579,32 @@
     "Licence, trial and updates": 18,
     "Plugins and SDK": 36,
     "Import and export": 13,
+    "Architecture support in the core": 4
+   }
+  },
+  {
+   "version": "0.1.13",
+   "date": "2027-01-01",
+   "items_cumulative": 1102,
+   "items_new": 55,
+   "test_files": 1300,
+   "test_functions": 12238,
+   "by_area": {
+    "Python, scripting and automation": 43,
+    "Build, release, CI and tests": 41,
+    "3D view, GUI and usability": 157,
+    "Parts, sketches and features": 164,
+    "Sheet metal and flat patterns": 70,
+    "Drawings and sheets": 247,
+    "Assemblies": 37,
+    "Docs, site and help": 15,
+    "Other": 86,
+    "Rendering and pictures": 89,
+    "AI, agents and MCP": 38,
+    "Fabrication shapes in the core": 42,
+    "Licence, trial and updates": 19,
+    "Plugins and SDK": 36,
+    "Import and export": 14,
     "Architecture support in the core": 4
    }
   }
